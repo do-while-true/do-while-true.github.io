@@ -38,6 +38,7 @@
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260917105914950.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260917112443250.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260922141313340.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261226200359007.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261210130829222.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261214205107618.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261214205452833.png">
@@ -71,7 +72,7 @@
 <meta property="og:image" content="https://pic1.zhimg.com/v2-c585b089598ac32729d7dee53ebea1b0_1440w.jpg">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261222105029632.png">
 <meta property="article:published_time" content="2026-09-17T03:24:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T12:02:07.000Z">
+<meta property="article:modified_time" content="2026-12-26T12:05:05.000Z">
 <meta property="article:author" content="do-while-true">
 <meta property="article:tag" content="Machine Learning">
 <meta name="twitter:card" content="summary">
@@ -240,7 +241,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2026-12-26 20:02:07" itemprop="dateModified" datetime="2026-12-26T20:02:07+08:00">2026-12-26</time>
+                <time title="Modified: 2026-12-26 20:05:05" itemprop="dateModified" datetime="2026-12-26T20:05:05+08:00">2026-12-26</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -466,7 +467,7 @@ $$</p>
 <h3 id="Determine-k"><a href="#Determine-k" class="headerlink" title="Determine k"></a>Determine k</h3><p>如何确定 $k$ 的取值。</p>
 <p><strong>肘部法 (Elbow Method)</strong></p>
 <p><img src="/images/ml-notes/image-20261214205620777.png" alt="image-20261214205620777" style="zoom:33%;" /></p>
-<p>从 $K=3$ 开始，继续增加簇数带来的 WCSS (簇内平方和) 降低幅度明显变小。即找到增加 (K) 后收益开始明显下降的位置确定为想要的 $K$。</p>
+<p>从 $K=3$ 开始，继续增加簇数带来的 WCSS (簇内平方和) 降低幅度明显变小。即找到增加 $K$ 后收益开始明显下降的位置确定为想要的 $K$。</p>
 <h1 id="Linear-Classification-Perceptron"><a href="#Linear-Classification-Perceptron" class="headerlink" title="Linear Classification; Perceptron"></a>Linear Classification; Perceptron</h1><p>线性分类器与感知机。</p>
 <h2 id="Linear-Classification"><a href="#Linear-Classification" class="headerlink" title="Linear Classification"></a>Linear Classification</h2><p>预设一组权重向量 $w$，对于特征向量 $x$，衡量 $w\cdot x$ 的正负，决定结果是 $+1$ 还是 $-1$。例如垃圾邮件判定，对于 free 等次具有正权重，对于 lecture 等学术用词具有负权重。</p>
 <p>它的设计方法 idea 来源于生物神经元模型，其由前驱神经元的突触激活强度加权求和，决定是否激活当前神经元。本质上都是在实现线性阈值函数（Linear Threshold Function）$h_w(x) = \text{sign}(\langle w, x \rangle)$。</p>
@@ -628,10 +629,10 @@ $$<br>该计算公式等价于在横轴上作积分。</p>
 $$<br>把它展开，$L(w)=(Xw-y)^\top(Xw-y)=w^\top X^\top Xw-2w^\top X^\top y+y^\top y$</p>
 <p>矩阵求导：$\nabla_wL(w)=2X^\top Xw-2X^\top y$</p>
 <p>令梯度为零：$X^\top Xw=X^\top y$，正规方程（Normal Equation）</p>
-<p>如果 (X^\top X) 可逆，则得到最小二乘闭式解：$w^*=(X^\top X)^{-1}X^\top y$.</p>
+<p>如果 $X^\top X$ 可逆，则得到最小二乘闭式解：$w^*=(X^\top X)^{-1}X^\top y$.</p>
 <p>另一个几何上的推导可以见<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV12vL7zjEwQ/">【中字】正交投影的公式（最小二乘里会用到）- 投影系列 第二集</a>。</p>
 <h3 id="Geometric-interpretation"><a href="#Geometric-interpretation" class="headerlink" title="Geometric interpretation"></a>Geometric interpretation</h3><p>$X^\top Xw=X^\top y$ 即 $X^\top(y-Xw)=0$</p>
-<p>上式表示，最优残差向量与 (X) 的每一个列向量都正交。</p>
+<p>上式表示，最优残差向量与 $X$ 的每一个列向量都正交。</p>
 <p>如何理解：矩阵 $X$ 的每个列向量都代表一种特征在所有样本上的取值，则这些列向量张成的空间 $\mathbb{R}^n$ 就是 $Xw$ 可以取的值。要最小化 $y$ 与 $Xw$ 的距离，即求 $y$ 到 $Xw$ 子空间的投影 $\hat{y}$，投影向量就是 $\hat{y}=Xw^*$.</p>
 <p>其中 $\hat y=X(X^\top X)^{-1}X^\top y$，我们称 $X(X^\top X)^{-1}X^\top $ 是投影矩阵。</p>
 <h3 id="Maximum-Likelihood-Estimation，MLE"><a href="#Maximum-Likelihood-Estimation，MLE" class="headerlink" title="Maximum Likelihood Estimation，MLE"></a>Maximum Likelihood Estimation，MLE</h3><p>最大似然估计（Maximum Likelihood Estimation，MLE）</p>
@@ -640,7 +641,7 @@ $$<br>把它展开，$L(w)=(Xw-y)^\top(Xw-y)=w^\top X^\top Xw-2w^\top X^\top y+y
 <li>似然性 $L(\theta|x)$ 则是从观测结果 $x$ 出发，分布函数的参数为 $\theta$ 的可能性大小；</li>
 </ul>
 <p>似然函数定义为 $L(\theta|x)=p(x|\theta)$，自变量为 $\theta$.</p>
-<p>假设真实数据满足：$ y_i=w^\top x_i+\varepsilon_i$，其中 $\varepsilon_i$ 是噪声，并且 $ \varepsilon_i\overset{iid}{\sim}\mathcal N(0,\sigma^2) $，也就是说，噪声独立同分布，服从均值为零、方差为 (\sigma^2) 的正态分布。</p>
+<p>假设真实数据满足：$ y_i=w^\top x_i+\varepsilon_i$，其中 $\varepsilon_i$ 是噪声，并且 $ \varepsilon_i\overset{iid}{\sim}\mathcal N(0,\sigma^2) $，也就是说，噪声独立同分布，服从均值为零、方差为 $\sigma^2$ 的正态分布。</p>
 <p>于是 $ y_i\mid x_i,w\sim \mathcal N(w^\top x_i,\sigma^2) $，其条件概率密度为 $p(y_i\mid x_i,w)= \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(y_i-w^\top x_i)^2}{2\sigma^2} \right)$.</p>
 <p>那么最大似然估计即求：</p>
 <p>$$
@@ -649,38 +650,38 @@ $$</p>
 <p>乘积不好处理，取对数：<br>$$
 \begin{aligned} \log L(w) &amp;=\sum_i\log p(y_i\mid x_i,w)\\ &amp;=-\frac{N}{2}\log(2\pi\sigma^2) -\frac{1}{2\sigma^2}\sum_i(y_i-w^\top x_i)^2 \end{aligned}
 $$</p>
-<p>假设 (\sigma^2) 固定，与 (w) 无关。第一项是常数，第二项是负的平方误差。所以最大化对数似然等价于最小化平方误差：</p>
+<p>假设 $\sigma^2$ 固定，与 $w$ 无关。第一项是常数，第二项是负的平方误差。所以最大化对数似然等价于最小化平方误差：</p>
 <p>$$
 \arg\max_w\log L(w) = \arg\min_w\sum_i(y_i-w^\top x_i)^2
 $$</p>
 <p>当然，这是在线性模型、独立同方差高斯噪声的假设下。如果噪声服从其它分布，最大似然估计可能就对应其它误差损失了。</p>
 <p>在分布下去理解，$E_{x}[E_{y|x}[(y-g(x))^2]]$ 如果 fix 住 $x$，那么 $g(x)$ 的最优值恰好就是 $E(y)$，所以最小二乘相对于预测 $y$ 的期望。传统上机器学习在预测一个量是否尽量准确。</p>
-<h3 id="凸性"><a href="#凸性" class="headerlink" title="凸性"></a>凸性</h3><p>一个定义在凸集 (C) 上的函数 (f) 是凸函数，当且仅当：<br>$$
+<h3 id="凸性"><a href="#凸性" class="headerlink" title="凸性"></a>凸性</h3><p>一个定义在凸集 $C$ 上的函数 $f$ 是凸函数，当且仅当：<br>$$
 f(\alpha x+(1-\alpha)y) \leq \alpha f(x)+(1-\alpha)f(y)
 $$</p>
-<p>对任意 (x,y\in C) 和 (\alpha\in[0,1]) 成立。</p>
+<p>对任意 $x,y\in C$ 和 $\alpha\in[0,1]$ 成立。</p>
 <p>对凸优化问题，局部最优解一定是全局最优解。</p>
 <p>对<strong>最小二乘</strong> $L(w)=\|Xw-y\|^2$，其 Hessian 为：$\nabla^2L(w)=2X^\top X$，所以对任意 $v$：$v^\top X^\top Xv=\|Xv\|^2\geq0$，所以 $X^\top X$ 半正定，最小二乘一定是凸优化问题。</p>
 <h3 id="近似解法"><a href="#近似解法" class="headerlink" title="近似解法"></a>近似解法</h3><p>如果不能直接求解，可以使用迭代优化算法。</p>
 <p><strong>梯度下降（Gradient Descent）</strong>：$w_{t+1}=w_t-\eta\nabla L(w_t)$</p>
-<p>这里 (\eta) 是学习率，决定每次沿负梯度方向走多远。</p>
+<p>这里 $\eta$ 是学习率，决定每次沿负梯度方向走多远。</p>
 <p><strong>牛顿迭代（Newton’s Method）</strong>：$w_{t+1} =w_t-[\nabla^2L(w_t)]^{-1}\nabla L(w_t)$</p>
 <p>它利用二阶导数信息，通常能获得更快的局部收敛，但计算和存储 Hessian 的代价更高。</p>
 <h3 id="Regularization-正则化"><a href="#Regularization-正则化" class="headerlink" title="Regularization 正则化"></a>Regularization 正则化</h3><p>正则化（Regularization）通过增加一个对模型复杂度的惩罚项，抑制过于复杂或极端的模型，防止 Overfitting。<br>$$
 \min_w L(w)+\lambda R(w)
-$$<br>其中 (L(w)) 是训练误差，(R(w)) 是正则项，(\lambda\geq0) 控制正则化强度。</p>
+$$<br>其中 $L(w)$ 是训练误差，$R(w)$ 是正则项，$\lambda\geq0$ 控制正则化强度。</p>
 <p><strong>Ridge Regression（岭回归）</strong>：</p>
 <p>采用下面这个目标函数：$J(w)=\frac12\|Xw-y\|^2+ \frac{\lambda}{2}\|w\|_2^2$</p>
-<p>对 (w) 求梯度：$\nabla J(w) =X^\top Xw-X^\top y+\lambda w$，令梯度为零：$(X^\top X+\lambda I)w=X^\top y$</p>
+<p>对 $w$ 求梯度：$\nabla J(w) =X^\top Xw-X^\top y+\lambda w$，令梯度为零：$(X^\top X+\lambda I)w=X^\top y$</p>
 <p>所以 $w_{\mathrm{Ridge}}= (X^\top X+\lambda I)^{-1}X^\top y$.</p>
-<p>把它与 OLS $w_{\mathrm{OLS}}=(X^\top X)^{-1}X^\top y$，可以发现 Ridge 相当于在 (X^\top X) 上加了一个 (\lambda I)。</p>
-<p>当 (\lambda&gt;0) 时，(X^\top X+\lambda I) 是正定矩阵，因此可逆。它也通常能改善数值稳定性。</p>
-<p>为什么它能缩小权重，以一维情况为例，$J(w)=\frac12\sum_i(y_i-wx_i)^2+ \frac{\lambda}{2}w^2$ 的最优解为：$w=\frac{\sum_i x_iy_i}{\sum_i x_i^2+\lambda}$，与没有正则化的结果相比，分母多出了一个 (\lambda)，当 (\lambda) 增大时，权重的绝对值会变小，逐渐趋近于零。</p>
+<p>把它与 OLS $w_{\mathrm{OLS}}=(X^\top X)^{-1}X^\top y$，可以发现 Ridge 相当于在 $X^\top X$ 上加了一个 $\lambda I$。</p>
+<p>当 $\lambda&gt;0$ 时，$X^\top X+\lambda I$ 是正定矩阵，因此可逆。它也通常能改善数值稳定性。</p>
+<p>为什么它能缩小权重，以一维情况为例，$J(w)=\frac12\sum_i(y_i-wx_i)^2+ \frac{\lambda}{2}w^2$ 的最优解为：$w=\frac{\sum_i x_iy_i}{\sum_i x_i^2+\lambda}$，与没有正则化的结果相比，分母多出了一个 $\lambda$，当 $\lambda$ 增大时，权重的绝对值会变小，逐渐趋近于零。</p>
 <p>这称作 Shrinkage（收缩），更大的正则化强度通常意味着模型更简单，方差更低，但偏差更大。</p>
 <p><strong>LASSO（L1 正则化）：</strong></p>
 <p>$J(w)=\frac12\|Xw-y\|^2+ \lambda\|w\|_1$</p>
 <p>相比 L2，L1 正则化的优点是，能够把一些权重直接压成零。这意味着它不仅可以抑制过拟合，还能自动进行特征选择（Feature Selection）。</p>
-<!-- Missing Typora image: /images/ml-notes/image-20261015223945048.png (zoom 33%) -->
+<p><img src="/images/ml-notes/image-20261226200359007.png" alt="image-20261226200359007"></p>
 <p>将无限制优化问题，利用拉格朗日乘子，转成有限制优化问题。在转化后的问题中，从去除掉限制的最优解（椭圆中点），不断降低误差，直到某一条等高线第一次接触可行域，即找到有限制优化问题的最优解。</p>
 <p>此时观察，对于 L1 约束区域，有尖角，第一次碰到的解容易落在坐标轴上；对于 L2 约束区域的解，不容易落在坐标轴上。所以 L1SSO 可以支持特征选择。</p>
 <p>TBD: Bias–Variance Tradeoff</p>
@@ -707,7 +708,7 @@ $$</p>
 <p>这个 loss function 称作 Binary Cross-Entropy（BCE，二元交叉熵）。</p>
 <p>这个 loss 的特性：当 $y_i=1$ 时 loss 为 $-\log p_i$，此时在接近 $0$ 的地方 loss 上升特别快，当 $y_i=0$ 也同理，所以模型对错误答案越自信，受到的惩罚力度会上升特别快。</p>
 <p><strong>交叉熵函数的梯度</strong></p>
-<p>为了化简方便，把偏置合并到 (w)，令 $z_i=w^\top x_i$，之后对 loss 代入 $p_i=\sigma(z_i)$，可以将损失写成 $J(w)=\sum_i \left[ \log(1+e^{z_i})-y_iz_i \right]$.</p>
+<p>为了化简方便，把偏置合并到 $w$，令 $z_i=w^\top x_i$，之后对 loss 代入 $p_i=\sigma(z_i)$，可以将损失写成 $J(w)=\sum_i \left[ \log(1+e^{z_i})-y_iz_i \right]$.</p>
 <p>对 $w$ 求梯度：$\nabla J(w)=\sum_i(\sigma(z_i)-y_i)x_i=X^\top(p-y)$，其中 $p$ 是预测概率 $\sigma(z_i)$ 构成的向量。</p>
 <p>统计学上它来自最大似然估计，优化角度上它具有更好的梯度性质和凸性。</p>
 <h2 id="SVM"><a href="#SVM" class="headerlink" title="SVM"></a>SVM</h2><p>每个样本点到超平面的几何间隔为 $\frac{y_i(w^\top x_i + b)}{\Vert{}w\Vert{}}$。通过固定函数间隔 $y_i(w^\top x_i + b) \ge 1$，最大化几何间隔 $\frac{2}{\Vert{}w\Vert{}}$ 等价于最小化 $\frac{1}{2}\Vert{}w\Vert{}^2$。<br>$$
@@ -1071,8 +1072,8 @@ $$</p>
 <p>Critic 可以用 $V_{\pi_\theta}(s)$ 来表示。上标 $\pi_\theta$ 代表这个 $V$ 观测的 Actor 的策略为 $\pi_\theta$。如图 14.22(a) 所示，其输入是 $s$，$V_{\pi_\theta}$ 就是一个函数，输出是一个标量 $V_{\pi_\theta}(s)$。</p>
 <p>价值函数 $V_{\pi_\theta}(s)$ 表示 Actor $\pi_\theta$ 看到观测接下来得到的折扣累积奖励（discounted cumulated reward）$G'$，即 $ G'_t=r_t+\gamma r_{t+1}+\gamma^2r_{t+2}+\cdots $。</p>
 <p>要预测 $E[V_{\pi_\theta}(s)]$。这里用一个 Network 去训练 $V$。</p>
-<p><strong>蒙特卡洛 （Monte Carlo，MC）</strong>：直接对一次 trajectory 的 $G'$ 作为数据进行训练，设 Critic 网络的参数为 (\phi)，Actor 的策略参数为 (\theta)。</p>
-<p>Critic 的损失函数为：$ \mathcal L(\phi)=\frac{1}{N}\sum_{i=1}^{N} \left(V_\phi^{\pi_\theta}(s_i)-G'_i\right)^2 $，然后通过梯度下降更新 (\phi)。</p>
+<p><strong>蒙特卡洛 （Monte Carlo，MC）</strong>：直接对一次 trajectory 的 $G'$ 作为数据进行训练，设 Critic 网络的参数为 $\phi$，Actor 的策略参数为 $\theta$。</p>
+<p>Critic 的损失函数为：$ \mathcal L(\phi)=\frac{1}{N}\sum_{i=1}^{N} \left(V_\phi^{\pi_\theta}(s_i)-G'_i\right)^2 $，然后通过梯度下降更新 $\phi$。</p>
 <p><strong>时序差分（Temporal-Difference，TD）</strong>：<br>$$
 \begin{aligned}
 V_{\pi_\theta}(s_t)
