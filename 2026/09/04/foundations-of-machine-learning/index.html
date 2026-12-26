@@ -29,7 +29,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://do-while-true.github.io/images/foundations/6b562e187f3b338c1044ae4bfcf7601b32773300.png">
 <meta property="article:published_time" content="2026-09-04T09:33:00.000Z">
-<meta property="article:modified_time" content="2026-09-18T09:26:26.157Z">
+<meta property="article:modified_time" content="2026-12-26T12:02:07.000Z">
 <meta property="article:author" content="do-while-true">
 <meta property="article:tag" content="Machine Learning">
 <meta name="twitter:card" content="summary">
@@ -127,17 +127,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">1</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">2</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories<span class="badge">2</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories<span class="badge">3</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">4</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">5</span></a>
 
   </li>
   </ul>
@@ -198,7 +198,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2026-09-18 17:26:26" itemprop="dateModified" datetime="2026-09-18T17:26:26+08:00">2026-09-18</time>
+                <time title="Modified: 2026-12-26 20:02:07" itemprop="dateModified" datetime="2026-12-26T20:02:07+08:00">2026-12-26</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -230,9 +230,10 @@
 <p>它们属于对应集合，concept $c\in \mathcal{C}$ 以及 hypothesis $h\in \mathcal{H}$。</p>
 <p>consistent <strong>vs</strong> computational cost <strong>trade-off</strong>：$\mathcal{H}$ 越大，$\mathcal{C,H}$ 交集越大 (consistent)，但是对应计算复杂度更大 (computational cost)</p>
 <p>同时 $\mathcal{H}$ 过大/小也会出现 overfitting 或者 underfitting 的问题。</p>
-<p><strong>Definition (PAC-learning)</strong>: A concept class $\mathcal{C}$ is <strong>PAC-learnable</strong> if there exists an algorithm $\mathcal{A}$ such that for all $\varepsilon &gt; 0$, $\delta &gt; 0$, for all distributions $\mathcal{D}$, and for all $c \in \mathcal{C}$:</p>
-<script type="math/tex; mode=display">
-\forall m \ge \text{poly}\left(\frac{1}{\varepsilon}, \frac{1}{\delta}, n, \text{size}(c)\right), \quad \Pr_{S \sim \mathcal{D}^m}\Big(R(h_S) \le \varepsilon\Big) \ge 1 - \delta</script><ul>
+<p><strong>Definition (PAC-learning)</strong>: A concept class $\mathcal{C}$ is <strong>PAC-learnable</strong> if there exists an algorithm $\mathcal{A}$ such that for all $\varepsilon &gt; 0$, $\delta &gt; 0$, for all distributions $\mathcal{D}$, and for all $c \in \mathcal{C}$:<br>$$
+\forall m \ge \text{poly}\left(\frac{1}{\varepsilon}, \frac{1}{\delta}, n, \text{size}(c)\right), \quad \Pr_{S \sim \mathcal{D}^m}\Big(R(h_S) \le \varepsilon\Big) \ge 1 - \delta
+$$</p>
+<ul>
 <li>$n$：表示 Sample $x$ 的维度/编码复杂度；</li>
 <li>$\text{size}(c)$：表示描述 concept $c$ 或者 hypothesis 的表示大小/复杂度；</li>
 </ul>
@@ -246,7 +247,7 @@
 <p>也就是说，在样本数 $m$ 足够大时，在 $\mathcal{D}$ 中采样得到 $\mathcal{S}$，其 Generalization Error 是 <strong>Probably Approximately Correct</strong> 的。</p>
 <p>更进一步地, if $\mathcal{A}$ runs in $\text{poly}\left(\frac{1}{\varepsilon}, \frac{1}{\delta}, n, \text{size}(c)\right)$，则称其 efficiently PAC-learnable .</p>
 <p>注意这里是对一个 concept 集合 $\mathcal{C}$ 而言的，不是对特定的一种情况 concept $c$。</p>
-<h3 id="Unbiased-Estimator"><a href="#Unbiased-Estimator" class="headerlink" title="Unbiased Estimator"></a>Unbiased Estimator</h3><p>设在某应用场景下（例如观测赤道地区的温度指标），观测样本 $X_1, \dots, X_n$ 为独立同分布（i.i.d.）的随机变量： <script type="math/tex">X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{D}</script></p>
+<h3 id="Unbiased-Estimator"><a href="#Unbiased-Estimator" class="headerlink" title="Unbiased Estimator"></a>Unbiased Estimator</h3><p>设在某应用场景下（例如观测赤道地区的温度指标），观测样本 $X_1, \dots, X_n$ 为独立同分布（i.i.d.）的随机变量： $$X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{D}$$</p>
 <ul>
 <li>$\mathbb{E}[X_i]=\mu$</li>
 <li>$\text{Var}[X_i] = \sigma^2$</li>
@@ -259,10 +260,10 @@
 <p>Concentration（测度集中）: </p>
 <p>Chebyshev’s Inequality： 对于任意随机变量 $X$ 及其偏离阈值 $t &gt; 0$ 有： $\Pr(|X - \mathbb{E}[X]| \ge t) \le \frac{\text{Var}[X]}{t^2}$</p>
 <p>令 $t = \varepsilon \mu$，$\Pr(|\bar{X} - \mu| \ge \varepsilon \mu) \le \frac{\text{Var}[\bar{X}]}{(\varepsilon \mu)^2} = \frac{\frac{\sigma^2}{n}}{\varepsilon^2 \mu^2} = \frac{\sigma^2}{\varepsilon^2 \mu^2 n}$。</p>
-<p>PAC框架中，需要单次估计至少 $1 - \delta$ 的置信度，则</p>
-<script type="math/tex; mode=display">
+<p>PAC框架中，需要单次估计至少 $1 - \delta$ 的置信度，则<br>$$
 \Pr(|\bar{X} - \mu| \ge \varepsilon \mu) \le \frac{\sigma^2}{\varepsilon^2 \mu^2 n} \le \delta\\
-\Longrightarrow n \ge \frac{\sigma^2}{\varepsilon^2 \mu^2 \delta}=\text{poly}(\frac{1}{\varepsilon},\frac{1}{\delta})</script><p>其中 sample 度量维度为 $1$，因为只有一维标量 label (or value) 即预测温度；由于直接给出预测值 hypothesis size 视作常数。</p>
+\Longrightarrow n \ge \frac{\sigma^2}{\varepsilon^2 \mu^2 \delta}=\text{poly}(\frac{1}{\varepsilon},\frac{1}{\delta})
+$$<br>其中 sample 度量维度为 $1$，因为只有一维标量 label (or value) 即预测温度；由于直接给出预测值 hypothesis size 视作常数。</p>
 <blockquote>
 <p>ERM 任务，使用最小二乘损失，其解为 sample mean，model size 视作常数。</p>
 </blockquote>
@@ -273,74 +274,82 @@
 <p>假设二分类数据集，模型是记忆所有的正类样本。遇到相同的就为正，否则为负。</p>
 </blockquote>
 <h2 id="Generalization-Bounds"><a href="#Generalization-Bounds" class="headerlink" title="Generalization Bounds"></a>Generalization Bounds</h2><h3 id="Theorem-2-5-Learning-bound-—-finite-mathcal-H-consistent-case"><a href="#Theorem-2-5-Learning-bound-—-finite-mathcal-H-consistent-case" class="headerlink" title="Theorem 2.5 (Learning bound — finite $\mathcal{H}$, consistent case)"></a>Theorem 2.5 (Learning bound — finite $\mathcal{H}$, consistent case)</h3><p><strong>Theorem 2.5 (Learning bound — finite $\mathcal{H}$, consistent case)</strong>，考虑 hypothesis set $\mathcal{H}$ finite 且 consistent 的情况下，let  $\mathcal{A}$ be the algorithm that for any concept $c\in \mathcal{H}$ and I.I.D. Sample $S$，$\mathcal{A}$ 给出的 $h_S$ 满足 Training Error $\widehat{R}_S(h_S) = 0$，则 for any $\epsilon,\delta&gt;0$，概率 $\mathbb{P}_{S \sim \mathcal{D}^m} [R(h_S) \le \epsilon] \ge 1 - \delta$ holds if $m \ge \frac{1}{\epsilon} \left( \log |\mathcal{H}| + \log \frac{1}{\delta} \right)$。</p>
-<p>将其改写为等价的 Generalization bound 的形式（由于任意满足条件的 $\epsilon$ 均成立，故可取 $\epsilon=\frac{1}{m}\left( \log |\mathcal{H}| + \log \frac{1}{\delta} \right)$，此时原命题等价于</p>
-<script type="math/tex; mode=display">
-\Longleftrightarrow R(h_S) \le \frac{1}{m} \left( \log |\mathcal{H}| + \log \frac{1}{\delta} \right)\quad w.p. 1-\delta</script><p>Proof: 考虑问题的反面，如果学到的 $h_S$ 满足 $R(h_S)&gt;\epsilon$，说明 $h_S$ 在分布 $D$ 中有 $&gt;\epsilon$ 的概率出错。而 $S$ 是 I.I.D. 选取的，则 $Pr\left(\widehat{R}_S(h_S) = \frac{1}{m}\sum\limits_{i=1}^m\mathbb{1}_{h(x_i)\neq y_i}=0\right)\leq (1-\epsilon)^m$，即每次抽样都抽到表现正确的 example。令 $\mathcal{H}_\epsilon = \{h \in \mathcal{H}: R(h) &gt; \epsilon\}$，则失败即选取到 $\mathcal{H}_{\epsilon}$ 内满足 $\widehat{R}_S(h) = 0$ 的 $h$，那么计算存在这样一个 $h$ 的概率。</p>
-<script type="math/tex; mode=display">
+<p>将其改写为等价的 Generalization bound 的形式（由于任意满足条件的 $\epsilon$ 均成立，故可取 $\epsilon=\frac{1}{m}\left( \log |\mathcal{H}| + \log \frac{1}{\delta} \right)$，此时原命题等价于<br>$$
+\Longleftrightarrow R(h_S) \le \frac{1}{m} \left( \log |\mathcal{H}| + \log \frac{1}{\delta} \right)\quad w.p. 1-\delta
+$$<br>Proof: 考虑问题的反面，如果学到的 $h_S$ 满足 $R(h_S)&gt;\epsilon$，说明 $h_S$ 在分布 $D$ 中有 $&gt;\epsilon$ 的概率出错。而 $S$ 是 I.I.D. 选取的，则 $Pr\left(\widehat{R}_S(h_S) = \frac{1}{m}\sum\limits_{i=1}^m\mathbb{1}_{h(x_i)\neq y_i}=0\right)\leq (1-\epsilon)^m$，即每次抽样都抽到表现正确的 example。令 $\mathcal{H}_\epsilon = \{h \in \mathcal{H}: R(h) &gt; \epsilon\}$，则失败即选取到 $\mathcal{H}_{\epsilon}$ 内满足 $\widehat{R}_S(h) = 0$ 的 $h$，那么计算存在这样一个 $h$ 的概率。</p>
+<p>$$
 \begin{aligned}
-\mathbb{P} \left[ \exists h \in \mathcal{H}_\epsilon: \widehat{R}_S(h) = 0 \right] &= \mathbb{P} \left[ \widehat{R}_S(h_1) = 0 \lor \dots \lor \widehat{R}_S(h_{|\mathcal{H}_\epsilon|}) = 0 \right] \\
-&\le \sum_{h \in \mathcal{H}_\epsilon} \mathbb{P} \left[ \widehat{R}_S(h) = 0 \right] \qquad \text{(union bound)} \\
-&\le \sum_{h \in \mathcal{H}_\epsilon} (1 - \epsilon)^m \le |\mathcal{H}|(1 - \epsilon)^m \le |\mathcal{H}|e^{-m\epsilon}.
-\end{aligned}</script><p>令 $|\mathcal{H}|e^{-m\epsilon}\leq \delta$ (失败率) 则得到 $m\geq \frac{1}{\epsilon}(\log H+\log\frac{1}{\delta})$，PAC-learning。</p>
+\mathbb{P} \left[ \exists h \in \mathcal{H}_\epsilon: \widehat{R}_S(h) = 0 \right] &amp;= \mathbb{P} \left[ \widehat{R}_S(h_1) = 0 \lor \dots \lor \widehat{R}_S(h_{|\mathcal{H}_\epsilon|}) = 0 \right] \\
+&amp;\le \sum_{h \in \mathcal{H}_\epsilon} \mathbb{P} \left[ \widehat{R}_S(h) = 0 \right] \qquad \text{(union bound)} \\
+&amp;\le \sum_{h \in \mathcal{H}_\epsilon} (1 - \epsilon)^m \le |\mathcal{H}|(1 - \epsilon)^m \le |\mathcal{H}|e^{-m\epsilon}.
+\end{aligned}
+$$<br>令 $|\mathcal{H}|e^{-m\epsilon}\leq \delta$ (失败率) 则得到 $m\geq \frac{1}{\epsilon}(\log H+\log\frac{1}{\delta})$，PAC-learning。</p>
 <p>所以，Under finite $H$, <strong>consistent</strong> algorithm $A$ is <strong>PAC-learnable</strong> algorithm.</p>
 <p>回顾一下，如果 Algorithm $\mathcal{A}$ 总能找到 consistent hypothesis, 并且 sample 足够大时，它在泛化误差上的表现不会太差，要不然它是以很低的概率才能恰好命中自己会的那些 training data。</p>
 <h4 id="Example-2-6-Conjunction-of-Boolean-literals"><a href="#Example-2-6-Conjunction-of-Boolean-literals" class="headerlink" title="[Example 2.6] Conjunction of Boolean literals"></a>[Example 2.6] Conjunction of Boolean literals</h4><p>要预测一个输入在合取范式下的结果 (positive, or negative)，给定很多 examples 有 positive 和 negative 的。执行算法：先假设所有文字和其反面都在合取范式中，每次得到一个 positive example 时将其违反的文字去除。例如 $(1,1,0,0)$ 会将 $\bar{x_1},\bar{x_2},x_3,x_4$ 去除。那么得到的合取范式肯定会对 positive example 预测正确，由于可能去除本应该去除的文字，所以该合取范式会比真正的合取范式更严格，那么对 negative example 也可以预测正确。</p>
-<p>现在我们来看 hypothesis set $\mathcal{H}$，对每个文字存在三种情况：$x,\bar x,\empty$，分别要求 positive, negative, unknown，所以 $|\mathcal{H}|=|\mathcal{C}|=3^n$，根据定理，有 $m \ge \frac{1}{\epsilon} \left( (\log 3)n + \log \frac{1}{\delta} \right)$，PAC-learnable，同时也是 efficient PAC-learnable。</p>
+<p>现在我们来看 hypothesis set $\mathcal{H}$，对每个文字存在三种情况：$x,\bar x,\emptyset$，分别要求 positive, negative, unknown，所以 $|\mathcal{H}|=|\mathcal{C}|=3^n$，根据定理，有 $m \ge \frac{1}{\epsilon} \left( (\log 3)n + \log \frac{1}{\delta} \right)$，PAC-learnable，同时也是 efficient PAC-learnable。</p>
 <h3 id="Learning-bound-—-finite-mathcal-H-inconsistent-case"><a href="#Learning-bound-—-finite-mathcal-H-inconsistent-case" class="headerlink" title="Learning bound — finite $\mathcal{H}$, inconsistent case"></a>Learning bound — finite $\mathcal{H}$, inconsistent case</h3><p>Hoeffding’s inequality: 设 $X_1, X_2, \dots, X_n$ 为相互独立的随机变量，且每个 $X_i$ 几乎必然取值于有界闭区间 $[a_i, b_i]$。其均值 $\bar{X} = \frac{1}{n} \sum_{i=1}^n X_i$，对于任意常数 $t &gt; 0$，单侧偏差界 $P(\bar{X} - \mathbb{E}[\bar{X}] \ge t) \le \exp\left( - \frac{2 n^2 t^2}{\sum_{i=1}^n (b_i - a_i)^2} \right)$，其几何意义是测度几乎集中在均值附近。</p>
 <p>在 inconsistent case 中 $\widehat{R}_S(h)\neq 0,\mathbb{E}\left(\widehat{R}_S(h)\right)=R(h)$，那么就可以用 Heffding’s inequality 去 bound 住 $R(h)$，对于 $\widehat{R}_S(h)=\sum\frac{1}{m}\mathbb{1}_{h_S(x_i)\neq y_i}$ 则 $\sum(b_i-a_i)^2=\frac{1}{m}$ 所以有 $\underset{S \sim \mathcal{D}^m}{\Pr} \left( \left\vert{} \widehat{R}_S(h) - R(h) \right\vert{} \ge \varepsilon \right) \le 2\exp(-2m\varepsilon^2)$ 令其 $=\delta$，所以化简得到</p>
-<p>$\Rightarrow$ single hypothesis: $h \colon \mathcal{X} \to \{0, 1\}$, $\forall \delta &gt; 0$, w.p. $\ge 1 - \delta$:</p>
-<script type="math/tex; mode=display">
-\underline{R(h)} \le \widehat{R}_S(h) + \sqrt{\frac{\log \frac{2}{\delta}}{2m}}</script><h3 id="Theorem-2-13-Learning-bound-—-finite-H-inconsistent-case"><a href="#Theorem-2-13-Learning-bound-—-finite-H-inconsistent-case" class="headerlink" title="Theorem 2.13 (Learning bound — finite H, inconsistent case)"></a>Theorem 2.13 (Learning bound — finite H, inconsistent case)</h3><p><strong>Theorem 2.13 (Learning bound — finite $\mathcal{H}$, inconsistent case)</strong> Let $\mathcal{H}$ be a finite hypothesis set. Then, for any $\delta &gt; 0$, with probability at least $1 - \delta$, the following inequality holds:</p>
-<script type="math/tex; mode=display">
-\forall h \in \mathcal{H}, \quad R(h) \le \widehat{R}_S(h) + \sqrt{\frac{\log \vert{}\mathcal{H}\vert{} + \log \frac{2}{\delta}}{2m}} \tag{2.20}</script><p>Proof (Obviously):</p>
-<script type="math/tex; mode=display">
-\begin{align}
-\mathbb{P} \left[ \exists h \in \mathcal{H} : |\widehat{R}_S(h) - R(h)| > \epsilon \right] &= \mathbb{P} \left[ (|\widehat{R}_S(h_1) - R(h_1)| > \epsilon) \lor \dots \lor (|\widehat{R}_S(h_{|\mathcal{H}|}) - R(h_{|\mathcal{H}|})| > \epsilon) \right] \\ &\le \sum_{h \in \mathcal{H}} \mathbb{P} \left[ |\widehat{R}_S(h) - R(h)| > \epsilon \right] \\ &\le 2|\mathcal{H}| \exp(-2m\epsilon^2)=\delta
-\end{align}</script><p>利用 Union Bound，再令最后 bound 的概率为 $\delta$，最后解得 $\epsilon = \sqrt{\frac{\log \vert{}\mathcal{H}\vert{} + \log \frac{2}{\delta}}{2m}}$，那么</p>
-<p>对 hypothesis class 内<strong>所有</strong> hypothesis $h \in \mathcal{H}$ 同时成立 w.p. $\geq 1-\delta$：</p>
-<script type="math/tex; mode=display">
-R(h) \le \widehat{R}_S(h) + \epsilon = \widehat{R}_S(h) + \sqrt{\frac{\log \vert{}\mathcal{H}\vert{} + \log \frac{2}{\delta}}{2m}}</script><h3 id="Agnostic-PAC-learning"><a href="#Agnostic-PAC-learning" class="headerlink" title="Agnostic PAC-learning"></a>Agnostic PAC-learning</h3><p>当输出是随机分布的。</p>
-<p><strong>Definition 2.14 (Agnostic PAC-learning)</strong> <em>Let $\mathcal{H}$ be a hypothesis set. $\mathcal{A}$ is an agnostic PAC-learning algorithm if there exists a polynomial function $\operatorname{poly}(\cdot, \cdot, \cdot, \cdot)$ such that for any $\epsilon &gt; 0$ and $\delta &gt; 0$, for all distributions $\mathcal{D}$ over $\mathcal{X} \times \mathcal{Y}$, the following holds for any sample size $m \ge \operatorname{poly}(1/\epsilon, 1/\delta, n, \operatorname{size}(c))$:</em></p>
-<script type="math/tex; mode=display">
-\underset{S \sim \mathcal{D}^m}{\mathbb{P}} \left[ R(h_S) - \min_{h \in \mathcal{H}} R(h) \le \epsilon \right] \ge 1 - \delta. \tag{2.21}</script><p><em>If $\mathcal{A}$ further runs in $\operatorname{poly}(1/\epsilon, 1/\delta, n)$, then it is said to be an efficient agnostic PAC-learning algorithm.</em></p>
+<p>$\Rightarrow$ single hypothesis: $h \colon \mathcal{X} \to \{0, 1\}$, $\forall \delta &gt; 0$, w.p. $\ge 1 - \delta$:<br>$$
+\underline{R(h)} \le \widehat{R}_S(h) + \sqrt{\frac{\log \frac{2}{\delta}}{2m}}
+$$</p>
+<h3 id="Theorem-2-13-Learning-bound-—-finite-H-inconsistent-case"><a href="#Theorem-2-13-Learning-bound-—-finite-H-inconsistent-case" class="headerlink" title="Theorem 2.13 (Learning bound — finite H, inconsistent case)"></a>Theorem 2.13 (Learning bound — finite H, inconsistent case)</h3><p><strong>Theorem 2.13 (Learning bound — finite $\mathcal{H}$, inconsistent case)</strong> Let $\mathcal{H}$ be a finite hypothesis set. Then, for any $\delta &gt; 0$, with probability at least $1 - \delta$, the following inequality holds:<br>$$
+\forall h \in \mathcal{H}, \quad R(h) \le \widehat{R}_S(h) + \sqrt{\frac{\log \vert{}\mathcal{H}\vert{} + \log \frac{2}{\delta}}{2m}} \tag{2.20}
+$$<br>Proof (Obviously):<br>$$
+\begin{align*}
+\mathbb{P} \left[ \exists h \in \mathcal{H} : |\widehat{R}_S(h) - R(h)| &gt; \epsilon \right] &amp;= \mathbb{P} \left[ (|\widehat{R}_S(h_1) - R(h_1)| &gt; \epsilon) \lor \dots \lor (|\widehat{R}_S(h_{|\mathcal{H}|}) - R(h_{|\mathcal{H}|})| &gt; \epsilon) \right] \\ &amp;\le \sum_{h \in \mathcal{H}} \mathbb{P} \left[ |\widehat{R}_S(h) - R(h)| &gt; \epsilon \right] \\ &amp;\le 2|\mathcal{H}| \exp(-2m\epsilon^2)=\delta
+\end{align*}
+$$<br>利用 Union Bound，再令最后 bound 的概率为 $\delta$，最后解得 $\epsilon = \sqrt{\frac{\log \vert{}\mathcal{H}\vert{} + \log \frac{2}{\delta}}{2m}}$，那么</p>
+<p>对 hypothesis class 内<strong>所有</strong> hypothesis $h \in \mathcal{H}$ 同时成立 w.p. $\geq 1-\delta$：<br>$$
+R(h) \le \widehat{R}_S(h) + \epsilon = \widehat{R}_S(h) + \sqrt{\frac{\log \vert{}\mathcal{H}\vert{} + \log \frac{2}{\delta}}{2m}}
+$$</p>
+<h3 id="Agnostic-PAC-learning"><a href="#Agnostic-PAC-learning" class="headerlink" title="Agnostic PAC-learning"></a>Agnostic PAC-learning</h3><p>当输出是随机分布的。</p>
+<p><strong>Definition 2.14 (Agnostic PAC-learning)</strong> <em>Let $\mathcal{H}$ be a hypothesis set. $\mathcal{A}$ is an agnostic PAC-learning algorithm if there exists a polynomial function $\operatorname{poly}(\cdot, \cdot, \cdot, \cdot)$ such that for any $\epsilon &gt; 0$ and $\delta &gt; 0$, for all distributions $\mathcal{D}$ over $\mathcal{X} \times \mathcal{Y}$, the following holds for any sample size $m \ge \operatorname{poly}(1/\epsilon, 1/\delta, n, \operatorname{size}(c))$:</em><br>$$
+\underset{S \sim \mathcal{D}^m}{\mathbb{P}} \left[ R(h_S) - \min_{h \in \mathcal{H}} R(h) \le \epsilon \right] \ge 1 - \delta. \tag{2.21}
+$$<br><em>If $\mathcal{A}$ further runs in $\operatorname{poly}(1/\epsilon, 1/\delta, n)$, then it is said to be an efficient agnostic PAC-learning algorithm.</em></p>
 <h2 id="Rademacher-Complexity"><a href="#Rademacher-Complexity" class="headerlink" title="Rademacher Complexity"></a>Rademacher Complexity</h2><h3 id="Definition-1"><a href="#Definition-1" class="headerlink" title="Definition"></a>Definition</h3><p>The family of loss functions associated with $\mathcal{H}$: $\mathcal{G} = \{g \colon (x, y) \mapsto L(h(x), y) \colon h \in \mathcal{H}\}$，即对于所有 hypothesis $h$，它对应的 loss function 构成的集合。</p>
-<p><strong>Definition 3.1 (Empirical Rademacher complexity)</strong> Let $\mathcal{G}$ be a family of functions mapping from $\mathcal{Z}$ to $[a, b]$ and $S = (z_1, \dots, z_m)$ a fixed sample of size $m$ with elements in $\mathcal{Z}$. Then, the <strong>empirical Rademacher complexity</strong> of $\mathcal{G}$ with respect to the sample $S$ is defined as:</p>
-<script type="math/tex; mode=display">
-\widehat{\mathfrak{R}}_S(\mathcal{G}) = \underset{\boldsymbol{\sigma}}{\mathbb{E}}\left[\sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i g(z_i)\right]</script><p>其中 $\sigma$ 是一个由 $\{-1,+1\}$ 各 w.p. $\frac{1}{2}$ 构成的向量，为随机噪声。$\widehat{\mathfrak{R}}_S(\mathcal{G}) = \underset{\boldsymbol{\sigma}}{\mathbb{E}}\left[\sup_{g \in \mathcal{G}} \frac{\boldsymbol{\sigma} \cdot \mathbf{g}_S}{m}\right]$，其中内积是衡量相似度的指标，所以此处反映了 loss functions family $\mathcal{G}$ 对随机噪声的拟合能力 / 表达能力。</p>
-<p><strong>Definition 3.2 (Rademacher complexity)</strong> </p>
-<script type="math/tex; mode=display">
-\mathfrak{R}_m(\mathcal{G}) = \underset{S \sim \mathcal{D}^m}{\mathbb{E}} [\widehat{\mathfrak{R}}_S(\mathcal{G})]</script><h3 id="Theorem-1"><a href="#Theorem-1" class="headerlink" title="Theorem 1"></a><strong>Theorem 1</strong></h3><p>对 i.i.d. Sample $\mathcal{S}$ of size $m$, w.p. $\geq 1-\delta$, $\forall g\in \mathcal{G}$，存在泛化界</p>
-<script type="math/tex; mode=display">
-\begin{align}
+<p><strong>Definition 3.1 (Empirical Rademacher complexity)</strong> Let $\mathcal{G}$ be a family of functions mapping from $\mathcal{Z}$ to $[a, b]$ and $S = (z_1, \dots, z_m)$ a fixed sample of size $m$ with elements in $\mathcal{Z}$. Then, the <strong>empirical Rademacher complexity</strong> of $\mathcal{G}$ with respect to the sample $S$ is defined as:<br>$$
+\widehat{\mathfrak{R}}_S(\mathcal{G}) = \underset{\boldsymbol{\sigma}}{\mathbb{E}}\left[\sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i g(z_i)\right]
+$$<br>其中 $\sigma$ 是一个由 $\{-1,+1\}$ 各 w.p. $\frac{1}{2}$ 构成的向量，为随机噪声。$\widehat{\mathfrak{R}}_S(\mathcal{G}) = \underset{\boldsymbol{\sigma}}{\mathbb{E}}\left[\sup_{g \in \mathcal{G}} \frac{\boldsymbol{\sigma} \cdot \mathbf{g}_S}{m}\right]$，其中内积是衡量相似度的指标，所以此处反映了 loss functions family $\mathcal{G}$ 对随机噪声的拟合能力 / 表达能力。</p>
+<p><strong>Definition 3.2 (Rademacher complexity)</strong><br>$$
+\mathfrak{R}_m(\mathcal{G}) = \underset{S \sim \mathcal{D}^m}{\mathbb{E}} [\widehat{\mathfrak{R}}_S(\mathcal{G})]
+$$</p>
+<h3 id="Theorem-1"><a href="#Theorem-1" class="headerlink" title="Theorem 1"></a><strong>Theorem 1</strong></h3><p>对 i.i.d. Sample $\mathcal{S}$ of size $m$, w.p. $\geq 1-\delta$, $\forall g\in \mathcal{G}$，存在泛化界<br>$$
+\begin{align*}
 \mathbb{E}[g(z)] \le \frac{1}{m} \sum_{i=1}^m g(z_i) + 2\mathfrak{R}_m(\mathcal{G}) + \sqrt{\frac{\log \frac{1}{\delta}}{2m}}\tag{3.3}
 \\
 \mathbb{E}[g(z)] \le \frac{1}{m} \sum_{i=1}^m g(z_i) + 2\widehat{\mathfrak{R}}_S(\mathcal{G}) + 3\sqrt{\frac{\log \frac{2}{\delta}}{2m}}\tag{3.4}
-\end{align}</script><p>Proof: 定义 $g$ 在 $S$ 上的 empirical average $\widehat{\mathbb{E}}_S[g] = \frac{1}{m} \sum_{i=1}^m g(z_i)$. 对 Sample $S$ 定义</p>
-<script type="math/tex; mode=display">
-\Phi(S) = \sup_{g \in \mathcal{G}} \left(\mathbb{E}[g] - \widehat{\mathbb{E}}_S[g]\right)</script><p>由于 $\Phi(S) = \sup_{g \in \mathcal{G}} \left(\mathbb{E}[g] - \widehat{\mathbb{E}}_S[g]\right)\geq \mathbb{E}[g] - \widehat{\mathbb{E}}_S[g],\forall g\in \mathcal{G}$，对 $(3.3)$ 仅需证明 $\Phi(S)\leq 2\mathfrak{R}_m(\mathcal{G}) + \sqrt{\frac{\log \frac{1}{\delta}}{2m}}$。</p>
+\end{align*}
+$$<br>Proof: 定义 $g$ 在 $S$ 上的 empirical average $\widehat{\mathbb{E}}_S[g] = \frac{1}{m} \sum_{i=1}^m g(z_i)$. 对 Sample $S$ 定义<br>$$
+\Phi(S) = \sup_{g \in \mathcal{G}} \left(\mathbb{E}[g] - \widehat{\mathbb{E}}_S[g]\right)
+$$<br>由于 $\Phi(S) = \sup_{g \in \mathcal{G}} \left(\mathbb{E}[g] - \widehat{\mathbb{E}}_S[g]\right)\geq \mathbb{E}[g] - \widehat{\mathbb{E}}_S[g],\forall g\in \mathcal{G}$，对 $(3.3)$ 仅需证明 $\Phi(S)\leq 2\mathfrak{R}_m(\mathcal{G}) + \sqrt{\frac{\log \frac{1}{\delta}}{2m}}$。</p>
+<p>其中 $\sup_{g \in \mathcal{G}} \left|\mathbb{E}[g] -  \widehat{\mathbb{E}}_S[g]\right|$ 也可以用 Radmacher 来 bound 住（双边的），仅需要将 McDiarmid 不等式改成双边的，<strong>bounding uniform convergence</strong> 统计学习在泛化理论上的一个重要基础，增加数据量让整个数据集上的<strong>所有</strong>（可能无限多）模型 risk 和 generalization risk 不会相差太多。</p>
 <blockquote>
 <p><strong>McDiarmid 不等式</strong></p>
-<p>对于 $m$ 个<strong>独立</strong>随机变量 $X_i \in \mathcal{X}$，若函数 $f$ 满足 Lipschitz condition 即 $\vert{}f(X_1, \cdots, X_{i-1}, X_i, X_{i+1}, \cdots, X_m) - f(X_1, \cdots, X_{i-1}, X_i’, X_{i+1}, \cdots, x_m)\vert{} \le c_i$，则对于任意 $\varepsilon &gt; 0$，有：</p>
-<script type="math/tex; mode=display">
-\Pr(f(X_1, \cdots, X_m) - \mathbb{E}[f(X_1, \cdots, X_m)] \ge \varepsilon) \le \exp\left(-\frac{\varepsilon^2}{2\sum_{i=1}^m c_i^2}\right)</script><p>当 $f$ 为 $\sum$ 时就是 Hoeffding 不等式。</p>
+<p>对于 $m$ 个<strong>独立</strong>随机变量 $X_i \in \mathcal{X}$，若函数 $f$ 满足 Lipschitz condition 即 $\vert{}f(X_1, \cdots, X_{i-1}, X_i, X_{i+1}, \cdots, X_m) - f(X_1, \cdots, X_{i-1}, X_i', X_{i+1}, \cdots, x_m)\vert{} \le c_i$，则对于任意 $\varepsilon &gt; 0$，有：<br>$$
+\Pr(f(X_1, \cdots, X_m) - \mathbb{E}[f(X_1, \cdots, X_m)] \ge \varepsilon) \le \exp\left(-\frac{\varepsilon^2}{2\sum_{i=1}^m c_i^2}\right)
+$$</p>
+<p>当 $f$ 为 $\sum$ 时就是 Hoeffding 不等式。</p>
 <p><a target="_blank" rel="noopener" href="https://tcs.nju.edu.cn/wiki/index.php?title=%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1_(Spring_2025">Reference</a>/Bounded_Difference_Method)</p>
 </blockquote>
-<p>考察 $\Phi(S)$ 是否满足 Lipschitz 条件，它是在随机变量 $S=(S_1,S_2,\ldots,S_m)$，那么 $\Phi(S’)-\Phi(S)=\sup\left(\widehat{\mathbb{E}}_S[g]-\widehat{\mathbb{E}}_S’[g]\right)=\sup\left(\frac{1}{m}\left(g(z_i)-g(z’_i)\right)\right)=\frac{1}{m}$，此处不妨 bound 住损失函数 $\mathcal{L}: \mathcal{Y}\times \mathcal{Y}\to \mathcal{R}_{[0,1]}$（因为 $\mathcal{R}$ 与 $\mathcal{R}_{[0,1]}$ 存在双射例如 $\arctan$）。</p>
+<p>考察 $\Phi(S)$ 是否满足 Lipschitz 条件，它是在随机变量 $S=(S_1,S_2,\ldots,S_m)$，那么 $\Phi(S')-\Phi(S)=\sup\left(\widehat{\mathbb{E}}_S[g]-\widehat{\mathbb{E}}_S'[g]\right)=\sup\left(\frac{1}{m}\left(g(z_i)-g(z'_i)\right)\right)=\frac{1}{m}$，此处不妨 bound 住损失函数 $\mathcal{L}: \mathcal{Y}\times \mathcal{Y}\to \mathcal{R}_{[0,1]}$（因为 $\mathcal{R}$ 与 $\mathcal{R}_{[0,1]}$ 存在双射例如 $\arctan$）。</p>
 <p>所以 $\Phi(S)$ 是 $\frac{1}{m}$ Lipschitz 的，故 $\Pr\left(\Phi(S)\leq \mathbb{E}\left[\Phi (S)\right]+t\right) \le \exp\left(-2m{t^2}\right)=\delta$，解得 $t=\sqrt{\frac{\log \frac{1}{\delta}}{2m}}$，w.p. $\geq 1-\delta$。</p>
 <p>则 $\Phi(S)\leq \mathbb{E}\left[\Phi (S)\right]+\sqrt{\frac{\log \frac{1}{\delta}}{2m}}$ w.p. $\geq 1-\delta$，现仅需证 $\mathbb{E}\left[\Phi (S)\right]\leq 2\mathfrak{R}_m(\mathcal{G})$</p>
-<script type="math/tex; mode=display">\begin{align*} \underset{S}{\mathbb{E}}[\Phi(S)]  &= \underset{S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \left(\mathbb{E}[g] - \widehat{\mathbb{E}}_S(g)\right) \right] \\ &= \underset{S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \underset{S'}{\mathbb{E}} \left[\widehat{\mathbb{E}}_{S'}(g) - \widehat{\mathbb{E}}_S(g)\right] \right] \tag{3.8} \\ &\le \underset{S, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \left(\widehat{\mathbb{E}}_{S'}(g) - \widehat{\mathbb{E}}_S(g)\right) \right] \tag{3.9} \\ &= \underset{S, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m (g(z_i') - g(z_i)) \right] \tag{3.10} \\ &= \underset{\boldsymbol{\sigma}, S, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i (g(z_i') - g(z_i)) \right] \tag{3.11} \\ &\le \underset{\boldsymbol{\sigma}, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i g(z_i') \right] + \underset{\boldsymbol{\sigma}, S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m -\sigma_i g(z_i) \right] \tag{3.12} \\ &= 2 \underset{\boldsymbol{\sigma}, S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i g(z_i) \right] = 2\mathfrak{R}_m(\mathcal{G}). \tag{3.13} \end{align*}</script><p>$(3.8)$ 到 $(3.9)$ 是由于 $\sup$ 存在 sub-additivity 次可加性，即 $\sup f+\sup g\geq \sup(f+g)$，把内部的期望拆出来即可。其中 $(3.10)$ 到 $(3.11)$ 中引入了噪声，因为 $S$ 和 $S’$ 都是 i.i.d. 的，所以任意交换 $z$ 和 $z’$ 的位置不会影响期望。 $(3.12)$ 依然是利用 sub-additivity。自此，证明了 $\Phi(S)\leq 2\mathfrak{R}_m(\mathcal{G})+\sqrt{\frac{\log \frac{1}{\delta}}{m}}$ w.p. $\geq 1-\delta$，则 $(3.3)$ 自然成立。</p>
+<p> $$\begin{align*} \underset{S}{\mathbb{E}}[\Phi(S)]  &amp;= \underset{S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \left(\mathbb{E}[g] - \widehat{\mathbb{E}}_S(g)\right) \right] \\ &amp;= \underset{S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \underset{S'}{\mathbb{E}} \left[\widehat{\mathbb{E}}_{S'}(g) - \widehat{\mathbb{E}}_S(g)\right] \right] \tag{3.8} \\ &amp;\le \underset{S, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \left(\widehat{\mathbb{E}}_{S'}(g) - \widehat{\mathbb{E}}_S(g)\right) \right] \tag{3.9} \\ &amp;= \underset{S, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m (g(z_i') - g(z_i)) \right] \tag{3.10} \\ &amp;= \underset{\boldsymbol{\sigma}, S, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i (g(z_i') - g(z_i)) \right] \tag{3.11} \\ &amp;\le \underset{\boldsymbol{\sigma}, S'}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i g(z_i') \right] + \underset{\boldsymbol{\sigma}, S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m -\sigma_i g(z_i) \right] \tag{3.12} \\ &amp;= 2 \underset{\boldsymbol{\sigma}, S}{\mathbb{E}} \left[ \sup_{g \in \mathcal{G}} \frac{1}{m} \sum_{i=1}^m \sigma_i g(z_i) \right] = 2\mathfrak{R}_m(\mathcal{G}). \tag{3.13} \end{align*}$$</p>
+<p>$(3.8)$ 到 $(3.9)$ 是由于 $\sup$ 存在 sub-additivity 次可加性，即 $\sup f+\sup g\geq \sup(f+g)$，把内部的期望拆出来即可。其中 $(3.10)$ 到 $(3.11)$ 中引入了噪声，因为 $S$ 和 $S'$ 都是 i.i.d. 的，所以任意交换 $z$ 和 $z'$ 的位置不会影响期望。 $(3.12)$ 依然是利用 sub-additivity。自此，证明了 $\Phi(S)\leq 2\mathfrak{R}_m(\mathcal{G})+\sqrt{\frac{\log \frac{1}{\delta}}{m}}$ w.p. $\geq 1-\delta$，则 $(3.3)$ 自然成立。</p>
 <p>对于 $(3.4)$，对 $\mathfrak{R}_m(\mathcal{G}) = \mathbb{E}[\widehat{\mathfrak{R}}_S(\mathcal{G})]$ 运用 McDiarmid inequality 得到 w.p. $\geq 1-\delta$，$\mathfrak{R}_m(\mathcal{G})\leq \widehat{\mathfrak{R}}_S(\mathcal{G})+\sqrt{\frac{\log\frac{1}{\delta}}{2m}}$。为了统一 probability，在 $(3.3)$ 和此处均取 w.p. $\geq 1-\frac{\delta}{2}$，那么均满足的概率 $\geq 1-\delta$。，此时联合 $\mathbb{E}[g(z)] \le \frac{1}{m} \sum_{i=1}^m g(z_i) + 2\mathfrak{R}_m(\mathcal{G}) + \sqrt{\frac{\log \frac{2}{\delta}}{2m}}$ 和  $\mathfrak{R}_m(\mathcal{G})\leq \widehat{\mathfrak{R}}_S(\mathcal{G})+\sqrt{\frac{\log\frac{2}{\delta}}{2m}}$，就得到 $(3.4)$。</p>
 <p><strong>Theorem 3.3</strong> 给予我们一个通过 <strong>Rademacher complexity</strong> 用 <strong>empirical error</strong> 给 <strong>generalization error</strong> 定界的一个方法。</p>
 <h3 id="Theorem-2"><a href="#Theorem-2" class="headerlink" title="Theorem 2"></a>Theorem 2</h3><p><strong>Lemma 3.4</strong> Let $\mathcal{H}$ be a family of functions taking values in $\{-1, +1\}$ and let $\mathcal{G}$ be the family of loss functions associated to $\mathcal{H}$ for the zero-one loss: $\mathcal{G} = \{(x, y) \mapsto 1_{h(x) \neq y} : h \in \mathcal{H}\}$. 即 $\{-1,+1\}$ 的损失函数与对应 01 损失函数集合，empirical error 呈两倍关系</p>
-<p>For any sample $S = ((x_1, y_1), \dots, (x_m, y_m))$ of elements in $\mathcal{X} \times \{-1, +1\}$, let $S_{\mathcal{X}}$ denote its projection over $\mathcal{X}$: $S_{\mathcal{X}} = (x_1, \dots, x_m)$. Then, the following relation holds between the empirical Rademacher complexities of $\mathcal{G}$ and $\mathcal{H}$: </p>
-<script type="math/tex; mode=display">
-\widehat{\mathfrak{R}}_S(\mathcal{G}) = \frac{1}{2} \widehat{\mathfrak{R}}_{S_{\mathcal{X}}}(\mathcal{H})</script><p><strong>Proof:</strong> 对于 $y, h(x) \in \{-1, +1\}$，01 损失可以表示为 $1_{h(x) \neq y} = \frac{1 - y \cdot h(x)}{2}$ 代回原式得证。</p>
-<p><strong>Theorem 3.5 (Rademacher complexity bounds – binary classification)</strong> $\mathcal{H}$ 为假设空间，$h\in \mathcal{H}$ 满足 $h(x)\in \{-1,+1\},\forall \delta&gt;0$: </p>
-<script type="math/tex; mode=display">
+<p>For any sample $S = ((x_1, y_1), \dots, (x_m, y_m))$ of elements in $\mathcal{X} \times \{-1, +1\}$, let $S_{\mathcal{X}}$ denote its projection over $\mathcal{X}$: $S_{\mathcal{X}} = (x_1, \dots, x_m)$. Then, the following relation holds between the empirical Rademacher complexities of $\mathcal{G}$ and $\mathcal{H}$:<br>$$
+\widehat{\mathfrak{R}}_S(\mathcal{G}) = \frac{1}{2} \widehat{\mathfrak{R}}_{S_{\mathcal{X}}}(\mathcal{H})
+$$</p>
+<p><strong>Proof:</strong> 对于 $y, h(x) \in \{-1, +1\}$，01 损失可以表示为 $1_{h(x) \neq y} = \frac{1 - y \cdot h(x)}{2}$ 代回原式得证。</p>
+<p><strong>Theorem 3.5 (Rademacher complexity bounds – binary classification)</strong> $\mathcal{H}$ 为假设空间，$h\in \mathcal{H}$ 满足 $h(x)\in \{-1,+1\},\forall \delta&gt;0$:<br>$$
 \begin{align}
-R(h) &\le \widehat{R}_S(h) + \mathfrak{R}_m(\mathcal{H}) + \sqrt{\frac{\log \frac{1}{\delta}}{2m}} \tag{3.17} \\
-R(h) &\le \widehat{R}_S(h) + \widehat{\mathfrak{R}}_S(\mathcal{H}) + 3\sqrt{\frac{\log \frac{2}{\delta}}{2m}} \tag{3.18}
-\end{align}</script><p>由 Theorem 3.3 和 Lemma 3.4 即证。为了让 bound 住的界更紧，即 minimize $\underset{\boldsymbol{\sigma}}{\mathbb{E}}\left[\inf\limits_{g \in \mathcal{G}} \frac{1}{m} \sum\limits_{i=1}^m \sigma_i g(z_i)\right]$，这个问题叫作 Empirical Risk Minimization (ERM)，对 classification problem with a 0-1 loss function 是 NP-Hard 问题。<br></p>
+R(h) &amp;\le \widehat{R}_S(h) + \mathfrak{R}_m(\mathcal{H}) + \sqrt{\frac{\log \frac{1}{\delta}}{2m}} \tag{3.17} \\
+R(h) &amp;\le \widehat{R}_S(h) + \widehat{\mathfrak{R}}_S(\mathcal{H}) + 3\sqrt{\frac{\log \frac{2}{\delta}}{2m}} \tag{3.18}
+\end{align}
+$$<br>由 Theorem 3.3 和 Lemma 3.4 即证。为了让 bound 住的界更紧，即 minimize $\underset{\boldsymbol{\sigma}}{\mathbb{E}}\left[\inf\limits_{g \in \mathcal{G}} \frac{1}{m} \sum\limits_{i=1}^m \sigma_i g(z_i)\right]$，这个问题叫作 Empirical Risk Minimization (ERM)，对 classification problem with a 0-1 loss function 是 NP-Hard 问题。</p>
 
     </div>
 
@@ -440,20 +449,20 @@ R(h) &\le \widehat{R}_S(h) + \widehat{\mathfrak{R}}_S(\mathcal{H}) + 3\sqrt{\fra
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">4</span>
+          <span class="site-state-item-count">5</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-count">3</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-count">2</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -573,6 +582,7 @@ R(h) &\le \widehat{R}_S(h) + \widehat{\mathfrak{R}}_S(\mathcal{H}) + 3\sqrt{\fra
   if (typeof MathJax === 'undefined') {
     window.MathJax = {
       loader: {
+          load: ['[tex]/color', '[tex]/textmacros'],
         source: {
           '[tex]/amsCd': '[tex]/amscd',
           '[tex]/AMScd': '[tex]/amscd'

@@ -20,24 +20,58 @@
     var CONFIG = {"hostname":"do-while-true.github.io","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":true,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="CSC 580: Principles of Machine LearningSupervised learningGeneralization：在有限的数据集更好的拟合这个分布">
+  <meta name="description" content="Machine LearningSupervised learningGeneralization：在有限的数据集更好的拟合这个分布">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Machine Learning Notes">
 <meta property="og:url" content="https://do-while-true.github.io/2026/09/17/machine-learning-notes/index.html">
 <meta property="og:site_name" content="do_while_true&#39;s blog">
-<meta property="og:description" content="CSC 580: Principles of Machine LearningSupervised learningGeneralization：在有限的数据集更好的拟合这个分布">
+<meta property="og:description" content="Machine LearningSupervised learningGeneralization：在有限的数据集更好的拟合这个分布">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260819101141591.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260819101405012.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260819120018807.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260819120101752.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260827110820930.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261214205620777.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260828170213650.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260831153101347.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260917105914950.png">
 <meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260917112443250.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20260922141313340.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261210130829222.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261214205107618.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261214205452833.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215161956900.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215175224107.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215175714931.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261218200007428.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261218212332973.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261117105108067.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261117110239707.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261117112251717.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261219200932031.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124101758325.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124101900852.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124102221913.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124105133519.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124105948412.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124110648044.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261124111038328.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261219230918606.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261220151004435.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261220151340448.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215101342867.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215101317387.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215102440355.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261215111751687.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261222095921268.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261222100427768.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261222101643940.png">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/v2-0f19d2272db70c67890f8c3f8003c217_1440w.png">
+<meta property="og:image" content="https://pic1.zhimg.com/v2-c585b089598ac32729d7dee53ebea1b0_1440w.jpg">
+<meta property="og:image" content="https://do-while-true.github.io/images/ml-notes/image-20261222105029632.png">
 <meta property="article:published_time" content="2026-09-17T03:24:00.000Z">
-<meta property="article:modified_time" content="2026-09-18T09:24:20.204Z">
+<meta property="article:modified_time" content="2026-12-26T12:02:07.000Z">
 <meta property="article:author" content="do-while-true">
 <meta property="article:tag" content="Machine Learning">
 <meta name="twitter:card" content="summary">
@@ -135,17 +169,17 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">1</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">2</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
 
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories<span class="badge">2</span></a>
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories<span class="badge">3</span></a>
 
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">4</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">5</span></a>
 
   </li>
   </ul>
@@ -206,7 +240,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2026-09-18 17:24:20" itemprop="dateModified" datetime="2026-09-18T17:24:20+08:00">2026-09-18</time>
+                <time title="Modified: 2026-12-26 20:02:07" itemprop="dateModified" datetime="2026-12-26T20:02:07+08:00">2026-12-26</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -229,7 +263,7 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <h1 id="CSC-580-Principles-of-Machine-Learning"><a href="#CSC-580-Principles-of-Machine-Learning" class="headerlink" title="CSC 580: Principles of Machine Learning"></a>CSC 580: Principles of Machine Learning</h1><h1 id="Supervised-learning"><a href="#Supervised-learning" class="headerlink" title="Supervised learning"></a>Supervised learning</h1><p>Generalization：在有限的数据集更好的拟合这个分布</p>
+        <h1 id="Machine-Learning"><a href="#Machine-Learning" class="headerlink" title="Machine Learning"></a>Machine Learning</h1><h1 id="Supervised-learning"><a href="#Supervised-learning" class="headerlink" title="Supervised learning"></a>Supervised learning</h1><p>Generalization：在有限的数据集更好的拟合这个分布</p>
 <span id="more"></span>
 <p>补齐 Training 和 Evaluation 之间的 Gap</p>
 <h2 id="Decision-Trees"><a href="#Decision-Trees" class="headerlink" title="Decision Trees"></a>Decision Trees</h2><h3 id="Formal-Setup"><a href="#Formal-Setup" class="headerlink" title="Formal Setup"></a>Formal Setup</h3><ul>
@@ -243,14 +277,14 @@
 <li><p><strong>Scenario</strong></p>
 <ul>
 <li><strong>classification</strong>:  [picture of a cat] $\overset{\texttt{function}}\Longrightarrow$ cat <strong>(label)</strong></li>
-<li><strong>regression</strong>: 2000 sqft $\overset{\texttt{function}}\Longrightarrow$ \$830K <strong>(value)</strong></li>
+<li><strong>regression</strong>: 2000 sqft $\overset{\texttt{function}}\Longrightarrow$ <span class="mathjax_ignore">$</span>830K <strong>(value)</strong></li>
 </ul>
 </li>
 <li><p><strong>Measure</strong></p>
 <p><strong>Loss function</strong> $\ell(y, \hat{y})$: measuring the prediction quality with respect to ground truth label. </p>
 </li>
 </ul>
-<p>Excample:  $I(y\neq \hat y),(y-y’)^2,|y-y’|,\ldots$</p>
+<p>Example:  $I(y\neq \hat y),(y-y')^2,|y-y'|,\ldots$</p>
 <p><img src="/images/ml-notes/image-20260819101141591.png" alt="image-20260819101141591" style="zoom:50%;" /></p>
 <h3 id="Definition"><a href="#Definition" class="headerlink" title="Definition"></a>Definition</h3><p><img src="/images/ml-notes/image-20260819101405012.png" alt="image-20260819101405012" style="zoom:50%;" /></p>
 <p>假设有 $d$ 维数据，在每个节点处都选择一个维度数据进行切分。</p>
@@ -268,14 +302,16 @@
 <li>$x_f\in \{0,1,2,\cdots,C\}$：$x_f\in \{i_1,i_2,\ldots,i_k\}$？</li>
 <li>$x_f\in \mathbb{R}$：$x_f\leq z$？</li>
 </ul>
-<h5 id="Score"><a href="#Score" class="headerlink" title="Score"></a><strong>Score</strong></h5><p>对于一个 feature $f$，它在 data $S$ 下的 score 定义为：</p>
-<script type="math/tex; mode=display">
+<h5 id="Score"><a href="#Score" class="headerlink" title="Score"></a><strong>Score</strong></h5><p>对于一个 feature $f$，它在 data $S$ 下的 score 定义为：<br>$$
 \begin{aligned}
-\text{Score}(f, S) \coloneqq &\max\left(P_S(y = +, x_f = yes), P_S(y = -, x_f = yes)\right) \\ + &\max\left(P_S(y = +, x_f = no), P_S(y = -, x_f = no)\right)
-\end{aligned}</script><p>若拆成条件概率，那么前半部分为 <strong>Purity measure</strong>。</p>
-<script type="math/tex; mode=display">
-\overset{\mathtt{Purity\ measure}}{\color{red}{\max\left(P_S(y = + \mid x_f = \text{yes}), P_S(y = - \mid x_f = \text{yes})\right)}} \cdot P_S(x_f = \text{yes})</script><p>理解：判断 YES 的部分数据的纯度，加上判断 NO 的部分数据的纯度，两者按权重相加</p>
-<h5 id="Build"><a href="#Build" class="headerlink" title="Build"></a><strong>Build</strong></h5><p>递归建决策树时，分为 $\mathtt{data,remaining features}$。</p>
+\text{Score}(f, S) \mathrel{:=} &amp;\max\left(P_S(y = +, x_f = yes), P_S(y = -, x_f = yes)\right) \\ + &amp;\max\left(P_S(y = +, x_f = no), P_S(y = -, x_f = no)\right)
+\end{aligned}
+$$</p>
+<p>若拆成条件概率，那么前半部分为 <strong>Purity measure</strong>。<br>$$
+\overset{\mathtt{Purity\ measure}}{\color{red}{\max\left(P_S(y = + \mid x_f = \text{yes}), P_S(y = - \mid x_f = \text{yes})\right)}} \cdot P_S(x_f = \text{yes})
+$$</p>
+<p>理解：判断 YES 的部分数据的纯度，加上判断 NO 的部分数据的纯度，两者按权重相加。如果写成 error 的形式就是 $\frac{\#\texttt{incorrect prediction}}{\#\texttt{example}}$，原理是一样的。</p>
+<h5 id="Build"><a href="#Build" class="headerlink" title="Build"></a><strong>Build</strong></h5><p>递归建决策树时，分为 $\mathtt{data,remaining\ features}$。</p>
 <ul>
 <li>如果当前节点需要决策的 data 集合具有相同的 label，直接返回对应 label。</li>
 <li>如果当前可判断的 features 为 empty，直接返回概率最大的 label。</li>
@@ -288,7 +324,7 @@
 <blockquote>
 <p>由于 split 中的参数可以改变，所以一个 feature 在一条根链中可以用来划分好多次，那么调一下划分次数防止过拟合，又有很好的泛化效果，这部分是同维度的衡量吗。</p>
 </blockquote>
-<h5 id="Score-imporved"><a href="#Score-imporved" class="headerlink" title="Score (imporved)"></a><strong>Score (imporved)</strong></h5><p>如何设计 score 本质上是 design a measure of <strong>informativeness</strong> of $f$ and maximize it.</p>
+<h5 id="Score-imporved-Information-Gain"><a href="#Score-imporved-Information-Gain" class="headerlink" title="Score (imporved) / Information Gain"></a>Score (imporved) / Information Gain</h5><p>如何设计 score 本质上是 design a measure of <strong>informativeness</strong> of $f$ and maximize it.</p>
 <p>采用 reduces uncertainty (“chaoticness”) 程度来衡量。</p>
 <p>对于 classification 任务，对于一个 data 集合假设属于第 $k$ 类的比例为 $p_k$。</p>
 <ul>
@@ -330,18 +366,20 @@
 </tbody>
 </table>
 </div>
-<p>最优分类器一定是 Bayes optimal classifier，it defined as</p>
-<script type="math/tex; mode=display">
-f_{BO}(x) = \arg\max_{y \in \mathcal{Y}} P_D(X=x, Y=y) = \arg\max_{y \in \mathcal{Y}} P_D(Y=y \mid X=x)</script><blockquote>
+<p>最优分类器一定是 Bayes optimal classifier，it defined as<br>$$
+f_{BO}(x) = \arg\max_{y \in \mathcal{Y}} P_D(X=x, Y=y) = \arg\max_{y \in \mathcal{Y}} P_D(Y=y \mid X=x)
+$$</p>
+<blockquote>
 <p>我觉得这里思考的另一要点是去思考实际应用中，生产数据可能不符合预期条件，所以要对其进行一定的分析。</p>
 </blockquote>
 <p>同时这个地方也能说明，分类器的最优策略一定是确定性回答，因为加权平均数会 $\geq$ 最小值 $\times 1$。</p>
 <h3 id="Noise"><a href="#Noise" class="headerlink" title="Noise"></a>Noise</h3><p><strong>Limited feature representation</strong>: feature 不足以区分。</p>
 <p><strong>Feature noise</strong>: 传感器故障等，导致 feature 失真。</p>
 <p><strong>Label noise</strong>: 标注者恶意破坏，导致 label 不可信。</p>
-<h3 id="Construct-model-using-test-data"><a href="#Construct-model-using-test-data" class="headerlink" title="Construct model using test data"></a>Construct model using <em>test data</em></h3><p>将数据切分，保留一部分<strong>未参与训练</strong>的数据作为 <strong>Test data</strong>。</p>
-<script type="math/tex; mode=display">
-L_{test}(\hat{f}) = \frac{1}{\vert{}S_{test}\vert{}} \sum_{(x,y)\in S_{test}} \mathbb{I}(y \ne \hat{f}(x))</script><ol>
+<h3 id="Construct-model-using-test-data"><a href="#Construct-model-using-test-data" class="headerlink" title="Construct model using test data"></a>Construct model using <em>test data</em></h3><p>将数据切分，保留一部分<strong>未参与训练</strong>的数据作为 <strong>Test data</strong>。<br>$$
+L_{test}(\hat{f}) = \frac{1}{\vert{}S_{test}\vert{}} \sum_{(x,y)\in S_{test}} \mathbb{I}(y \ne \hat{f}(x))
+$$</p>
+<ol>
 <li><p>根据大数定律 (Law of large numbers)，由于模型 $\hat f$ 和 Test data <strong>完全独立</strong>，所以 $\hat f$ 可以当作完全无关的函数。</p>
 <p>那么当<strong>测试集</strong>足够大即 $L_{test}\to \infty$ 时 $L_{test}(\hat{f}) \xrightarrow{P} L_D(\hat{f}) $，Training Error 收敛到真实的 Generalization Error。</p>
 <p>因为随机变量 $Z_i=l(y_i, \hat f(x_i))$ 是<strong>相互独立</strong>且 <strong>IID 选取</strong>的。</p>
@@ -407,22 +445,29 @@ L_{test}(\hat{f}) = \frac{1}{\vert{}S_{test}\vert{}} \sum_{(x,y)\in S_{test}} \m
 <h3 id="Select-k"><a href="#Select-k" class="headerlink" title="Select k"></a>Select k</h3><p>$k=1$: Traning error = 0，过度适应每一个数据点（包括噪声），导致 Overfitting。 </p>
 <p>$k=m$（样本总数）：对任何输入都输出训练集中占比最多的类别，完全丢失局部特征，导致 Underfitting。</p>
 <p>可以利用 Validation Set 和交叉验证挑选 $k$。</p>
-<h1 id="Unsupervised-Learning"><a href="#Unsupervised-Learning" class="headerlink" title="Unsupervised Learning"></a>Unsupervised Learning</h1><h2 id="K-Means"><a href="#K-Means" class="headerlink" title="K-Means"></a>K-Means</h2><p>流程：逐步迭代。</p>
+<h1 id="Unsupervised-Learning"><a href="#Unsupervised-Learning" class="headerlink" title="Unsupervised Learning"></a>Unsupervised Learning</h1><h2 id="K-Means"><a href="#K-Means" class="headerlink" title="K-Means"></a>K-Means</h2><h3 id="Process"><a href="#Process" class="headerlink" title="Process"></a>Process</h3><p>流程：逐步迭代。</p>
 <ol>
 <li><p><strong>初始化（Initialization）</strong>：随机选择 $k$ 个初始质心 $\mu_1, \dots, \mu_k$。  </p>
 </li>
 <li><p><strong>交替迭代直至收敛（Until Convergence）</strong>：</p>
 <ul>
-<li><strong>步骤 A：簇分配（Cluster Assignment）</strong>：遍历每个样本点，将其分配给距离最近的质心所在簇： <script type="math/tex; mode=display">
-r_{nk} = \begin{cases} 1 & \text{if } k = \arg\min_j \Vert{}x_n - \mu_j\Vert{}^2 \\ 0 & \text{otherwise} \end{cases}</script></li>
-<li><strong>步骤 B：重新计算质心（Recompute Centroids）</strong>：对每个簇，将质心更新为该簇内所有样本点的均值：<script type="math/tex; mode=display">
-\mu_k = \frac{\sum_{n=1}^N r_{nk} x_n}{\sum_{n=1}^N r_{nk}}</script></li>
+<li><strong>步骤 A：簇分配（Cluster Assignment）</strong>：遍历每个样本点，将其分配给距离最近的质心所在簇：<br>$$
+     r_{nk} = \begin{cases} 1 &amp; \text{if } k = \arg\min_j \Vert{}x_n - \mu_j\Vert{}^2 \\ 0 &amp; \text{otherwise} \end{cases}
+     $$</li>
+<li><strong>步骤 B：重新计算质心（Recompute Centroids）</strong>：对每个簇，将质心更新为该簇内所有样本点的均值：<br>$$
+     \mu_k = \frac{\sum_{n=1}^N r_{nk} x_n}{\sum_{n=1}^N r_{nk}}
+     $$</li>
 </ul>
 </li>
 </ol>
-<p>考虑下式在步骤 $A$ 中可能不变或者变小，步骤 B 中如果没有收敛那么一定会变小，而 $J\geq 0$ 且方案数是有限的，所以一定收敛。问题在于可能收敛到局部最优解，而非全局最优解。可以采用多次重启，或者在初始时将质心定得远一些。</p>
-<script type="math/tex; mode=display">
-J = \sum_{n=1}^N \sum_{k=1}^K r_{nk} \Vert{}x_n - \mu_k\Vert{}^2</script><h1 id="Linear-Classification-Perceptron"><a href="#Linear-Classification-Perceptron" class="headerlink" title="Linear Classification; Perceptron"></a>Linear Classification; Perceptron</h1><p>线性分类器与感知机。</p>
+<p>考虑下式在步骤 $A$ 中可能不变或者变小，步骤 B 中如果没有收敛那么一定会变小，而 $J\geq 0$ 且方案数是有限的，所以一定收敛。问题在于可能收敛到局部最优解，而非全局最优解。可以采用多次重启，或者在初始时将质心定得远一些。<br>$$
+J = \sum_{n=1}^N \sum_{k=1}^K r_{nk} \Vert{}x_n - \mu_k\Vert{}^2
+$$</p>
+<h3 id="Determine-k"><a href="#Determine-k" class="headerlink" title="Determine k"></a>Determine k</h3><p>如何确定 $k$ 的取值。</p>
+<p><strong>肘部法 (Elbow Method)</strong></p>
+<p><img src="/images/ml-notes/image-20261214205620777.png" alt="image-20261214205620777" style="zoom:33%;" /></p>
+<p>从 $K=3$ 开始，继续增加簇数带来的 WCSS (簇内平方和) 降低幅度明显变小。即找到增加 (K) 后收益开始明显下降的位置确定为想要的 $K$。</p>
+<h1 id="Linear-Classification-Perceptron"><a href="#Linear-Classification-Perceptron" class="headerlink" title="Linear Classification; Perceptron"></a>Linear Classification; Perceptron</h1><p>线性分类器与感知机。</p>
 <h2 id="Linear-Classification"><a href="#Linear-Classification" class="headerlink" title="Linear Classification"></a>Linear Classification</h2><p>预设一组权重向量 $w$，对于特征向量 $x$，衡量 $w\cdot x$ 的正负，决定结果是 $+1$ 还是 $-1$。例如垃圾邮件判定，对于 free 等次具有正权重，对于 lecture 等学术用词具有负权重。</p>
 <p>它的设计方法 idea 来源于生物神经元模型，其由前驱神经元的突触激活强度加权求和，决定是否激活当前神经元。本质上都是在实现线性阈值函数（Linear Threshold Function）$h_w(x) = \text{sign}(\langle w, x \rangle)$。</p>
 <p>Geometric View: </p>
@@ -445,63 +490,72 @@ J = \sum_{n=1}^N \sum_{k=1}^K r_{nk} \Vert{}x_n - \mu_k\Vert{}^2</script><h1 id=
 <li>if $y_t a_t &gt; 0$: $w_{t+1} \leftarrow w_t$;</li>
 <li>otherwise: $w_{t+1} \leftarrow w_t + y_t x_t$.</li>
 </ul>
-<p>PS: 此处相当于对 Perceptron Loss 的一个梯度下降。</p>
+<p>PS: 此处相当于对 Perceptron Loss $L_{\mathrm{P}}(w,b) =\sum_{i=1}^n\max(0,-y_i(w^\top x_i+b))$ 的一个梯度下降。</p>
 </li>
 </ul>
 <p>这样可以使得每轮迭代之后，权重向量 $w$ 向失败的向量 $x$ 方向旋转一下</p>
 <p>对于 Perceptron for Non-homogeneous Classifiers 非齐次感知机，本质上和加一维表示常数项一样。</p>
 <h3 id="Issues-2"><a href="#Issues-2" class="headerlink" title="Issues"></a>Issues</h3><h4 id="Hyperparameter"><a href="#Hyperparameter" class="headerlink" title="Hyperparameter"></a>Hyperparameter</h4><p>对迭代轮数 MaxIter，训练较少会导致 Underfitting，训练较多会导致 Overfitting，需要进行 trade-off。</p>
 <h4 id="Data-Shuffling"><a href="#Data-Shuffling" class="headerlink" title="Data Shuffling"></a>Data Shuffling</h4><p>Perception Algorithm 和数据排列关系有关，如果数据呈现某种规律，例如 <code>+++++...-----...</code> 会导致模型不断正方向调整再负方向调整剧烈震荡，所以需要在一开始的时候对所有数据进行随机打乱。</p>
-<h3 id="Convergence"><a href="#Convergence" class="headerlink" title="Convergence"></a>Convergence</h3><p>数据集 $S$ 是线性可分 (Separable) 的，当且仅当存在一个权重向量 $w^<em>$，使得对所有样本 $(x, y) \in S$，均满足：$y \langle w^</em>, x \rangle &gt; 0$，即存在一个超平面 $\langle w^*, x \rangle = 0$ 可以区分所有样本点。</p>
+<h3 id="Convergence"><a href="#Convergence" class="headerlink" title="Convergence"></a>Convergence</h3><p>数据集 $S$ 是线性可分 (Separable) 的，当且仅当存在一个权重向量 $w^*$，使得对所有样本 $(x, y) \in S$，均满足：$y \langle w^*, x \rangle &gt; 0$，即存在一个超平面 $\langle w^*, x \rangle = 0$ 可以区分所有样本点。</p>
 <p><strong>Theorem</strong>: Separable $\Longleftrightarrow$ Converge</p>
 <p>Converge $\Longrightarrow$ Separable 是显然的，其逆否命题成立。在后文会证明 Separable $\Longrightarrow$ Converge。</p>
 <h4 id="Margin"><a href="#Margin" class="headerlink" title="Margin"></a>Margin</h4><p>衡量一个数据集在线性分类下的“容易程度”以及决策超平面的“容错空间/摆动余量(Wiggle room)”</p>
+<blockquote>
+<p>Relu 函数</p>
+<p>$L(S,y)=\ell(yS)$ Margin loss，在此处 $\ell$ 就是 Relu。</p>
+</blockquote>
 <p>Margin of a <strong>linear classifier</strong> $w$ on $S$:</p>
-<script type="math/tex; mode=display">
+<p>$$
 \operatorname{margin}(S, w) = \begin{cases} 
-\min\limits_{(x, y) \in S} y\langle w, x \rangle, & w \text{ separates } S \\ 
--\infty, & \text{otherwise} 
-\end{cases}</script><p>Margin of <strong>dataset</strong> $S$: </p>
-<script type="math/tex; mode=display">
-\operatorname{margin}(S) = \max\limits_{w: \|w\|_2 = 1} \operatorname{margin}(S, w)</script><p><img src="/images/ml-notes/image-20260828170213650.png" alt="image-20260828170213650" style="zoom: 50%;" /></p>
-<p>在几何上相当于，在所有 Separable 的单位法向量 $w$ 中，找到使得《距离超平面的最近样本点距离》最大的那个间隔 $\gamma$（即图中的虚线带宽度）。</p>
+\min\limits_{(x, y) \in S} y\langle w, x \rangle, &amp; w \text{ separates } S \\ 
+-\infty, &amp; \text{otherwise} 
+\end{cases}
+$$</p>
+<p>Margin of <strong>dataset</strong> $S$: </p>
+<p>$$
+\operatorname{margin}(S) = \max\limits_{w: \|w\|_2 = 1} \operatorname{margin}(S, w)
+$$<br><img src="/images/ml-notes/image-20260828170213650.png" alt="image-20260828170213650" style="zoom: 50%;" /></p>
+<p>在几何上相当于，在所有 Separable 的单位法向量 $w$ 中，找到使得《距离超平面的最近样本点距离》最大的那个间隔 $\gamma$（即图中的虚线带宽度）。（hard margin，后面还有 soft margin）</p>
 <h4 id="Perceptron-Convergence-Theorem"><a href="#Perceptron-Convergence-Theorem" class="headerlink" title="Perceptron Convergence Theorem"></a>Perceptron Convergence Theorem</h4><p>Novikoff 1962</p>
 <p>Assume:</p>
 <ul>
-<li><p>$\text{margin}(S) \ge \gamma$, i.e., there exists $w^<em>$ with $\Vert{}w^</em>\Vert{}_2 = 1$ such that $y \langle w^<em>, x \rangle \ge \gamma$ for all $(x, y) \in S$，即单位法向量 $w^</em>$ 可以区分所有正侧反侧的样本点。</p>
+<li><p>$\text{margin}(S) \ge \gamma$, i.e., there exists $w^*$ with $\Vert{}w^*\Vert{}_2 = 1$ such that $y \langle w^*, x \rangle \ge \gamma$ for all $(x, y) \in S$，即单位法向量 $w^*$ 可以区分所有正侧反侧的样本点。</p>
 </li>
 <li><p>For all $(x, y) \in S$, $\Vert{}x\Vert{}_2 \le R$</p>
 </li>
 </ul>
+<p>Question：这类为什么要作 normalization？</p>
 <p>Proof:</p>
 <p>由于每次调整后 $w$ 会加上 $x$，而 $\langle w^*,x\rangle$ 存在下界，$\Vert{}x\Vert{}_2 \le R$ 存在上界，那么考察一下上下界能缩紧卡住 $w$，从而证明收敛。</p>
 <p>令 $w^{(k)}$ 表示第 $k$ 次调整之后的 $w$：</p>
 <ul>
-<li>$\langle w^{(k)},w^<em>\rangle=\langle w^{(k-1)}+yx,w^</em>\rangle\geq \langle w^{(k-1)},w^<em>\rangle+\gamma$，其中 $\langle yx,w^</em>\rangle \geq \gamma$。</li>
+<li>$\langle w^{(k)},w^*\rangle=\langle w^{(k-1)}+yx,w^*\rangle\geq \langle w^{(k-1)},w^*\rangle+\gamma$，其中 $\langle yx,w^*\rangle \geq \gamma$。</li>
 <li>$\Vert{}w^{(k)}\Vert{}_2=\Vert{}w^{(k-1)}+yx\Vert{}_2\leq \Vert{}w^{(k-1)}\Vert{}_2+R$</li>
 </ul>
 <p>Therefore, $\langle w^{(k)},w^*\rangle\geq k\gamma$ and $\Vert{}w^{(k)}\Vert{}_2\leq \sqrt k$</p>
-<p>在这里，利用 <strong>mistake 次数</strong>来 <strong>bound </strong>，所以令 $M=#\text{mistake}$，则此时</p>
+<p>在这里，利用 <strong>mistake 次数</strong>来 <strong>bound </strong>，所以令 $M=\#\text{mistake}$，则此时</p>
 <p>$\langle w_{n},w^*\rangle\geq M\gamma$ ; $\Vert{}w^{(k)}\Vert{}_2\leq \sqrt M$</p>
-<p>by Cauchy-Schwarz, $\langle w_{n},w^<em>\rangle\leq \Vert{}w_n\Vert{}\cdot \Vert{}w^</em>\Vert{}=\Vert{}w_n\Vert{}$ 即 $M\gamma \leq \sqrt M$</p>
+<p>by Cauchy-Schwarz, $\langle w_{n},w^*\rangle\leq \Vert{}w_n\Vert{}\cdot \Vert{}w^*\Vert{}=\Vert{}w_n\Vert{}$ 即 $M\gamma \leq \sqrt M$</p>
 <p>$\Longrightarrow M\leq 1/\gamma^2$</p>
-<h3 id="Practical-versions"><a href="#Practical-versions" class="headerlink" title="Practical versions"></a>Practical versions</h3><h4 id="Voting-Perceptron"><a href="#Voting-Perceptron" class="headerlink" title="Voting Perceptron"></a>Voting Perceptron</h4><p>由于最近的更新有可能破坏掉之前已经训好的模型，所以在最终预测的时候将所有模型的预测结果进行加权投票。假设更新 $K$ 次，所有模型分别是 $w_0,w_1,\ldots w_K$，其中令 $c_k$ 表示第 $k$ 次模型经过了几步才被 check 失败进行调整。那么对一个 $x$ 的预测结果 $h(x)$ 应当是：</p>
-<script type="math/tex; mode=display">
-h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)</script><p>即在预测的时候进行加权投票。</p>
+<h3 id="Practical-versions"><a href="#Practical-versions" class="headerlink" title="Practical versions"></a>Practical versions</h3><h4 id="Voting-Perceptron"><a href="#Voting-Perceptron" class="headerlink" title="Voting Perceptron"></a>Voting Perceptron</h4><p>由于最近的更新有可能破坏掉之前已经训好的模型，所以在最终预测的时候将所有模型的预测结果进行加权投票。假设更新 $K$ 次，所有模型分别是 $w_0,w_1,\ldots w_K$，其中令 $c_k$ 表示第 $k$ 次模型经过了几步才被 check 失败进行调整。那么对一个 $x$ 的预测结果 $h(x)$ 应当是：<br>$$
+h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)
+$$<br>即在预测的时候进行加权投票。</p>
 <h4 id="Averaged-Perceptron"><a href="#Averaged-Perceptron" class="headerlink" title="Averaged Perceptron"></a>Averaged Perceptron</h4><p>Voting Perceptron 对于一个 $x$ 的回答需要查询所有版本模型 $w$，那么能不能将所有模型取平均，作为最终模型来预测，这样只需要作一次点积。</p>
 <p>$h(x) = \operatorname{sign}(\langle\overline{w}, x\rangle)$, where $\overline{w} = \frac{1}{T}\sum_t w_t = \frac{1}{\sum_{k=0}^K c^{(k)}} \sum_{k=0}^K c^{(k)} w^{(k)}$ is the averaged predictor。</p>
 <p>等价于使用 $\operatorname{sign}\left(\left\langle \sum_{k=0}^K c^{(k)} w^{(k)}, x \right\rangle\right)$ 进行预测。</p>
 <p>在实现上，由于 $w$ 的维度会特别大，$x$ 的维度会较小，所以在计算时可以用这个 trick：拆贡献，考虑第 $k$ 次错误时的改变量 $yx$，假设在第 $t_k$ 时刻发生，一共有 $T$ 时刻，那么它在最终的 model 中会出现 $(T-t_k)$ 次，其中只需要累加 $-t_kyx$，最终加上 $T\left(\sum yx\right)=T\cdot w_K$ 即可。这样子每次错误只需要遍历 $x$ 非零的维度。</p>
 <p><img src="/images/ml-notes/image-20260831153101347.png" alt="image-20260831153101347" style="zoom: 50%;" /></p>
 <h4 id="Nonlinear-Feature"><a href="#Nonlinear-Feature" class="headerlink" title="Nonlinear Feature"></a>Nonlinear Feature</h4><p>同理，这里只是对 parameter 线性，也可以将实际 feature 作非线性组合加入到 parameter 中，例如 $x_1x_2,z^2$ 等。</p>
+<p>在低维情况不可分时，可以通过这种方式把所有点映射到高维，然后转化成 linear classification 问题。例如在二维平面中用椭圆进行二分类，就可以引入 $x^2,xy,y^2$ 二次项。</p>
 <h1 id="Practical-Considerations"><a href="#Practical-Considerations" class="headerlink" title="Practical Considerations"></a>Practical Considerations</h1><h2 id="The-role-of-features-in-supervised-learning"><a href="#The-role-of-features-in-supervised-learning" class="headerlink" title="The role of features in supervised learning"></a>The role of features in supervised learning</h2><p>Irrelevant Features: 不相关的特征。</p>
 <p>Redundant Features:给定 $f_1$ 时，$f_2$ 和 $y$ 几乎条件独立。$f_2$ 虽然有关，但是它是冗余的。</p>
 <p>归一化方法：</p>
 <ul>
-<li><strong>中心化 (Centering)</strong>：$x’_{i,f} = x_{i,f} - \mu_f \implies$ 新均值 $\mu’_f = 0$。  </li>
-<li><strong>方差缩放 (Variance scaling / Z-score)</strong>：$x’_{i,f} = x_{i,f}/\sigma_f \implies$ 新方差 $(\sigma’_f)^2 = 1$。</li>
-<li><strong>绝对极值缩放 (Absolute scaling)</strong>：$x’_{i,f} = x_{i,f}/\max_i \vert{}x_{i,f}\vert{} \implies$ 映射到 $[-1, +1]$ 区间。  </li>
-<li><p><strong>样本级归一化 (Example normalization)</strong>：$x’_i = x_i / \Vert{}x_i\Vert{}$（常用于余弦相似度计算）。</p>
+<li><strong>中心化 (Centering)</strong>：$x'_{i,f} = x_{i,f} - \mu_f \implies$ 新均值 $\mu'_f = 0$。  </li>
+<li><strong>方差缩放 (Variance scaling / Z-score)</strong>：$x'_{i,f} = x_{i,f}/\sigma_f \implies$ 新方差 $(\sigma'_f)^2 = 1$。</li>
+<li><strong>绝对极值缩放 (Absolute scaling)</strong>：$x'_{i,f} = x_{i,f}/\max_i \vert{}x_{i,f}\vert{} \implies$ 映射到 $[-1, +1]$ 区间。  </li>
+<li><p><strong>样本级归一化 (Example normalization)</strong>：$x'_i = x_i / \Vert{}x_i\Vert{}$（常用于余弦相似度计算）。</p>
 <p>Feature 非线性组合方法：</p>
 </li>
 <li><p>二次与多项式项：$x_j^2$ 捕捉单变量曲率，$x_j x_k$ 捕捉特征间的二阶交互；  </p>
@@ -548,11 +602,597 @@ h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)</scri
 <p>比方说对于 Perceptron 可以选取到超平面的有符号距离；对于 Decision Tree 可以选取 example 最终落入的叶子中，正向 training example 的出现频率。</p>
 <p>将样本按 $c(x)$ 降序排列后，每次遇到一个样本，对应修改 TPR 和 FPR 然后绘制点。得到 ROC Curve。</p>
 <p><img src="/images/ml-notes/image-20260917105914950.png" alt="image-20260917105914950" style="zoom:33%;" /></p>
-<p>一个衡量模型强弱指标的参数：AUC，计算 ROC 曲线下的几何积分面积。</p>
-<script type="math/tex; mode=display">
-\text{AUC}(c) = \frac{\sum_{x_- \in S_-} \sum_{x_+ \in S_+} \mathbb{I}(c(x_+) > c(x_-))}{N_- \cdot N_+}</script><p>该计算公式等价于在横轴上作积分。</p>
-<h3 id="PR-Curve"><a href="#PR-Curve" class="headerlink" title="PR Curve"></a>PR Curve</h3><p>横轴为 Recall (TPR)，纵轴为 Precision。理想目标点位于右上角 $(1.0, 1.0)$</p>
+<p>一个衡量模型强弱指标的参数：AUC，计算 ROC 曲线下的几何积分面积。<br>$$
+\text{AUC}(c) = \frac{\sum_{x_- \in S_-} \sum_{x_+ \in S_+} \mathbb{I}(c(x_+) &gt; c(x_-))}{N_- \cdot N_+}
+$$<br>该计算公式等价于在横轴上作积分。</p>
+<h3 id="PR-Curve"><a href="#PR-Curve" class="headerlink" title="PR Curve"></a>PR Curve</h3><p>如果对样本误报 FP 特别敏感，可以考虑用 PR Curve。</p>
+<p>横轴为 Recall (TPR)，纵轴为 Precision。理想目标点位于右上角 $(1.0, 1.0)$</p>
 <p><img src="/images/ml-notes/image-20260917112443250.png" alt="image-20260917112443250" style="zoom:33%;" /></p>
+<p>也不一定必须用其中某一项，可以作组合，例如 $F_1 = \frac{2}{\text{recall}^{-1} + \text{precision}^{-1}}$，这里选取调和平均数是因为均值不等式中它最接近两者的 $\min$，能够更好给出短板的惩罚。</p>
+<h2 id="Model-Evaluation-amp-Comparison"><a href="#Model-Evaluation-amp-Comparison" class="headerlink" title="Model Evaluation &amp; Comparison"></a>Model Evaluation &amp; Comparison</h2><h3 id="Confidence-Intervals-CIs"><a href="#Confidence-Intervals-CIs" class="headerlink" title="Confidence Intervals (CIs)"></a>Confidence Intervals (CIs)</h3><p>为了找到一个客观存在的真实数据 $\theta$（例如 model accuracy）。</p>
+<p>给定样本 $X_1, \dots, X_n$ 和置信水平 $1-\alpha$（如 $\alpha=0.05 \implies 95\%$），找到由样本决定的随机区间 $(a(X), b(X))$，使得 $P(\theta \in (a(X), b(X))) \ge 1-\alpha$。</p>
+<p>例如图中例子，为了预测均值 $\mu$，在 20 次样本种，$[a,b]$ 是对应组的线段。那么蓝色的是预测正确，红色的是预测错误，置信水平 $P(\mu\geq (a(X),b(X))=\frac{14}{20}=70\%$。</p>
+<p>注意，并<strong>不是</strong> $\theta$ 落在 $[a(X),b(X)]$ 中的概率是 $1-\alpha$，而是对于随机的取样 $X$，计算得到的区间 $[a(X),b(X)]$ 覆盖 $\theta$ 的概率至少为 $1-\alpha$。</p>
+<p><img src="/images/ml-notes/image-20260922141313340.png" alt="image-20260922141313340" style="zoom:33%;" /></p>
+<p>置信区间可以量化对 $\theta$ 的<strong>不确定性</strong>（置信区间越宽，不确定性越大）。</p>
+<h3 id="CI-for-mean-known-variance"><a href="#CI-for-mean-known-variance" class="headerlink" title="CI for mean, known variance"></a>CI for mean, known variance</h3><p>问题：要预测均值，在已知方差下进行均值置信区间的推导。</p>
+<p>前置知识：由中心极限定理，任意 i.i.d. 的分布在样本量 $n\to \infty$ 时，$\sum\limits_{i=1}^n X_i$ 为正态分布 $N(n\mu,n\sigma^2)$。</p>
+<p>对于样本 $S = (X_1, \dots, X_n)$，其中满足 $X_i \sim \mathcal{N}(\mu, \sigma^2)$，假设已知方差 $\sigma^2 = 1$，估计确定但未知的均值 $\mu$，若取<strong>样本的均值</strong> $\mu_S=\frac{1}{n}\sum\limits_{i=1}^n X_i$ 作为估计值，求它的置信区间。标准化令 $Z = \frac{\hat{\mu}_S - \mu}{1/\sqrt{n}} = \sqrt{n}(\hat{\mu}_S - \mu) \sim \mathcal{N}(0, 1)$，那么标准正态分布查表 $P(\vert{}Z\vert{} \le z_\alpha) = 1 - \alpha$，代入 $Z$ 的值，$P\left( \vert{}\hat{\mu}_S - \mu\vert{} \le \frac{z_\alpha}{\sqrt{n}} \right) = 1 - \alpha$，取 $\alpha = 0.05$，$z_{0.05} \approx 1.96$。</p>
+<h3 id="CI-for-mean-unknown-variance"><a href="#CI-for-mean-unknown-variance" class="headerlink" title="CI for mean, unknown variance"></a>CI for mean, unknown variance</h3><p>用样本无偏方差 $\hat{\sigma}_S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \hat{\mu}_S)^2$ 来代替总体方差 $\sigma_S^2$，此时原来的 $Z = \frac{\hat{\mu}_S - \mu}{\sigma_S^2/\sqrt{n}}$ 转为 $Z = \frac{\hat{\mu}_S - \mu}{\hat{\sigma}_S^2/\sqrt{n}}$，此时符合student-t 分布，<a target="_blank" rel="noopener" href="https://www.bohrium.com/sciencepedia/feynman/mathematical_statistics_undergraduate-student_t-distribution">参考资料</a>。</p>
+<h1 id="Linear-Models"><a href="#Linear-Models" class="headerlink" title="Linear Models"></a>Linear Models</h1><p>消除偏置：线性模型采用函数 $f(x)=w^\top x+b$ 来预测，对于常数 $b$，可以设 $\tilde x= \begin{pmatrix} x\\1 \end{pmatrix},\tilde w= \begin{pmatrix} w\\b \end{pmatrix}$，则 $f(x)=\tilde w^\top\tilde x$。</p>
+<h2 id="Ordinary-Least-Squares-OLS"><a href="#Ordinary-Least-Squares-OLS" class="headerlink" title="Ordinary Least Squares (OLS)"></a>Ordinary Least Squares (OLS)</h2><p>Ordinary Least Squares（OLS，普通最小二乘法）</p>
+<h3 id="Linear-Regression"><a href="#Linear-Regression" class="headerlink" title="Linear Regression"></a>Linear Regression</h3><p>当标签 $y$ 为 $1$ 维，特征 $x$ 为 $d$ 维时，需要求出最优的权重 $w$，此时采用残差平方和作为 Loss Function $L(w)=\sum\limits_{i=1}^N(y_i-w^\top x_i)^2$。</p>
+<p>当标签 $y$ 为 $1$ 维，特征 $x$ 维 $(d+1)$ 维，共有 $N$ 个构成了向量集 $X$。</p>
+<p>样本集合 $X\in\mathbb R^{N\times(d+1)}$，标签集合 $y\in\mathbb R^{(d+1)\times 1}$，权重向量 $w\in\mathbb R^{d+1}$，那么优化目标:<br>$$
+\min_w\|Xw-y\|_2^2
+$$<br>把它展开，$L(w)=(Xw-y)^\top(Xw-y)=w^\top X^\top Xw-2w^\top X^\top y+y^\top y$</p>
+<p>矩阵求导：$\nabla_wL(w)=2X^\top Xw-2X^\top y$</p>
+<p>令梯度为零：$X^\top Xw=X^\top y$，正规方程（Normal Equation）</p>
+<p>如果 (X^\top X) 可逆，则得到最小二乘闭式解：$w^*=(X^\top X)^{-1}X^\top y$.</p>
+<p>另一个几何上的推导可以见<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV12vL7zjEwQ/">【中字】正交投影的公式（最小二乘里会用到）- 投影系列 第二集</a>。</p>
+<h3 id="Geometric-interpretation"><a href="#Geometric-interpretation" class="headerlink" title="Geometric interpretation"></a>Geometric interpretation</h3><p>$X^\top Xw=X^\top y$ 即 $X^\top(y-Xw)=0$</p>
+<p>上式表示，最优残差向量与 (X) 的每一个列向量都正交。</p>
+<p>如何理解：矩阵 $X$ 的每个列向量都代表一种特征在所有样本上的取值，则这些列向量张成的空间 $\mathbb{R}^n$ 就是 $Xw$ 可以取的值。要最小化 $y$ 与 $Xw$ 的距离，即求 $y$ 到 $Xw$ 子空间的投影 $\hat{y}$，投影向量就是 $\hat{y}=Xw^*$.</p>
+<p>其中 $\hat y=X(X^\top X)^{-1}X^\top y$，我们称 $X(X^\top X)^{-1}X^\top $ 是投影矩阵。</p>
+<h3 id="Maximum-Likelihood-Estimation，MLE"><a href="#Maximum-Likelihood-Estimation，MLE" class="headerlink" title="Maximum Likelihood Estimation，MLE"></a>Maximum Likelihood Estimation，MLE</h3><p>最大似然估计（Maximum Likelihood Estimation，MLE）</p>
+<ul>
+<li>概率 $p(x|\theta)$ 是在已知参数 $\theta$ 的情况下，发生观测结果 $x$ 的可能性大小；</li>
+<li>似然性 $L(\theta|x)$ 则是从观测结果 $x$ 出发，分布函数的参数为 $\theta$ 的可能性大小；</li>
+</ul>
+<p>似然函数定义为 $L(\theta|x)=p(x|\theta)$，自变量为 $\theta$.</p>
+<p>假设真实数据满足：$ y_i=w^\top x_i+\varepsilon_i$，其中 $\varepsilon_i$ 是噪声，并且 $ \varepsilon_i\overset{iid}{\sim}\mathcal N(0,\sigma^2) $，也就是说，噪声独立同分布，服从均值为零、方差为 (\sigma^2) 的正态分布。</p>
+<p>于是 $ y_i\mid x_i,w\sim \mathcal N(w^\top x_i,\sigma^2) $，其条件概率密度为 $p(y_i\mid x_i,w)= \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left( -\frac{(y_i-w^\top x_i)^2}{2\sigma^2} \right)$.</p>
+<p>那么最大似然估计即求：</p>
+<p>$$
+w_{\mathrm{MLE}} =\arg\max_w\prod_{i=1}^N p(y_i\mid x_i,w)
+$$</p>
+<p>乘积不好处理，取对数：<br>$$
+\begin{aligned} \log L(w) &amp;=\sum_i\log p(y_i\mid x_i,w)\\ &amp;=-\frac{N}{2}\log(2\pi\sigma^2) -\frac{1}{2\sigma^2}\sum_i(y_i-w^\top x_i)^2 \end{aligned}
+$$</p>
+<p>假设 (\sigma^2) 固定，与 (w) 无关。第一项是常数，第二项是负的平方误差。所以最大化对数似然等价于最小化平方误差：</p>
+<p>$$
+\arg\max_w\log L(w) = \arg\min_w\sum_i(y_i-w^\top x_i)^2
+$$</p>
+<p>当然，这是在线性模型、独立同方差高斯噪声的假设下。如果噪声服从其它分布，最大似然估计可能就对应其它误差损失了。</p>
+<p>在分布下去理解，$E_{x}[E_{y|x}[(y-g(x))^2]]$ 如果 fix 住 $x$，那么 $g(x)$ 的最优值恰好就是 $E(y)$，所以最小二乘相对于预测 $y$ 的期望。传统上机器学习在预测一个量是否尽量准确。</p>
+<h3 id="凸性"><a href="#凸性" class="headerlink" title="凸性"></a>凸性</h3><p>一个定义在凸集 (C) 上的函数 (f) 是凸函数，当且仅当：<br>$$
+f(\alpha x+(1-\alpha)y) \leq \alpha f(x)+(1-\alpha)f(y)
+$$</p>
+<p>对任意 (x,y\in C) 和 (\alpha\in[0,1]) 成立。</p>
+<p>对凸优化问题，局部最优解一定是全局最优解。</p>
+<p>对<strong>最小二乘</strong> $L(w)=\|Xw-y\|^2$，其 Hessian 为：$\nabla^2L(w)=2X^\top X$，所以对任意 $v$：$v^\top X^\top Xv=\|Xv\|^2\geq0$，所以 $X^\top X$ 半正定，最小二乘一定是凸优化问题。</p>
+<h3 id="近似解法"><a href="#近似解法" class="headerlink" title="近似解法"></a>近似解法</h3><p>如果不能直接求解，可以使用迭代优化算法。</p>
+<p><strong>梯度下降（Gradient Descent）</strong>：$w_{t+1}=w_t-\eta\nabla L(w_t)$</p>
+<p>这里 (\eta) 是学习率，决定每次沿负梯度方向走多远。</p>
+<p><strong>牛顿迭代（Newton’s Method）</strong>：$w_{t+1} =w_t-[\nabla^2L(w_t)]^{-1}\nabla L(w_t)$</p>
+<p>它利用二阶导数信息，通常能获得更快的局部收敛，但计算和存储 Hessian 的代价更高。</p>
+<h3 id="Regularization-正则化"><a href="#Regularization-正则化" class="headerlink" title="Regularization 正则化"></a>Regularization 正则化</h3><p>正则化（Regularization）通过增加一个对模型复杂度的惩罚项，抑制过于复杂或极端的模型，防止 Overfitting。<br>$$
+\min_w L(w)+\lambda R(w)
+$$<br>其中 (L(w)) 是训练误差，(R(w)) 是正则项，(\lambda\geq0) 控制正则化强度。</p>
+<p><strong>Ridge Regression（岭回归）</strong>：</p>
+<p>采用下面这个目标函数：$J(w)=\frac12\|Xw-y\|^2+ \frac{\lambda}{2}\|w\|_2^2$</p>
+<p>对 (w) 求梯度：$\nabla J(w) =X^\top Xw-X^\top y+\lambda w$，令梯度为零：$(X^\top X+\lambda I)w=X^\top y$</p>
+<p>所以 $w_{\mathrm{Ridge}}= (X^\top X+\lambda I)^{-1}X^\top y$.</p>
+<p>把它与 OLS $w_{\mathrm{OLS}}=(X^\top X)^{-1}X^\top y$，可以发现 Ridge 相当于在 (X^\top X) 上加了一个 (\lambda I)。</p>
+<p>当 (\lambda&gt;0) 时，(X^\top X+\lambda I) 是正定矩阵，因此可逆。它也通常能改善数值稳定性。</p>
+<p>为什么它能缩小权重，以一维情况为例，$J(w)=\frac12\sum_i(y_i-wx_i)^2+ \frac{\lambda}{2}w^2$ 的最优解为：$w=\frac{\sum_i x_iy_i}{\sum_i x_i^2+\lambda}$，与没有正则化的结果相比，分母多出了一个 (\lambda)，当 (\lambda) 增大时，权重的绝对值会变小，逐渐趋近于零。</p>
+<p>这称作 Shrinkage（收缩），更大的正则化强度通常意味着模型更简单，方差更低，但偏差更大。</p>
+<p><strong>LASSO（L1 正则化）：</strong></p>
+<p>$J(w)=\frac12\|Xw-y\|^2+ \lambda\|w\|_1$</p>
+<p>相比 L2，L1 正则化的优点是，能够把一些权重直接压成零。这意味着它不仅可以抑制过拟合，还能自动进行特征选择（Feature Selection）。</p>
+<!-- Missing Typora image: /images/ml-notes/image-20261015223945048.png (zoom 33%) -->
+<p>将无限制优化问题，利用拉格朗日乘子，转成有限制优化问题。在转化后的问题中，从去除掉限制的最优解（椭圆中点），不断降低误差，直到某一条等高线第一次接触可行域，即找到有限制优化问题的最优解。</p>
+<p>此时观察，对于 L1 约束区域，有尖角，第一次碰到的解容易落在坐标轴上；对于 L2 约束区域的解，不容易落在坐标轴上。所以 L1SSO 可以支持特征选择。</p>
+<p>TBD: Bias–Variance Tradeoff</p>
+<h3 id="决定系数"><a href="#决定系数" class="headerlink" title="决定系数"></a>决定系数</h3><p>决定系数（Coefficient of Determination）。</p>
+<p>定义残差平方和：$\mathrm{RSS}=\sum_i(y_i-\hat y_i)^2$；以及总平方和：$\mathrm{TSS}=\sum_i(y_i-\bar y)^2$.</p>
+<p>决定系数为：$R^2=1-\frac{\mathrm{RSS}}{\mathrm{TSS}}$.</p>
+<h2 id="Logistic-Regression"><a href="#Logistic-Regression" class="headerlink" title="Logistic Regression"></a>Logistic Regression</h2><h3 id="Sigmoid"><a href="#Sigmoid" class="headerlink" title="Sigmoid"></a>Sigmoid</h3><p>最小二乘 loss 训出来的超平面 $f(x)=w\top x+b$ 直接代入值域在 $[-\infty,\infty]$，需要映射到 $[0,1]$ 内，采用Sigmoid 函数：<br>$$
+\sigma(z)=\frac{1}{1+e^{-z}}
+$$<br>其中导数为 $\sigma'(z)=\sigma(z)(1-\sigma(z))$.</p>
+<p>则 Logistic Regression 模型的形式为：定义线性得分：$z=w^\top x+b$.</p>
+<p>则 $P(y=1\mid x)=\sigma(w^\top x+b)$，$P(y=0\mid x)=1-\sigma(w^\top x+b)$.</p>
+<h3 id="Odds-Logit"><a href="#Odds-Logit" class="headerlink" title="Odds, Logit"></a>Odds, Logit</h3><p>令 $p=P(y=1\mid x)$，Odds 定义为 $\text{odds}=\frac{p}{1-p}$，Logit 定义为 $\text{logit}=\ln \text{odds}=\ln\frac{p}{1-p}$.</p>
+<p>注意到 Sigmoid 和 Logit 互为反函数，所以代入 $p=\sigma(z)=\frac{e^z}{1+e^z}$ 得到 $\text{logit}=w\top x+b$</p>
+<p>所以分类界限等价于 logit 后的这个超平面，是一个线性分类器，只不过 sigmod 不是线性函数，用来分类还是超平面。</p>
+<p>另一方面，logit 引出了一个构造概率分类模型的方法，它对概率的 log-odds 假设为线性，反推得到一个线性分类器。</p>
+<p>$p\in [0,1]$, $L(p,y)=-y\log p-(1-y)\log(1-p)$ </p>
+<p>fix y 去求 $p$ 的最优解 $-y/p+(1-y)/(1-p)=((p-1)y+p(1-y))/(p(1-p))$, $\Rightarrow \eta=p$</p>
+<p>最优化 log loss 可以得到 $\eta$ 即 $y$ 的概率，proper loss，$\eta$ 同时是 $y$ 的期望，所以 square loss 也是一种 proper loss。</p>
+<h3 id="Training-Binary-Cross-Entropy-Loss"><a href="#Training-Binary-Cross-Entropy-Loss" class="headerlink" title="Training, Binary Cross-Entropy Loss"></a>Training, Binary Cross-Entropy Loss</h3><p>采用最大似然估计，令 $p_i=\sigma(w^\top x_i+b)$，由于真实标签 $y_i\in\{0,1\}$，用 Bernoulli 分布统一描述标签的概率 $P(y_i\mid x_i,w)= p_i^{y_i}(1-p_i)^{1-y_i}$，此时恰好 $y_i=0$ 时取值为 $1-p_i$，$y_i=1$ 时取值为 $p_i$.</p>
+<p>那么整个数据集的似然为 $L(w)=\prod_{i=1}^N p_i^{y_i}(1-p_i)^{1-y_i}$，取负对数得到要最小化的损失</p>
+<p>负对数得到要最小化的损失：<br>$$
+J(w)=-\sum_{i=1}^N \left[ y_i\log p_i+(1-y_i)\log(1-p_i) \right]
+$$</p>
+<p>这个 loss function 称作 Binary Cross-Entropy（BCE，二元交叉熵）。</p>
+<p>这个 loss 的特性：当 $y_i=1$ 时 loss 为 $-\log p_i$，此时在接近 $0$ 的地方 loss 上升特别快，当 $y_i=0$ 也同理，所以模型对错误答案越自信，受到的惩罚力度会上升特别快。</p>
+<p><strong>交叉熵函数的梯度</strong></p>
+<p>为了化简方便，把偏置合并到 (w)，令 $z_i=w^\top x_i$，之后对 loss 代入 $p_i=\sigma(z_i)$，可以将损失写成 $J(w)=\sum_i \left[ \log(1+e^{z_i})-y_iz_i \right]$.</p>
+<p>对 $w$ 求梯度：$\nabla J(w)=\sum_i(\sigma(z_i)-y_i)x_i=X^\top(p-y)$，其中 $p$ 是预测概率 $\sigma(z_i)$ 构成的向量。</p>
+<p>统计学上它来自最大似然估计，优化角度上它具有更好的梯度性质和凸性。</p>
+<h2 id="SVM"><a href="#SVM" class="headerlink" title="SVM"></a>SVM</h2><p>每个样本点到超平面的几何间隔为 $\frac{y_i(w^\top x_i + b)}{\Vert{}w\Vert{}}$。通过固定函数间隔 $y_i(w^\top x_i + b) \ge 1$，最大化几何间隔 $\frac{2}{\Vert{}w\Vert{}}$ 等价于最小化 $\frac{1}{2}\Vert{}w\Vert{}^2$。<br>$$
+\begin{aligned} &amp; \min_{w} f(w) \\ &amp; \text{s.t.} \quad g(w) \le 0 \end{aligned} \quad \iff \quad \begin{aligned} &amp; \min_{w}\max_{\lambda} L(w,\lambda) = f(w) + \lambda^{T} g(w) \\ &amp; \text{s.t.} \quad \lambda \ge 0 \end{aligned}
+$$</p>
+<p>证明考虑，$g(w)\leq 0$ 那么 $\lambda$ 一定可以取 $0$，并且 minimization 的部分就是 $f(w)$；如果 $g(w)&gt;0$ 那么 maximization 出来 $+\infty$ 就不符合取 $\min$ 的要求。</p>
+<p>当 KKT 条件成立时，右侧等价于 $\max_{\lambda}\min_{w} L(w,\lambda) = f(w) + \lambda^{T} g(w)$，将 Perceptron 的 $f,g$ 代入得到<br>$$
+\max_{\lambda \ge 0} \min_{w, b} L(w, b, \lambda) = \frac{1}{2}\Vert{}w\Vert{}^2 + \sum_{i=1}^n \lambda_i \left[ 1 - y_i(w^\top x_i + b) \right]
+$$<br>先对内层求极小值 $\min_{w, b} L(w, b, \lambda)$。令关于 $w$ 和 $b$ 的偏导数为 0：</p>
+<p>$\frac{\partial L}{\partial w} = w - \sum\limits_{i=1}^n \lambda_i y_i x_i = 0 \implies w = \sum\limits_{i=1}^n \lambda_i y_i x_i$；</p>
+<p>$\frac{\partial L}{\partial b} = -\sum\limits_{i=1}^n \lambda_i y_i = 0 \implies \sum\limits_{i=1}^n \lambda_i y_i = 0$，代入并化简得：<br>$$
+\begin{aligned} L(w, b, \lambda) &amp;= \frac{1}{2} w^\top w + \sum_{i=1}^n \lambda_i - w^\top \underbrace{\sum_{i=1}^n \lambda_i y_i x_i}_{= w} - b \underbrace{\sum_{i=1}^n \lambda_i y_i}_{= 0} \\ &amp;= \sum_{i=1}^n \lambda_i - \frac{1}{2} \Vert{}w\Vert{}^2 \\ &amp;= \sum_{i=1}^n \lambda_i - \frac{1}{2}\sum_{i=1}^n \sum_{j=1}^n \lambda_i \lambda_j y_i y_j (x_i^\top x_j) \end{aligned}
+$$<br>最终得到只含 $\lambda$ 的优化问题：<br>$$
+\begin{aligned} \max_{\lambda} \quad &amp; \sum_{i=1}^n \lambda_i - \frac{1}{2}\sum_{i=1}^n \sum_{j=1}^n \lambda_i \lambda_j y_i y_j (x_i^\top x_j) \\ \text{s.t.} \quad &amp; \sum_{i=1}^n \lambda_i y_i = 0 \\ &amp; \lambda_i \ge 0, \quad i = 1, \dots, n \end{aligned}
+$$</p>
+<h3 id="Kernel-Trick"><a href="#Kernel-Trick" class="headerlink" title="Kernel  Trick"></a>Kernel  Trick</h3><p>在选取 Kernel Function 的时候，可以考虑它的拟合能力，能够拟合怎样一个形状，这里也有 overfitting 和 underfitting 的 trade-off。</p>
+<p>本质上将样本从源空间 $x$，投射到高维空间 $\phi(x)$，从而在高维空间里面作线性分类等价于在低维空间里面作复杂的分类。</p>
+<h3 id="Mercer’s-theorem"><a href="#Mercer’s-theorem" class="headerlink" title="Mercer’s theorem"></a>Mercer’s theorem</h3><h2 id="PCA-降维"><a href="#PCA-降维" class="headerlink" title="PCA 降维"></a>PCA 降维</h2><h3 id="特征值分解（EVD）"><a href="#特征值分解（EVD）" class="headerlink" title="特征值分解（EVD）"></a>特征值分解（EVD）</h3><p>维度过多，可能有些维度是 redundant 冗余的 ，有些维度是 noisy 噪声。所以在处理高维数据的时候，会想到将它降维处理。</p>
+<p>首先，对于 noisy 维度，我们需要衡量一个维度的信息是否重要，此时可以用 Variance 刻画。为了尝试组合不同的维度，可以用 Covariance 刻画维度之间的相关程度。</p>
+<p>有的信息是多个维度组合后的结果（例如二维平面中的一条斜线），想要把这个信息压到一维，就需要利用坐标基变换，将坐标系进行旋转。例如，在下面的例子中，旋转坐标系后就可以忽略掉 $z_2$，只保留 Variance 更大的 $z_1$ .</p>
+<p><img src="/images/ml-notes/image-20261210130829222.png" alt="image-20261210130829222" style="zoom:33%;" /></p>
+<p>在这里，由于是给定的样本，所以在计算方差和协方差时，需要用样本的无偏方差估计，即：<br>$$
+\text{Var}(X_a) = \frac{\sum_{i=1}^{n}(X_a^{(i)} - \overline{X_a})^2}{n-1}\\
+\text{Cov}(X_a, X_b) = \frac{\sum_{i=1}^{n}(X_a^{(i)} - \overline{X_a})(X_b^{(i)} - \overline{X_b})}{n-1}
+$$<br>那么利用协方差矩阵 $A$，其中 $A_{k,k}=\text{Var}(X_k),A_{a,b}=\text{Cov}(X_a, X_b)$ . 令 $x_k$ 为第 $k$ 个变量去均值化的后的样本向量，即 $x_k^{(i)}=X_k^{(i)} - \overline{X_k}$，将所有行向量 $x_k$ 拼接得到 $X$，那么协方差矩阵 $C_X=\frac{1}{n-1}XX^\top$​ .</p>
+<blockquote>
+<p>注意这里 $X\in \mathbb{R}^{m\times n}$，其中 $n$ 是样本数量，$m$ 是变量个数。让 $P\in \mathbb{R}^{k\times m}$ 即保留需要的行。</p>
+</blockquote>
+<p>那么目标就是对 $X$ 施加变换 $Z=PX$，让 $C_Z=\frac{1}{n-1}ZZ^\top$ 满足主对角线元素从大到小排序，非主对角线元素均为 $0$。由于 $C_X$ 是实对称矩阵，那么可以对它进行对角化！<br>$$
+C_Z = \frac{1}{n-1} Z Z^T = \frac{1}{n-1} PX(PX)^T = \frac{1}{n-1} P X X^T P^T = P C_X P^T
+$$<br>对实对称矩阵 $C_X$ 进行相似对角化，即存在正交阵 $V$ 使得 $C_X = V \Lambda V^{-1} = V \Lambda V^T$，其中 $\Lambda = \text{diag}(\lambda_1, \lambda_2, \dots, \lambda_m)$，则 $C_Z = P V \Lambda V^T P^T$，令 $P=V^{-1}=V^T$ 即可得到 $C_Z=\Lambda = \text{diag}(\lambda_1, \lambda_2, \dots, \lambda_m)$，完成目标。</p>
+<p>所以只保留前 $k$ 个主成分，即 $\lambda$ 较大的 $k$ 个，无需实际计算 $C_Z$，只保留 $P$ 的对应行对 $X$ 线性变换得到 PCA 降维后的数据矩阵 $C_Z$ 即可。</p>
+<h3 id="奇异值分解（SVD）"><a href="#奇异值分解（SVD）" class="headerlink" title="奇异值分解（SVD）"></a>奇异值分解（SVD）</h3><p>样本数据构成的矩阵 $X_{n \times m}$（每行一个样本，这里是上文的 $X$ 转置），奇异值分解为三个矩阵的乘积：$X_{n \times m} = U_{n \times n} S_{n \times m} V_{m \times m}^T$，其中满足：</p>
+<ul>
+<li>$U$：左奇异向量组成的正交矩阵（来自 $XX^T$ 的特征向量）</li>
+<li>$V$：右奇异向量组成的正交矩阵（来自 $X^TX$ 的特征向量）</li>
+<li>$S$ 是对角矩阵（下半部分全为 0），主对角线上的非负数值 $s_1 \ge s_2 \ge \dots \ge s_m \ge 0$ 称为<strong>奇异值</strong>（Singular Values）。</li>
+</ul>
+<p>精简：由于 $S$ 的后 $n-m$ 行全是 0，可以直接裁掉 $U$ 的后 $n-m$ 列和 $S$ 的全零行，简化为 $X_{n \times m} = U_{n \times m} S_{m \times m} V_{m \times m}^T$ . </p>
+<p>协方差矩阵 $C_X = \frac{1}{n-1} X^T X$。将 $X = U S V^T$ 代入：</p>
+<p>$X^T X = (V S U^T)(U S V^T) = V S^2 V^T$，利用 $U^T U = I$ .</p>
+<p>因此：$C_X = \frac{1}{n-1} X^T X = V \left(\frac{S^2}{n-1}\right) V^T$，即有 $\lambda_i=\frac{{s_i}^2}{n-1}$ ，这里证明了直接对 $X$ 作 EVD 和对 $C_X=\frac{1}{n-1}XX^T$ SVD 是等价的。</p>
+<p>所以不用显示地算 $C_X$，只需要对 $X$ 进行 SVD 分解即可完成 PCA 降维。</p>
+<h1 id="Neural-Network"><a href="#Neural-Network" class="headerlink" title="Neural Network"></a>Neural Network</h1><h3 id="Representation"><a href="#Representation" class="headerlink" title="Representation"></a>Representation</h3><p><img src="/images/ml-notes/image-20261214205107618.png" alt="image-20261214205107618" style="zoom:33%;" /></p>
+<p>每个神经元都是输入向量 $x$，其中 $x_0$  隐藏的常数偏置项，先和权重函数 $\theta$ 作点乘，再经过激活函数 $g$ 得到输出。在上图中激活函数 $g$ 为 sigmoid 函数。即 $h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}$，其中 $\theta$ 是这个神经元的参数。</p>
+<p>将神经元分层连接就得到了神经网络，如下图所示。</p>
+<p><img src="/images/ml-notes/image-20261214205452833.png" alt="image-20261214205452833" style="zoom:33%;" /></p>
+<ul>
+<li><p>第 $j$ 层第 $i$ 个单元的输出值 $a_i^{(j)}$；其中 $a_0^{(j)} = 1$ 为第 $j$ 层的偏置单元；</p>
+</li>
+<li><p>权重矩阵 $\Theta^{(j)}$ 为第 $j$ 层到第 $j+1$ 层的函数参数矩阵。</p>
+</li>
+</ul>
+<p>前向传播即给定初始输入 $x$，经过神经网络计算得到结果的过程。那么其规则为 $z^{(l+1)} = \Theta^{(l)} a^{(l)},\ \ a^{(l+1)}=z^{(l+1)}$</p>
+<p>One-vs-Rest / 独热编码：$[1,0,0,0]^T$ 代表第一类，$[0,1,0,0]^T$ 代表第二类，以此类推。</p>
+<p>为什么神经网络能解决传统线性分类器无法处理的非线性问题？引入偏置量是为了不同层之间有区分，不会被等效为一层网络。中间的多层隐藏层，可以将原始线性不可分的输入，通过非线性变换映射到新的高维空间，使其在输出层变得线性可分。</p>
+<h3 id="Training-1"><a href="#Training-1" class="headerlink" title="Training"></a>Training</h3><h4 id="Loss-Function"><a href="#Loss-Function" class="headerlink" title="Loss Function"></a>Loss Function</h4><p>给定 $m$ 个训练样本 $\{(x^{(1)}, y^{(1)}), \dots, (x^{(m)}, y^{(m)})\}$，我们希望模型预测值 $\hat{y}^{(i)}$ 尽可能接近真实标签 $y^{(i)}$。</p>
+<p>对于二分类问题，交叉熵损失为：$L(\hat{y}, y) = -y \log \hat{y} - (1 - y) \log(1 - \hat{y})$ .</p>
+<p>整个训练集上的总代价函数为所有样本损失的平均值：$J(\Theta) = \frac{1}{m} \sum_{i=1}^m L(\hat{y}^{(i)}, y^{(i)})$</p>
+<h4 id="Gradient-Descent"><a href="#Gradient-Descent" class="headerlink" title="Gradient Descent"></a>Gradient Descent</h4><p>梯度下降为 $\theta^{(t+1)} \leftarrow \theta^{(t)} - \eta \frac{\partial L(\theta)}{\partial \theta}$ .</p>
+<p><strong>单个神经元</strong></p>
+<p>那么对于单个神经元的参数更新，需要先列出前向传播时的过程，然后利用链式法则计算。 </p>
+<p>前向传播过程：</p>
+<ol>
+<li>计算净输入 $z=\theta_1x$；</li>
+<li>经过激活函数 Sigmoid 得到输出 $a=\text{sigmoid}(z)$；</li>
+<li>$a$ 和实际答案 $y$ 的交叉熵损失 $L(a,y)$ 即为 loss .</li>
+</ol>
+<p>那么利用链式法则，计算 $\frac{\partial L(a, y)}{\partial \theta_1}$：</p>
+<blockquote>
+<p>分清楚，这里 $a,y$ 是唯一的输出，标量。$\theta,x,z$ 均为列向量</p>
+</blockquote>
+<ol>
+<li><p>损失对输出激活 $a$ 求导：$\frac{\partial L(a, y)}{\partial a} = -\frac{y}{a} + \frac{1 - y}{1 - a}$</p>
+</li>
+<li><p>Sigmoid 函数对净输入 $z$ 求导：$\frac{\partial a}{\partial z} = a(1 - a)$</p>
+</li>
+<li><p>两者相乘得到损失对 $z$ 的梯度，此时分子分母恰好抵消：</p>
+<p>$\frac{\partial L(a, y)}{\partial z} = \frac{\partial L}{\partial a} \cdot \frac{\partial a}{\partial z} = \left(-\frac{y}{a} + \frac{1 - y}{1 - a}\right) a(1 - a) = a - y$</p>
+</li>
+<li><p>再乘以 $\frac{\partial z}{\partial \theta_1} = x$，即得权重梯度：</p>
+<p>$\frac{\partial L(a, y)}{\partial \theta_1} = (a - y)x$ .</p>
+</li>
+</ol>
+<p>在多层网络中，$x$ 就是上一层网络的输出构成的向量。</p>
+<p><strong>多层网络</strong></p>
+<p>记号常用 $dz=\frac{\partial L}{\partial z}$ 表示 $z$ 的梯度，其余变量同理。这里不是微分 $\text{d}z$，而是用 $dz$ 简写为梯度。我觉得这个记号有点反人类。</p>
+<p>设网络共有 4 层（第 1 层为输入层，第 4 层为输出层），第 $l$ 层神经元个数为 $n_l$，采用列向量约定。</p>
+<p><strong>前向传播：</strong><br>$$
+z^{(4)} = \Theta^{(3)} a^{(3)}, \qquad a^{(4)} = \sigma\!\left(z^{(4)}\right)
+$$<br>  其中 $\sigma(\cdot)$ 为 Sigmoid 激活函数，损失函数 $L\!\left(a^{(4)}, y\right)$ 取二元交叉熵（BCE）。</p>
+<p><strong>输出层梯度：</strong><br>$$
+\frac{\partial L}{\partial z^{(4)}} = a^{(4)} - y\\
+\frac{\partial L}{\partial \Theta^{(3)}} = \left(a^{(4)} - y\right) {a^{(3)}}^T
+$$</p>
+<p><strong>回传至第 3 层（Level 3）</strong></p>
+<p>第 3 层前向传播为：</p>
+<p>$$
+z^{(3)} = \Theta^{(2)} a^{(2)}, \qquad a^{(3)} = \sigma\!\left(z^{(3)}\right)
+$$</p>
+<ol>
+<li><strong>推导权重梯度</strong> $\frac{\partial L}{\partial \Theta^{(2)}}$</li>
+</ol>
+<p>将矩阵乘法 $z^{(3)} = \Theta^{(2)} a^{(2)}$ 按分量展开：</p>
+<p>$$
+z^{(3)}_k = \sum_{p=1}^{n_2} \Theta^{(2)}_{kp} a^{(2)}_p
+$$</p>
+<p>单个权重 $\Theta^{(2)}_{kp}$ 只影响第 3 层的第 $k$ 个分量 $z^{(3)}_k$，由标量链式法则得：</p>
+<p>$$
+\frac{\partial L}{\partial \Theta^{(2)}_{kp}} = \frac{\partial L}{\partial z^{(3)}_k} \cdot \frac{\partial z^{(3)}_k}{\partial \Theta^{(2)}_{kp}} = \frac{\partial L}{\partial z^{(3)}_k} \cdot a^{(2)}_p
+$$</p>
+<p>拼回矩阵形式（外积），并核对维度：</p>
+<p>$$
+\underbrace{\frac{\partial L}{\partial \Theta^{(2)}}}_{n_3 \times n_2} = \underbrace{\frac{\partial L}{\partial z^{(3)}}}_{n_3 \times 1} \underbrace{{a^{(2)}}^T}_{1 \times n_2} \tag{1}
+$$</p>
+<ol>
+<li><strong>推导误差项</strong> $\frac{\partial L}{\partial z^{(3)}}$</li>
+</ol>
+<p>由逐元素激活关系 $a^{(3)} = \sigma\!\left(z^{(3)}\right)$，对第 $j$ 个分量应用链式法则：</p>
+<p>$$
+\frac{\partial L}{\partial z^{(3)}_j} = \frac{\partial L}{\partial a^{(3)}_j} \cdot \sigma'\!\left(z^{(3)}_j\right) \tag{*}
+$$</p>
+<p><strong>须先求</strong> $\frac{\partial L}{\partial a^{(3)}}$： 根据第 4 层前向公式 $z^{(4)} = \Theta^{(3)} a^{(3)}$，按分量展开为：<br>$$
+z^{(4)}_k = \sum_{p=1}^{n_3} \Theta^{(3)}_{kp} a^{(3)}_p
+$$</p>
+<p>由于 $a^{(3)}_p$ 同时参与第 4 层全部 $n_4$ 个神经元的计算，由多元链式法则对所有下游路径求和：</p>
+<p>$$
+\begin{aligned}
+\frac{\partial L}{\partial a^{(3)}_p}
+&amp;= \sum_{k=1}^{n_4} \frac{\partial L}{\partial z^{(4)}_k} \cdot \frac{\partial z^{(4)}_k}{\partial a^{(3)}_p} \\
+&amp;= \sum_{k=1}^{n_4} \frac{\partial L}{\partial z^{(4)}_k} \cdot \Theta^{(3)}_{kp} \\
+&amp;= \sum_{k=1}^{n_4} \left({\Theta^{(3)}}^T\right)_{pk} \frac{\partial L}{\partial z^{(4)}_k} \\
+&amp;= \left[{\Theta^{(3)}}^T \frac{\partial L}{\partial z^{(4)}}\right]_p
+\end{aligned}
+$$</p>
+<p>拼回列向量并核对维度：</p>
+<p>$$
+\underbrace{\frac{\partial L}{\partial a^{(3)}}}_{n_3 \times 1} = \underbrace{{\Theta^{(3)}}^T}_{n_3 \times n_4} \underbrace{\frac{\partial L}{\partial z^{(4)}}}_{n_4 \times 1}
+$$</p>
+<p><strong>代回 $(*)$ 式：</strong></p>
+<p>$$
+\frac{\partial L}{\partial z^{(3)}_j} = \left[{\Theta^{(3)}}^T \frac{\partial L}{\partial z^{(4)}}\right]_j \cdot \sigma'\!\left(z^{(3)}_j\right)
+$$</p>
+<p>将所有分量拼回向量形式（$\odot$ 表示逐元素相乘）：</p>
+<p>$$
+\frac{\partial L}{\partial z^{(3)}} = \left({\Theta^{(3)}}^T \frac{\partial L}{\partial z^{(4)}}\right) \odot \sigma'\!\left(z^{(3)}\right) \tag{2}
+$$</p>
+<p>式 $(1)$ 与式 $(2)$ 即为反向传播的递推公式。</p>
+<h4 id="初始化"><a href="#初始化" class="headerlink" title="初始化"></a>初始化</h4><p>所有权重不能初始化为 $0$，会导致同一隐藏层激活值相同，梯度下降时的修改量也相同，整个隐藏层退化为 1 个神经元。正确的做法为，初始化为接近零的随机值。</p>
+<p>学习率 $\alpha$ 设置：如果 $\alpha$ 过大，会导致步长迈得太大跨过最小值点，Cost 发生震荡或发散；如果 $\alpha$ 过小，更新幅度小，Cost 不能快速迭代减少。</p>
+<h2 id="How-to-Train-a-Neural-Network"><a href="#How-to-Train-a-Neural-Network" class="headerlink" title="How to Train a Neural Network"></a>How to Train a Neural Network</h2><h3 id="定位问题"><a href="#定位问题" class="headerlink" title="定位问题"></a>定位问题</h3><p><img src="/images/ml-notes/image-20261215161956900.png" alt="image-20261215161956900" style="zoom:33%;" /></p>
+<p><strong>一、训练损失（Training Loss）大</strong></p>
+<ul>
+<li>模型偏差（Model Bias）：模型太简单，学不会（海里没针）$\rightarrow$ 加特征、加深/加宽网络。</li>
+<li>优化问题（Optimization）：模型够强，但没训好（有针捞不着）$\rightarrow$ 调学习率、换优化器。</li>
+</ul>
+<p><strong>二、训练损失小，验证/测试损失大</strong></p>
+<ul>
+<li>过拟合（Overfitting）：死记硬背训练集，泛化差 $\rightarrow$ 扩大数据（收集更多、数据增强）或简化模型（减参数/特征、参数共享、正则化（在 loss 中增加模型参数相关的正则项）、Dropout、早停）。</li>
+<li>分布不匹配（Mismatch）：训练与测试数据来源分布不同 $\rightarrow$ 校准数据分布。</li>
+</ul>
+<p><strong>三、怎么挑出最佳模型</strong></p>
+<ul>
+<li>model complex trade-off：模型越复杂，测试误差呈“先降后升”U型，取最低点。</li>
+<li>Public Test 保密：只用验证集（Validation）调参，不能用公开测试集（Public Test）调参。</li>
+<li>N 折交叉验证：数据均分 $N$ 份，轮流做验证并取平均误差，消除单次划分的随机性。</li>
+</ul>
+<h3 id="Batch"><a href="#Batch" class="headerlink" title="Batch"></a>Batch</h3><p>不用全部 $N$ 个样本算梯度，而是将其切分为若干大小为 $B$ 的 <strong>batch</strong>。每次仅在一个 batch 上梯度下降，实际修改量为 $B$ 个修改量的平均值。</p>
+<p>遍历完所有 batch 称为 1 个 <strong>Epoch</strong>，且每个 Epoch 结束后 Shuffle 并重新划分 batch。</p>
+<h3 id="Momentum"><a href="#Momentum" class="headerlink" title="Momentum"></a>Momentum</h3><p><img src="/images/ml-notes/image-20261215175224107.png" alt="image-20261215175224107" style="zoom:25%;" /></p>
+<p>每次按照梯度更新，可能会让解落在某个局部最优解中出不去。例如上图。</p>
+<p>所以可以让小球滚动的过程中具有逐渐衰减的动量（Momentum），让前面的梯度对现在有影响。</p>
+<p>初始化移动量 $m^0 = 0$，每次按比例衰减，再加上现在的梯度，得到现在的移动量。每一步走移动量 $m^i$ 就得到了 $t$ 时刻走到的点 $\theta^t$ .<br>$$
+m^{t+1} = \lambda m^t - \eta g^t, \quad \theta^{t+1} = \theta^t + m^{t+1}
+$$</p>
+<h3 id="Adaptive-Learning-Rate"><a href="#Adaptive-Learning-Rate" class="headerlink" title="Adaptive Learning Rate"></a>Adaptive Learning Rate</h3><p><img src="/images/ml-notes/image-20261215175714931.png" alt="image-20261215175714931" style="zoom:25%;" /></p>
+<p>在这个问题中，一方面单参数在山谷震荡时 gradient 大但 loss 降不下，需要合理下降 learning rate；另一方面不同参数的梯度数值尺度差异极大，导致全局统一的学习率 $\eta$ 无法兼顾。</p>
+<p>为此，我们需要为每个参数引入各自的有效学习率，使其既能根据历史梯度自动衰减，又能消除不同参数间梯度数值尺度的差异。 </p>
+<p>对于第 $i$ 个参数在 $t$ 时刻的更新，引入缩放系数 $\sigma_i^t$，使其有效学习率为 $\hat{\alpha}_i^t=\frac{\eta}{\sigma_i^t}$，则参数更新公式为 $\theta_i^{t+1} = \theta_i^t - \frac{\eta}{\sigma_i^t}g_i^t$</p>
+<p>通过为每个参数独立引入<strong>与梯度量纲一致</strong>的缩放系数 $\sigma_i^t$，并根据历史梯度动态调整该系数，可以对梯度进行归一化，让 $\frac{g_i^t}{\sigma_i^t}$ 变成无量纲的相对比值，把各参数的更新幅度统一交回给 $\eta$ 控制。</p>
+<p><strong>Adagrad（均方根 Root Mean Square 缩放）：</strong><br>$$
+\sigma_i^t = \sqrt{\frac{1}{t+1}\sum_{\tau=0}^t (g_i^\tau)^2}
+$$<br>若参数 $\theta_1$ 所在方向坡度平缓，历史梯度小 $\Rightarrow \sigma_1^t$ 小 $\Rightarrow$ 实际步长大；</p>
+<p>若参数 $\theta_2$ 所在方向坡度陡峭，历史梯度大 $\Rightarrow \sigma_2^t$ 大 $\Rightarrow$ 实际步长小。</p>
+<p><strong>RMSProp（动态自适应学习率）</strong></p>
+<p>刚才的方法中，过去的 gradient 以同等的权重加入，然而当步数较多时，最开始的步长的影响就较小。</p>
+<p>所以让过去的 gradient 以一定占比算进来，注意占比系数之和要为 $1$：<br>$$
+\sigma_i^0 = \vert{}g_i^0\vert{}, \qquad \sigma_i^t = \sqrt{\alpha (\sigma_i^{t-1})^2 + (1-\alpha)(g_i^t)^2}
+$$</p>
+<p><strong>Adam = RMSProp + Momentum</strong></p>
+<p>为了越过某些浅的局部极小值或鞍点</p>
+<p>初始设步长 $\alpha$，一阶与二阶矩衰减率 $\beta_1, \beta_2 \in [0, 1)$，令 $m_0 = 0$（动量向量）、$v_0 = 0$（梯度平方累积向量）、时间步 $t = 0$ .</p>
+<ul>
+<li><p>计算随机梯度：$g_t \leftarrow \nabla_\theta f_t(\theta_{t-1})$</p>
+</li>
+<li><p>更新一阶矩估计（Momentum）：$m_t \leftarrow \beta_1 m_{t-1} + (1 - \beta_1) g_t$</p>
+</li>
+<li><p>更新二阶矩估计（RMSProp）：$v_t \leftarrow \beta_2 v_{t-1} + (1 - \beta_2) g_t^2$</p>
+</li>
+<li><p>偏差修正（Bias Correction）：由于 $m_0, v_0$ 初始化为 0，训练初期估计值会偏向 0，需修正为</p>
+<p>$$\hat{m}_t \leftarrow \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t \leftarrow \frac{v_t}{1 - \beta_2^t}$$</p>
+</li>
+<li><p>参数更新：$\theta_t \leftarrow \theta_{t-1} - \alpha \cdot \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$</p>
+</li>
+</ul>
+<p>偏差修正：由于 $m_0=0$，$m_t=(1-\beta_1)\sum_{i=1}^t\beta_1^{t-i}g_i$，系数和实际上是 $(1-\beta_1^t)$ 而不是 $1$，在训练初期 $t$ 比较小时，更新的步数偏向 $0$，所以要进行一个修正。对于二阶矩也是同理。</p>
+<h1 id="Convolutional-Neural-Networks-CNN"><a href="#Convolutional-Neural-Networks-CNN" class="headerlink" title="Convolutional Neural Networks, CNN"></a>Convolutional Neural Networks, CNN</h1><p>CNN</p>
+<p>任务是 Image Classification，对一个图像识别它是什么（一只猫，一只狗，……）。</p>
+<p>对于图像，可以用三个 R,G,B 的矩阵进行表示。但是图像通常都比较大，需要提取一些特征，那么可以利用二维卷积。定义 <strong>Filter</strong> 为一个二维矩阵，它在图像矩阵上逐格滑动，每次将对应位置元素相乘后求和，得到输出矩阵对应位置的值。</p>
+<p>通过不同的 filter 可以提取不同的特征信息。例如：$\begin{bmatrix} 1 &amp; 0 &amp; -1 \\ 1 &amp; 0 &amp; -1 \\ 1 &amp; 0 &amp; -1 \end{bmatrix}$。当图像左半部分亮（像素值 5）、右半部分暗（像素值 0）时，卷积得到 15；反之，卷积得到 -15。因此数值的正负还能区分<strong>由亮到暗</strong>还是<strong>由暗到亮</strong>的边缘方向。</p>
+<p>在多层 CNN 下，同样需要偏置和激活函数，来满足可以拟合非线性模型。</p>
+<p>Padding：由于卷积的过程中会让图像矩阵变小，所以可以再最外圈围 0 作为 padding . </p>
+<p>Stride：逐格滚动（无论是左到右还是上到下）的时候，以 $s$ 作为步长。假如卷积核 $f\times f$，padding $p$，那么此时得到的矩阵为 $\left\lfloor \frac{n + 2p - f}{s} + 1 \right\rfloor \times \left\lfloor \frac{n + 2p - f}{s} + 1 \right\rfloor$</p>
+<p>Pooling 池化：$(p, f, s)$：padding = p, 用 $f\times f$ 的矩阵取 $\max$ / $\text{average}$ 填到对应位置，步数为 $s$，可以进行有效信息保留的压缩。网络中间层偏好最大池化；平均池化更多出现在深层网络末端，用于压缩特征。</p>
+<p>Parameter Sharing: 在模型的不同部分使用相同的参数。</p>
+<p>Sparsity of Connections: 在一个图片中，只有相邻的部分比较相关。</p>
+<h2 id="Computer-Vision-Tasks"><a href="#Computer-Vision-Tasks" class="headerlink" title="Computer Vision Tasks"></a>Computer Vision Tasks</h2><p>四种分类任务：图像分类，语义分割，目标检测，实例分割。</p>
+<ul>
+<li>Things（可数物体）：可以被切分为独立个体的类别，如猫、狗、汽车、人、奶牛。</li>
+<li><strong>Stuff（不可数背景材质）</strong>：无法区分独立个体的区域，如天空、草地、水面、树林。</li>
+</ul>
+<p>例如在 Semantic Segmentation 中，可以对 Things 和 Stuff 识别，而 Objecti Detection 和 Instance Segmentation 仅识别 things。</p>
+<p><img src="/images/ml-notes/image-20261218200007428.png" alt="image-20261218200007428" style="zoom:33%;" /></p>
+<h2 id="Object-Detection-R-CNN"><a href="#Object-Detection-R-CNN" class="headerlink" title="Object Detection: R-CNN"></a>Object Detection: R-CNN</h2><h3 id="R-CNN-and-Region-Proposals"><a href="#R-CNN-and-Region-Proposals" class="headerlink" title="R-CNN and Region Proposals"></a>R-CNN and Region Proposals</h3><p>算法的思想：通过启发式算法（selective search），找出一些可能分辨出 object 的方框（Region Proposals），对这些框起来的区域会经过上面的识别网络，得到 object 的识别与定位。</p>
+<p>在上图中，提取 $4096\times 1$ 的特征向量的网络是已经预训练好的，所以在我们的做特定 task（例如：分别一只猫并且把轮廓确认出来）的时候，只会对后半部分的 CNN 进行迭代更新，而不修改前面预训练好的模型参数。</p>
+<p>这整个可以叫作一个 CNN（同时也是下张图片示意中的 CNN）。</p>
+<h4 id="推理"><a href="#推理" class="headerlink" title="推理"></a><strong>推理</strong></h4><p>假设模型已经训练好了，现在输入一张新图片，目标是输出最终的物体框和类别：</p>
+<ol>
+<li>生成候选框：用 Selective Search 提取约 2000 个候选区域（RoI, Regions of Interest）。</li>
+<li>预测修正值：把每个 RoI 缩放到固定大小，送入 CNN，网络对每个 RoI 输出类别概率分数、以及 4 个坐标修正值 $(t_x, t_y, t_w, t_h)$，计算得到每个 RoI 的修正后的框。</li>
+<li>筛选：先按分数过滤掉背景框和，再用 NMS（非极大值抑制） 删掉同一物体上高度重叠的多余框，剩下的就是最终检测结果。</li>
+</ol>
+<p>坐标修正方法：</p>
+<p>利用公式：<br>$$
+b_x = p_x + p_w t_x, \quad b_y = p_y + p_h t_y, \quad b_w = p_w \exp(t_w), \quad b_h = p_h \exp(t_h)
+$$<br>候选框 $P=(p_x,p_y,p_w,p_h)$，$(p_x,p_y)$ 是中心点坐标，$p_w,p_h$ 是框的宽度和高度。</p>
+<p>$t_x,t_y$ 是 $p_x,p_y$ 位移了多少比例的宽和高，$\exp(t_w),\exp(t_h)$ 是长宽的缩放系数。</p>
+<p>这样设计是因为，对于大小不同的目标，像素偏移的绝对量实际意义不同，归一化后，网络学习不同尺度目标的修正更准确。对宽和高而言，则是为了保证网络的输出可以是任意实数。</p>
+<p>NMS 过程：</p>
+<p>首先，如何描述这个框正确程度的 loss：对真正区域和识别区域作 $\frac{\text{area of Intersectoin}}{\text{area of Union}}$，交集比上并集，称作 loU</p>
+<ol>
+<li>Delete boxes with confidence below the threshold</li>
+<li>Select next highest-scoring box</li>
+<li>Eliminate lower-scoring boxes with IoU &gt; threshold (e.g. 0.7)（不断地把 overlap 大的给删掉）</li>
+<li>If any boxes remain, GOTO 2</li>
+</ol>
+<h4 id="训练"><a href="#训练" class="headerlink" title="训练"></a>训练</h4><p>主要是贴标签和计算 loss 两个任务。</p>
+<ol>
+<li>贴标签：对于每个 RoI $p$，和所有真实框 $g$ 算 IoU。如果和一个 $g$ loU 很高，识别为对应物品；否则，和所有 $g$ loU 都很低，识别为背景（backgound）标签；</li>
+<li>计算标准偏移答案 $t^*$；</li>
+<li>计算 Loss 并且反向传播。</li>
+</ol>
+<p>在设计 Loss 上，由于存在分类和回归两个任务，所以将两个 Loss 加权求和即可，即：<br>$$
+L(p) = L_{\text{cls}}(\hat{c}, c^*) + \lambda \cdot \mathbb{I}[c^* \neq \text{bg}] \cdot L_{\text{reg}}(t, t^*)
+$$<br><strong>分类损失</strong> $L_{\text{cls}}$（Softmax / 交叉熵）：正样本和背景样本<strong>都要算</strong>，用来教网络分辨这是猫、狗，还是背景。</p>
+<p><strong>回归损失</strong> $L_{\text{reg}}$（L2 Loss 或 Smooth L1 Loss）：只有<strong>正样本</strong>才算，bacground 不存在真实物体，不会产生回归损失。</p>
+<h3 id="Fast-R-CNN"><a href="#Fast-R-CNN" class="headerlink" title="Fast R-CNN"></a>Fast R-CNN</h3><p><img src="/images/ml-notes/image-20261218212332973.png" alt="image-20261218212332973" style="zoom: 25%;" /></p>
+<p>现在有个问题，对 2000 个 Proposal 都 CNN 一遍会很慢，其中很多候选框是相互重叠的，卷积与池化计算了很多重复部分。直接先对原图作卷积与池化 (wrap)，后面 Flatten + 全连接层。</p>
+<p>正确性：因为卷积和池化之后，特征还在对应的位置（左上角的信息还在左上角），所以可以同样定位到框，然后作一步 Crop + Resize features，再接入同样的 Flatten + 全连接层。</p>
+<p>速度：单张大图片的卷积，远快于 2000 个小区域的卷积。</p>
+<p><strong>R-CNN：</strong></p>
+<p>原始图像 $\to$ Crop + Resize $\to$ 卷积与池化 $\to$ Flatten + 全连接层 $\to$ 分类与边界框回归</p>
+<p><strong>Fast R-CNN：</strong></p>
+<p>原始图像 $\to$ 卷积与池化 $\to$ Crop + Resize $\to$ Flatten + 全连接层 $\to$ 分类与边界框回归</p>
+<p>Crop + Resize 被称作 RoI Pooling 层。</p>
+<h2 id="Semantic-Segmentation"><a href="#Semantic-Segmentation" class="headerlink" title="Semantic Segmentation"></a>Semantic Segmentation</h2><p><img src="/images/ml-notes/image-20261117105108067.png" alt="image-20261117105108067" style="zoom:50%;" /></p>
+<p>语义分割需要给图像中的每一个像素分配一个类别标签，从而把每个 instance 的具体 pixels 给染色出来</p>
+<p>直接做卷积神经网络的一个问题是，Receptive Field（感受野）是随卷积矩阵大小线性增长的，这样子，对一个像素去分辨类别的时候，只能看到这个像素周围的像素，不能从全貌上辨别类别。</p>
+<p>解决方法：</p>
+<ul>
+<li>下采样，Pooling 和 Stride，进行全貌辨别 / 信息压缩；</li>
+<li>上采样，插值（Interpolation）或可学习的转置卷积（Transposed convolution 反卷积），恢复大图片，信息解码。</li>
+</ul>
+<p>之后对每个类别去预测一个 mask 图像，标注出这个类别出现的像素。这个任务同样有对应的预测网络和 loss。</p>
+<p><img src="/images/ml-notes/image-20261117110239707.png" alt="image-20261117110239707" style="zoom:50%;" /></p>
+<h2 id="YOLO-v1"><a href="#YOLO-v1" class="headerlink" title="YOLO v1"></a>YOLO v1</h2><h3 id="流程"><a href="#流程" class="headerlink" title="流程"></a>流程</h3><p>分为先找候选框、分类回归两阶段。直接用 CNN 把目标检测做成一个统一的回归问题</p>
+<ol>
+<li>划分：将输入图像划分为 $S \times S$ 个网格；</li>
+<li>责任归属规则（Responsibility）：如果某个真实目标的<strong>中心点</strong>落在了某个网格内，就由<strong>该网格</strong>负责预测这个目标，负责找候选框和分类回归。注意，找到的候选框可以超出网格范围。</li>
+<li>预测内容：对每个网格而言，有 $B$ 个框，每个框回归 $(x,y,w,h,\text{confidence})$，以及 $C$ 个类别的概率。其中 $\text{condifence}=P(\text{Object}) \times \text{IoU}(\text{predicted box}, \text{ground truth})$，有物体的概率 $\times$ 框的准确度 IoU。</li>
+</ol>
+<p>推理流程与前面一致，网络输出全部原始预测框 $\to$ 按置信度阈值过滤低分框 $\to$ 执行 NMS 去除重叠框，得到最终检测结果。</p>
+<h3 id="Loss"><a href="#Loss" class="headerlink" title="Loss"></a>Loss</h3><p>$$
+\begin{aligned} L &amp;= \lambda_{\text{coord}} \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{I}_{ij}^{\text{obj}} \left[ (x_i - \hat{x}_i)^2 + (y_i - \hat{y}_i)^2 \right] \\ &amp;\quad + \lambda_{\text{coord}} \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{I}_{ij}^{\text{obj}} \left[ (\sqrt{w_i} - \sqrt{\hat{w}_i})^2 + (\sqrt{h_i} - \sqrt{\hat{h}_i})^2 \right] \\ &amp;\quad + \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{I}_{ij}^{\text{obj}} (C_i - \hat{C}_i)^2 \\ &amp;\quad + \lambda_{\text{noobj}} \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{I}_{ij}^{\text{noobj}} (C_i - \hat{C}_i)^2 \\ &amp;\quad + \sum_{i=0}^{S^2} \mathbb{I}_{i}^{\text{obj}} \sum_{c \in \text{classes}} \left( p_i(c) - \hat{p}_i(c) \right)^2 \end{aligned}
+$$</p>
+<p>这五项分别是：边界框中心坐标损失、边界框宽高损失、负责预测目标的边界框置信度 $C$ 损失，不负责的置信度 $C$ 损失、类别预测损失。</p>
+<p>这里给出了关于一些问题的设计思路：</p>
+<ol>
+<li>一个物体被多个框覆盖。</li>
+</ol>
+<p>$\mathbb{I}_{ij}^{\text{obj}}$（第 $i$ 个网格的第 $j$ 个框负责该物体时为 1，否则为 0）</p>
+<p>$\mathbb{I}_i^{\text{obj}}$（第 $i$ 个网格包含物体中心时为 1）</p>
+<p>每个真实物体<strong>只</strong>指定与它 <strong>IoU 最高</strong>的那个候选框负责计算定位损失和物体置信度损失。</p>
+<ol>
+<li>绝大多数网格不含物体（正负样本极度不平衡）。</li>
+</ol>
+<p>对正负样本的 loss 进行加权，增大定位权重 $\lambda_{\text{coord}} = 5$，压低无物体置信度权重 $\lambda_{\text{noobj}} = 0.5$</p>
+<ol>
+<li>小目标需要对宽高误差更敏感。</li>
+</ol>
+<p>对宽和高取平方根 $\sqrt{w}, \sqrt{h}$ 后再算平方误差。$\frac{\text{d}}{\text{d}w}\sqrt{w} = \frac{1}{2\sqrt{w}}$，当 $w$ 很小时导数大、惩罚重；当 $w$ 很大时导数小、惩罚轻。</p>
+<p>然而，YOLO v1 也存在若干问题：</p>
+<ol>
+<li>预测的 $x, y$ 没有约束在 $[0, 1]$ 内，中心点可能跑出当前网格。</li>
+<li>小目标与大目标仍用同一套 loss，同样的偏移，小目标惩罚更大，会比较合理。</li>
+<li>置信度和类别概率，都视作回归问题，可能预测概率会在 $[0,1]$ 之外。</li>
+</ol>
+<h1 id="Recurrent-Neural-Network"><a href="#Recurrent-Neural-Network" class="headerlink" title="Recurrent Neural Network"></a>Recurrent Neural Network</h1><p>现在我们要对一个句子中的每个单词，预测每个单词是否属于名字。</p>
+<p>假设字典较小，每个词都可以用 one-hot 编码。</p>
+<p>如果用普通的神经网络会有两个问题：1. 输入的序列长度不定；2. 不能很好的 share features</p>
+<p>解决方法：</p>
+<p><img src="/images/ml-notes/image-20261117112251717.png" alt="image-20261117112251717" style="zoom:50%;" /></p>
+<p>注意这里 $\hat y^{&lt;t&gt;}$ 可以直接由 $a^{&lt;t&gt;}$ 得到，因为 $a^{&lt;t&gt;}$ 已经表达了 $x^{&lt;t&gt;}$ 和 $a^{&lt;t-1&gt;}$</p>
+<p>下图是简化写法，其中 $W_{aa},W_{ax}$ 合并为 $W_a$ 可以加速矩阵计算。</p>
+<p><img src="/images/ml-notes/image-20261219200932031.png" alt="image-20261219200932031" style="zoom:33%;" /></p>
+<p>在反向传播的过程中，对于 $\mathcal{L}\to \hat y\to a$ 的过程中，不同时刻的梯度是可以并行计算的，但是 $a$ 之间还有反向传播的依赖，关于 $a$ 的反向传播需要串行计算。注意到 $\frac{\partial L_3}{\partial a_1}=\frac{\partial L_3}{\partial a_3}\frac{\partial a_3}{\partial a_2}\frac{\partial a_2}{\partial a_1}=\frac{\partial L_3}{\partial a_3}{W_a}^2$ ，如果更长，会有 ${W_a}^k$，这里当 $k$ 增大时，会发生梯度爆炸（某个数 $&gt;1$ 不断自乘变得特别大）或者梯度消失（某个数 $&lt;1$ 不断自乘变成 $0$）。</p>
+<h3 id="Different-Types-of-RNNs"><a href="#Different-Types-of-RNNs" class="headerlink" title="Different Types of RNNs"></a>Different Types of RNNs</h3><p>当 RNN 的输入输出分别是 many to many, many to one（例如情感判断）, one to many（例如音乐生成），这个时候需要改一下网络，调整输出的 $\hat y$ 在哪里即可。</p>
+<p><img src="/images/ml-notes/image-20261124101758325.png" alt="image-20261124101758325" style="zoom: 25%;" /></p>
+<h3 id="Speech-recognition"><a href="#Speech-recognition" class="headerlink" title="Speech recognition"></a>Speech recognition</h3><p>展示一下 RNN 如何做 Speech recognition。</p>
+<p>对一个语音，需要支持对每个句子求出它的概率。</p>
+<p>对一个 Training set: large corpus of English text，进行训练：</p>
+<p><img src="/images/ml-notes/image-20261124101900852.png" alt="image-20261124101900852" style="zoom:33%;" /></p>
+<p>由于最终预测的是 $p(\text{Cats average 15 hours of sleep a day})$，所以在预测第二个单词的时候，训练的是条件概率 $p(\text{average}\ |\ \text{cats})$，即前面预测都正确的条件下（注意，这里并不是按照训练得到的正确词，而是这个 training sample 的正确词）。</p>
+<p><img src="/images/ml-notes/image-20261124102221913.png" alt="image-20261124102221913" style="zoom:33%;" /></p>
+<p>每次输出一个向量，表示在前面预测单词的条件下，下一个单词是什么的条件概率。</p>
+<h1 id="Reinforcement-Learning"><a href="#Reinforcement-Learning" class="headerlink" title="Reinforcement Learning"></a>Reinforcement Learning</h1><h2 id="Reinforcement-Learning-1"><a href="#Reinforcement-Learning-1" class="headerlink" title="Reinforcement Learning"></a>Reinforcement Learning</h2><p><img src="/images/ml-notes/image-20261124105133519.png" alt="image-20261124105133519" style="zoom:33%;" /></p>
+<p>在强化学习中，对于某个局面，如何决定下一个动作是什么。在 classification 任务中，只需要回答概率最大的预测即可。但是强化学习中，当前的决策会影响后面的局面，另一方面，环境也可能根据当前的选择进行自适应的回答。</p>
+<p>更特殊地，如果石头剪刀布每次都出石头，就会输得很多。所以这个地方要引入随机性，按照概率采样作出行动。</p>
+<p>要素构成：</p>
+<ul>
+<li><strong>演员（Actor / 智能体）</strong>：要找的策略函数 $\text{Action} = f(\text{Observation})$，输入当前观测，输出要执行的动作。</li>
+<li><strong>环境（Environment）</strong>：接收 Actor 的动作，发生状态转移，并向 Actor 返回新的观测（Observation）和奖励（Reward）。</li>
+<li><strong>奖励（Reward）</strong>：环境对动作好坏的反馈信号。</li>
+<li><strong>学习目标</strong>：寻找一个最优策略，使整个过程中的累积总 Reward 最大化</li>
+</ul>
+<h3 id="Loss-1"><a href="#Loss-1" class="headerlink" title="Loss"></a>Loss</h3><p>actor 完成一局游戏（episode），获得得分（reward / return），需要最大化 reward $R$。</p>
+<p>把状态和动作全部组合起来得到的一个序列称为轨迹（trajectory） $\tau$</p>
+<p><img src="/images/ml-notes/image-20261124105948412.png" alt="image-20261124105948412" style="zoom: 25%;" /></p>
+<p>如果 Environment 和 Reward 都可以用 network 描述，那么整个任务可以 gradient decent，问题在于 Environment （Reward 通常与其绑定）通常难以建模，并且带有一定随机性，是一个黑盒。</p>
+<h3 id="Policy-Gradient"><a href="#Policy-Gradient" class="headerlink" title="Policy Gradient"></a>Policy Gradient</h3><p>在训练数据中，如果可以对每个状态下的决策 $\{s_i,a_i\}$ 进行打分 $A$，其中正分表示建议这样做，负分表示不建议这样做。其中 $e_n$表示有没有做这个动作 $1/0$ 和实际输出的概率分布 $p_n$ 的交叉熵。</p>
+<p>那么就可以这样建立一个优化目标，对其作梯度下降即可：</p>
+<p><img src="/images/ml-notes/image-20261124110648044.png" alt="image-20261124110648044" style="zoom: 33%;" /></p>
+<p>问题在于，如何得到这样的训练数据。可以让 actor 自己按照之前的策略随机玩，根据获得的数据变成自己的训练数据，而打分 $A$ 就是这一步的 reward $r$ .</p>
+<p><img src="/images/ml-notes/image-20261124111038328.png" alt="image-20261124111038328" style="zoom:33%;" /></p>
+<ol>
+<li><p>Reward Delay: 这样的贡献价值会有短视的问题，当前的动作可能没有 reward，但是会对后面的 reward 有很大影响。（例如，当前不动，后面 fire 就会有很高的得分，也就是当前不动是比较好的策略）</p>
+<p>所以令 $A_i$ 为 $r_i$ 的后缀和作为贡献：$A_i=r_i+r_{i+1}+r_{i+2}+\ldots+r_n$ .</p>
+</li>
+<li><p>越靠后的 reward $r$ 和当前的打分 $A$ 可能关系不大，所以采用一个衰减因子 discount factor：$A_i=r_i+\gamma r_{i+1}+\gamma^2r_{i+2}+\ldots +\gamma^{n-i}r_{n}$ .</p>
+</li>
+<li><p>但如果这个游戏不管怎么样都有得分 $&gt;0$，那么所有行动都应该鼓励吗，这个地方的好坏应该是相对的。所以去取一个 baseline $b$，后文我们通过训练一个 Critic（评论员）来获得这个 $b$。</p>
+</li>
+</ol>
+<p>训练的 Actor 只能用每一轮的数据来更新它的决策网络，算<strong>一次</strong>梯度下降，这轮的 data 就不能再在后面用了。因为这里 按采样的平均来算梯度，而前面参数 $\theta$ 的采样结果不符合现在参数 $\theta^*$ 的分布，所以能复用。</p>
+<p>On-policy : 负责训练更新的 Actor 与负责和环境交互采样的 Actor 是同一个。</p>
+<p>Off-policy : 训练的 Actor（$\theta^i$）与交互采样的 Actor（$\theta^{i-1}$）可以是不同的，从而实现数据复用、避免每次更新都重新采样。</p>
+<p>Proximal Policy Optimization：训练的 Actor 必须清楚自己和采样 Actor 之间的差距，比方说美国队长说他告白女孩从未失败，这个策略显然不适合用在我身上。</p>
+<p>Exploration：Actor 如果一直执行之前认为的更优的动作，例如向左走，它可能永远不知道开枪的收益，所以收集数据时要有随机性，按分布采样动作，也可以增大分布的 entropy 或者给网络添加噪声，来鼓励探索。</p>
+<h3 id="Critic"><a href="#Critic" class="headerlink" title="Critic"></a>Critic</h3><p>在 Loss 中需要对打分即折扣累积奖励 $G'$ 设置一个 baseline $b$，使得 $A=G'-b$ 有正有负，对其正则化。所以这里取 $G'$ 的期望为 $b$。</p>
+<p>Critic（评论员，价值网络）的工作是要来评估一个智能体的好坏。假设有一个 Actor 的参数为 $\pi_\theta$，Critic 的工作是要评估如果 Actor 看到某个观测，看到某一个游戏画面，接下来它可能会得到的奖励。</p>
+<p>Critic 可以用 $V_{\pi_\theta}(s)$ 来表示。上标 $\pi_\theta$ 代表这个 $V$ 观测的 Actor 的策略为 $\pi_\theta$。如图 14.22(a) 所示，其输入是 $s$，$V_{\pi_\theta}$ 就是一个函数，输出是一个标量 $V_{\pi_\theta}(s)$。</p>
+<p>价值函数 $V_{\pi_\theta}(s)$ 表示 Actor $\pi_\theta$ 看到观测接下来得到的折扣累积奖励（discounted cumulated reward）$G'$，即 $ G'_t=r_t+\gamma r_{t+1}+\gamma^2r_{t+2}+\cdots $。</p>
+<p>要预测 $E[V_{\pi_\theta}(s)]$。这里用一个 Network 去训练 $V$。</p>
+<p><strong>蒙特卡洛 （Monte Carlo，MC）</strong>：直接对一次 trajectory 的 $G'$ 作为数据进行训练，设 Critic 网络的参数为 (\phi)，Actor 的策略参数为 (\theta)。</p>
+<p>Critic 的损失函数为：$ \mathcal L(\phi)=\frac{1}{N}\sum_{i=1}^{N} \left(V_\phi^{\pi_\theta}(s_i)-G'_i\right)^2 $，然后通过梯度下降更新 (\phi)。</p>
+<p><strong>时序差分（Temporal-Difference，TD）</strong>：<br>$$
+\begin{aligned}
+V_{\pi_\theta}(s_t)
+&amp;= r_t+\gamma r_{t+1}+\gamma^2r_{t+2}+\cdots\\
+V_{\pi_\theta}(s_{t+1})
+&amp;= r_{t+1}+\gamma r_{t+2}+\cdots\\
+V_{\pi_\theta}(s_t)
+&amp;=\gamma V_{\pi_\theta}(s_{t+1})+r_t
+\end{aligned}
+$$</p>
+<p>假设有一笔数据为 $\{s_t,a_t,r_t,s_{t+1}\}$，$s_t$ 代到价值函数里面得到 $V_{\pi_\theta}(s_t)$，$s_{t+1}$ 代到价值函数得到 $V_{\pi_\theta}(s_{t+1})$。</p>
+<p>虽然 $V_{\pi_\theta}(s_t)$ 和 $V_{\pi_\theta}(s_{t+1})$ 具体的值是未知的，但两者应该满足如下关系：</p>
+<p>$$
+V_{\pi_\theta}(s_t)-\gamma V_{\pi_\theta}(s_{t+1})
+\leftrightarrow r_t
+$$</p>
+<p>$V_{\pi_\theta}(s_t)-\gamma V_{\pi_\theta}(s_{t+1})$ 与 $r_t$ 越接近越好。利用这个训练即可。</p>
+<p><strong>对比</strong>：</p>
+<p>蒙特卡罗：$\operatorname{Var}(Y_{\mathrm{MC}})$ 通常更大，训练目标：$Y_{\mathrm{MC}}=G_t$，无偏。</p>
+<p>时序差分：$\operatorname{Var}(Y_{\mathrm{TD}})$ 通常更小，训练目标：$Y_{\mathrm{TD}}=r_t+\gamma V_\theta(s_{t+1})$，有偏，因为 $V_\theta(s_{t+1})$ 这部分是预测的，不是真实的。</p>
+<p>在下图这个例子中，能够更加直观看出两种打分的差别，假设网络已经训练好，完全拟合优化目标，那么 MC 和 TD 的 $V^\theta(s_a)$ 是不一样的。</p>
+<p><img src="/images/ml-notes/image-20261219230918606.png" alt="image-20261219230918606" style="zoom: 25%;" /></p>
+<h3 id="Advantage-Actor-Critic"><a href="#Advantage-Actor-Critic" class="headerlink" title="Advantage Actor-Critic"></a>Advantage Actor-Critic</h3><p>如果采用 $A_t = G'_t - V^\theta(s_t)$ 作为打分，其中 $G'_t$ 是采取动作 $a_t$ 后实际采样得到的回报。</p>
+<p>由于环境的回馈也可能是随机的，所以 $G'_t$ 的噪声会很大。不如直接利用这一步的期望值替代，即采用：$A_t = r_t + V^\theta(s_{t+1}) - V^\theta(s_t)$ 作为打分。</p>
+<p>工程技巧：Parameter Sharing，Actor 和 Critic 可以共用提取特征的 network，后续分出一个 network 作为 Actor，一个 network 作为 Critic .</p>
+<h2 id="Q-Learning"><a href="#Q-Learning" class="headerlink" title="Q-Learning"></a>Q-Learning</h2><p>在上一节中，引入了评估状态好坏的状态价值函数 $V^\theta(s)$，这里引入<strong>状态-动作价值函数</strong> <strong>$Q^\theta(s, a)$</strong>，表示在状态 $s$ 下采取动作 $a$ 后，继续遵循策略 $\theta$ 所能获得的期望累积奖励。</p>
+<p><img src="/images/ml-notes/image-20261220151004435.png" alt="image-20261220151004435" style="zoom:25%;" /></p>
+<p>在这个学习框架下，策略 $\theta$ 和环境交互，利用 TD 或者 MC 方法学习到 $Q^\theta(s,a)$，然后找到更优的新策略 $\theta'$，再进行下一轮迭代更新。</p>
+<h4 id="Select-theta-prime"><a href="#Select-theta-prime" class="headerlink" title="Select $\theta^{\prime}$"></a><strong>Select</strong> $\theta^{\prime}$</h4><p>在这里，我们的定义新策略 $\theta'$ 是：<br>$$
+\theta'(s) = \arg\max_a Q^\theta(s, a)
+$$<br>由于是 $\arg\max$，所以只适用于离散的 $a$，否则需要进行连续函数最优化问题。</p>
+<p>结论：对于任意的局面 $s$，均有 $V^{\theta'}(s) \ge V^\theta(s)$，即新策略 $\theta'$ 一定比策略 $\theta$ 优秀。</p>
+<p>证明：</p>
+<p><img src="/images/ml-notes/image-20261220151340448.png" alt="image-20261220151340448" style="zoom: 25%;" /></p>
+<h4 id="Training-Q"><a href="#Training-Q" class="headerlink" title="Training $Q$"></a>Training $Q$</h4><p>在 Q-Learning 中，要学习得到的 $Q^*$ 要满足<br>$$
+Q^*(s, a) = \mathbb{E}\left[r + \gamma \max_{a'} Q^*(s', a') \mid s, a\right]
+$$<br>使用参数为 $w$ 的神经网络 $Q_w$ 去逼近 $Q^*$ 时，将其转化为回归问题：使用 TD，预测 $Q_w(s_t, a_t)$，Target 为 $y_t = r_t + \gamma \max_{a'} Q_w(s_{t+1}, a')$，作 L2 Loss：$L(w) = \frac{1}{2}\left[y_t - Q_w(s_t, a_t)\right]^2$。</p>
+<h4 id="工程技术"><a href="#工程技术" class="headerlink" title="工程技术"></a>工程技术</h4><p><strong>Target Network</strong></p>
+<p>更新参数 $w$ 时，TD target $y_t$ 也会跟着变动，对一直动的目标优化会一直震荡。解决方法是，引入一个参数冻结的目标网络 $\hat{Q}$ 专门用于计算 $y_t$，主网络 $Q$ 每更新 $N$ 次后，才将参数同步复制给 $\hat{Q}$ .</p>
+<blockquote>
+<p>回顾监督式学习 $\to$ 非监督式学习的改变 idea，在聚类问题中，由于没有一个参考 label，所以不断对上一次聚类方法的答案进行 regression。target network 也是一个类似的想法。</p>
+</blockquote>
+<p><strong>Exploration</strong></p>
+<p>同理，一直按最优策略行动，可能采样不到一些可能后面更优的行动，会陷入局部最优。</p>
+<ul>
+<li>$\epsilon$-贪心：以 $1-\epsilon$ 概率选最优动作，以 $\epsilon$ 概率随机探索，且 $\epsilon$ 随训练衰减。</li>
+<li>对 Q 值做 Softmax 采样，$P(a \mid s) = \frac{\exp(Q(s, a))}{\sum_{a'} \exp(Q(s, a'))}$。</li>
+</ul>
+<p><strong>Reply Buffer</strong></p>
+<p>将交互产生的四元组 $(s_t, a_t, r_t, s_{t+1})$ 存入缓存池，每次迭代随机采样一个部分，用来更新 Q 网络。</p>
+<p>为什么可以用旧数据算当前的 $Q^*$？因为这里 $Q$ 只是一个对客观现象打分的 Critic，虽然单条 data 也与网络参数 $w$ 相关，但固定 target 网络之后，当前更新的各个策略走出来的 data 都是这个采样下的 data，所以复用之前策略的 data，进行训练。</p>
+<p>[TBD]DDQN，prioritized experience replay，多步方法，noisy net，reward shaping</p>
+<h2 id="Imitation-learning"><a href="#Imitation-learning" class="headerlink" title="Imitation learning"></a>Imitation learning</h2><h3 id="Reward-Shaping"><a href="#Reward-Shaping" class="headerlink" title="Reward Shaping"></a>Reward Shaping</h3><p>可以不用游戏本身的 reward，而是自己设计 reward。例如，在枪战游戏中，给停止不动一个很小的负 reward，用来迫使机器人更好战。</p>
+<p>但是设计奖励是有问题的，需要相关领域的知识来设计，比如机器臂想要让带孔板子穿过圆柱，如果只是设计接近就增加 reward，机械臂可能会学会直接拿板子撞上去。</p>
+<h3 id="Behavior-Cloning"><a href="#Behavior-Cloning" class="headerlink" title="Behavior Cloning"></a>Behavior Cloning</h3><p>当 reward 函数没有办法很好得到，可以采用专家的示范。例如，在自动驾驶中，用普通人类驾驶的数据进行训练。</p>
+<h4 id="dataset-aggregation，DAgger"><a href="#dataset-aggregation，DAgger" class="headerlink" title="dataset aggregation，DAgger"></a>dataset aggregation，DAgger</h4><p>数据集聚合。</p>
+<p>问题在于，有些比较稀有的场景，例如撞墙，由于数据集中关于此的数据稀少，所以 Actor 会不知道怎么做。所以可以令 Actor $\theta_1$ 自己开，不管专家的指挥，专家只告诉 $\theta_1$ 自己会怎么做。通过这个数据训练出 $\theta_2$，再根据 $\theta_2$ 去修正。</p>
+<h3 id="Inverse-Reinforcement-Learning"><a href="#Inverse-Reinforcement-Learning" class="headerlink" title="Inverse Reinforcement Learning"></a>Inverse Reinforcement Learning</h3><p>逆强化学习。</p>
+<p>专家的信息可能有冗余的，Agent 容易将冗余的信息也学习进去。所以先反推出专家行为背后隐含的奖励函数 $R$，再用标准 RL 求出最优策略。</p>
+<ol>
+<li><p>初始化一个策略 Actor $\pi$，让它与环境交互，生成一批轨迹 $\{\tau_1, \dots, \tau_K\}$。</p>
+</li>
+<li><p>更新奖励函数 $R$，使得专家轨迹的总分严格高于当前 Actor 轨迹的总分：<br>$$
+   \sum_{n=1}^{K} R(\hat{\tau}_n) &gt; \sum_{n=1}^{K} R(\tau_n)
+   $$</p>
+</li>
+<li><p>固定新的奖励函数 $R$，利用强化学习优化 Actor $\pi$ 以最大化该奖励。</p>
+</li>
+<li><p>循环执行上述步骤，最终同时输出学到的奖励函数和最优策略。</p>
+</li>
+</ol>
+<h2 id="Transformer"><a href="#Transformer" class="headerlink" title="Transformer"></a>Transformer</h2><h3 id="Self-Attention"><a href="#Self-Attention" class="headerlink" title="Self-Attention"></a>Self-Attention</h3><p><img src="/images/ml-notes/image-20261215101342867.png" alt="image-20261215101342867" style="zoom:25%;" /></p>
+<p>首先，计算两个向量的相关性，由于需要提取信息，不能直接用原来的向量，否则会有极大的相关性。所以先各自乘 $W^q,W^k$ 得到 $q,k$，两个向量在高维空间中的 cos 值可以描述它们之间的距离，所以计算 $q\cdot k$ 得到 attention .</p>
+<p><img src="/images/ml-notes/image-20261215101317387.png" alt="image-20261215101317387" style="zoom: 25%;" /></p>
+<p>对于每个 $a^i$，作为 query 计算所有 key 与其的 attention $\alpha_{i,j}$，再利用 Softmax 得到归一化后的权重。要按照 $a^i$ 和其它所有 $a^j$ 的相关度，将 $a^j$ 的信息加权和计算。所以还需要另一个 $W^v$ 与 $a_j$ 相乘得到 $v_j$，将 $v_j$ 按权重 $\alpha'_{i,j}$ 求和，得到输出 $b^i$ .</p>
+<p><img src="/images/ml-notes/image-20261215102440355.png" alt="image-20261215102440355" style="zoom:25%;" /></p>
+<p>总结一下 Self-Attention 计算过程：</p>
+<ul>
+<li>输入向量构成矩阵 $I$，和 $W^q,W^k,W^v$ 分别相乘得到 $Q,K,V$；</li>
+<li>作 $QK^\top$ 得到 $A$；</li>
+<li>对 $A$ 的每一列作 Softmax 得到自注意力矩阵 $A'$；</li>
+<li>将 $A'$ 和 $V$ 相乘得到输出 $O$ .</li>
+</ul>
+<p>多头注意力：$n$ 个并列的 $Q,K,V$，一起训练。</p>
+<p>位置编码：每个位置设定一个位置变量 $e^i$，这里上标表示位置。计算的时候给 $a^i$ 加上 $e^i$，这个 $e$ 也可以学习，在 Attention is all you need 中是 $PE_{(pos,2i)}=\sin\left(\frac{pos}{10000^{2i/d}}\right),PE_{(pos,2i+1)}=\cos\left(\frac{pos}{10000^{2i/d}}\right)$ .</p>
+<p>截断自注意力：例如，Self-attention for Speech，由于语音会比较长，切出来序列会特别长，那么计算自注意力的时候只计算滑动窗口内的 attention 即可。</p>
+<p>与 CNN 的对比：在图像处理上，CNN 是 Self-Attention 的一个特例，因为 Self-Attention 可以考虑一个位置和其它任何一个形状的相关性，而 CNN 的感受野只是一个矩形。但是，在数据量比较小的时候，RNN 表现会更好，因为 Self-Attention 会欠拟合。</p>
+<p>与 RNN 对比：RNN 的一个好处，它的隐状态存储了历史信息，可以看作一种 Memory。1. RNN 不能并行，Self-Attention 可以；2. RNN 提取比较靠前的信息需要一直记住，容易丢失，Self-Attention 不会；3. 给定输入后，RNN 只看前面的信息，Self-Attention 则考虑输入的所有信息。</p>
+<h3 id="Transformer-1"><a href="#Transformer-1" class="headerlink" title="Transformer"></a>Transformer</h3><p>在 Sequence to Sequence 任务中，Input 经过 Encoder 得到一系列向量，再通过 Decoder 得到输出。</p>
+<h4 id="Encoder"><a href="#Encoder" class="headerlink" title="Encoder"></a>Encoder</h4><p>在初始架构中，只会经过一层 Self-Attention 和各自一个 FC 网络，最后会进行正则化和归一化（下图中未画出）</p>
+<p><img src="/images/ml-notes/image-20261215111751687.png" alt="image-20261215111751687" style="zoom:25%;" /></p>
+<p>在 Transformer 的 Encoder 中，加入了残差连接（residual connection），向量 $a$ 经过 self-attention / FC 网络之后得到 $a'$，都会和未经过的 $a$ 作一步加法 $a+a'$，再经过 layer norm 进行正则化和归一化，$x_i\to \frac{x_i-m}{\sigma}$，其中 $m$ 是 mean，$\sigma$ 是 standard deviation  .</p>
+<p><img src="/images/ml-notes/image-20261222095921268.png" alt="image-20261222095921268" style="zoom: 50%;" /></p>
+<p>也有论文证明了，layer norm 放在残差连接之前也是可以的。</p>
+<h4 id="Decoder"><a href="#Decoder" class="headerlink" title="Decoder"></a>Decoder</h4><p>解码器比较常见的称为自回归的（autoregressive）解码器。</p>
+<p>以语音识别为例，和 RNN 一样，最开始要有一个代表开始的特殊符号 <code>&lt;BOS&gt;</code>，也用一个唯一的 one-hot 编码表示。此后Decoder 每次吐出一个向量，softmax 之后表示吐出词表的概率分布。每次 Decoder 输入前面所有词，再猜后面一个词。</p>
+<p><img src="/images/ml-notes/image-20261222100427768.png" alt="image-20261222100427768" style="zoom: 33%;" /></p>
+<p>在 Decoder 中，由于输出一个个出来，所以计算 attention 的时候只能和前面的输出计算 attention，原来的  self-attention 是可以和后面计算的。所以这里只能和前面计算 attention 的层，叫作<strong>掩蔽自注意力（masked self-attention）</strong>。</p>
+<p><img src="/images/ml-notes/image-20261222101643940.png" alt="image-20261222101643940" style="zoom:33%;" /></p>
+<p>在 Decoder 的过程中，有可能会产生错误的答案，例如 “机气学习”，会导致这个 “气” 的错误会传到后面，称作误差传播。这里的更正方法有 Beam Search，还可以专门一个 Rescoring 的模型来打分，或者在训练的时候故意放进去一些可能比较容易出错的组合，让输出错了后面还能正常输出。</p>
+<p><strong>非自回归解码器</strong></p>
+<p>在前面的自回归 Decoder 中，后面的输出需要等前面的输出结束后经过 Decoder 得出。在非自回归 Decoder 中，各个位置的输出独立计算和输出。</p>
+<p>优点：可以并行。</p>
+<p>存在两个问题：</p>
+<p>不知道哪里结束：</p>
+<ul>
+<li>有个单独的 predictor 预测 length。</li>
+<li>忽略掉 END 后的所有字。</li>
+</ul>
+<p>有多个正确 sequence 的时候，不知道输出了哪个组合：</p>
+<ul>
+<li>例如  I brought a new phone：可以翻译成我买了一部新手机，也可以翻译成我新买了一部手机。但由于每个位置单独输出，就可能前后不搭配。</li>
+</ul>
+<p><strong>Cross Attention</strong></p>
+<p>当然，Decoder 肯定还要输入的信息，所以这个地方直接将 Encoder 的 Key，经过 Decoder 的 Query 喂进来，这部分就是中间 Decoder 框架多的那部分。</p>
+<p><img src="/images/ml-notes/v2-0f19d2272db70c67890f8c3f8003c217_1440w.png" alt="交叉注意力机制 (Cross-Attention) 详解：从基础到前沿" style="zoom:33%;" /></p>
+<p><img src="https://pic1.zhimg.com/v2-c585b089598ac32729d7dee53ebea1b0_1440w.jpg" alt="img" style="zoom: 50%;" /></p>
+<h4 id="训练-1"><a href="#训练-1" class="headerlink" title="训练"></a>训练</h4><p>Loss：Decoder 每一步输出的概率分布，和正确答案的 one-hot 的 cross-entropy。</p>
+<p>在这里，Decoder 每次往后传的不应该是模型的输出单词，而是正确答案的单词，和 RNN 训练的时候一样。这个称作 Teacher Forcing .</p>
+<p><img src="/images/ml-notes/image-20261222105029632.png" alt="image-20261222105029632" style="zoom: 33%;" /></p>
 
     </div>
 
@@ -574,7 +1214,10 @@ h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)</scri
     <a href="/2026/09/04/foundations-of-machine-learning/" rel="prev" title="Foundations of Machine Learning">
       <i class="fa fa-chevron-left"></i> Foundations of Machine Learning
     </a></div>
-      <div class="post-nav-item"></div>
+      <div class="post-nav-item">
+    <a href="/2026/12/26/introducion-to-computing-systems/" rel="next" title="Introducion to Computing Systems">
+      Introducion to Computing Systems <i class="fa fa-chevron-right"></i>
+    </a></div>
     </div>
       </footer>
     
@@ -633,7 +1276,7 @@ h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)</scri
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#CSC-580-Principles-of-Machine-Learning"><span class="nav-number">1.</span> <span class="nav-text">CSC 580: Principles of Machine Learning</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Supervised-learning"><span class="nav-number">2.</span> <span class="nav-text">Supervised learning</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Decision-Trees"><span class="nav-number">2.1.</span> <span class="nav-text">Decision Trees</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Formal-Setup"><span class="nav-number">2.1.1.</span> <span class="nav-text">Formal Setup</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Definition"><span class="nav-number">2.1.2.</span> <span class="nav-text">Definition</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Error"><span class="nav-number">2.1.3.</span> <span class="nav-text">Error</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Training"><span class="nav-number">2.1.4.</span> <span class="nav-text">Training</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#Split"><span class="nav-number">2.1.4.0.1.</span> <span class="nav-text">Split</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Score"><span class="nav-number">2.1.4.0.2.</span> <span class="nav-text">Score</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Build"><span class="nav-number">2.1.4.0.3.</span> <span class="nav-text">Build</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Score-imporved"><span class="nav-number">2.1.4.0.4.</span> <span class="nav-text">Score (imporved)</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Issues"><span class="nav-number">2.1.5.</span> <span class="nav-text">Issues</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Limits-of-Learning"><span class="nav-number">2.2.</span> <span class="nav-text">Limits of Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Bayes-optimal-classifier"><span class="nav-number">2.2.1.</span> <span class="nav-text">Bayes optimal classifier</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Noise"><span class="nav-number">2.2.2.</span> <span class="nav-text">Noise</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Construct-model-using-test-data"><span class="nav-number">2.2.3.</span> <span class="nav-text">Construct model using test data</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Terminologies"><span class="nav-number">2.2.4.</span> <span class="nav-text">Terminologies</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Select-hyperparameters"><span class="nav-number">2.2.5.</span> <span class="nav-text">Select hyperparameters</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Validation-set"><span class="nav-number">2.2.5.1.</span> <span class="nav-text">Validation set</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#N-fold-Cross-Validation"><span class="nav-number">2.2.5.2.</span> <span class="nav-text">N-fold Cross Validation</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#k-Nearest-Neighbors-k-NN"><span class="nav-number">2.3.</span> <span class="nav-text">k-Nearest Neighbors, k-NN</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Feature-Encoding"><span class="nav-number">2.3.0.1.</span> <span class="nav-text">Feature Encoding:</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Variations"><span class="nav-number">2.3.0.2.</span> <span class="nav-text">Variations</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Issues-1"><span class="nav-number">2.3.1.</span> <span class="nav-text">Issues</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Scaling"><span class="nav-number">2.3.1.1.</span> <span class="nav-text">Scaling</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Interference-from-Irrelevant-Features"><span class="nav-number">2.3.1.2.</span> <span class="nav-text">Interference from Irrelevant Features</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Dimension-Volume"><span class="nav-number">2.3.1.3.</span> <span class="nav-text">Dimension Volume</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Distance-Weirdness"><span class="nav-number">2.3.1.4.</span> <span class="nav-text">Distance Weirdness</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Select-k"><span class="nav-number">2.3.2.</span> <span class="nav-text">Select k</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Unsupervised-Learning"><span class="nav-number">3.</span> <span class="nav-text">Unsupervised Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#K-Means"><span class="nav-number">3.1.</span> <span class="nav-text">K-Means</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Linear-Classification-Perceptron"><span class="nav-number">4.</span> <span class="nav-text">Linear Classification; Perceptron</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Linear-Classification"><span class="nav-number">4.1.</span> <span class="nav-text">Linear Classification</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Perceptron-Algorithm"><span class="nav-number">4.2.</span> <span class="nav-text">Perceptron Algorithm</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Issues-2"><span class="nav-number">4.2.1.</span> <span class="nav-text">Issues</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Hyperparameter"><span class="nav-number">4.2.1.1.</span> <span class="nav-text">Hyperparameter</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Data-Shuffling"><span class="nav-number">4.2.1.2.</span> <span class="nav-text">Data Shuffling</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Convergence"><span class="nav-number">4.2.2.</span> <span class="nav-text">Convergence</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Margin"><span class="nav-number">4.2.2.1.</span> <span class="nav-text">Margin</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Perceptron-Convergence-Theorem"><span class="nav-number">4.2.2.2.</span> <span class="nav-text">Perceptron Convergence Theorem</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Practical-versions"><span class="nav-number">4.2.3.</span> <span class="nav-text">Practical versions</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Voting-Perceptron"><span class="nav-number">4.2.3.1.</span> <span class="nav-text">Voting Perceptron</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Averaged-Perceptron"><span class="nav-number">4.2.3.2.</span> <span class="nav-text">Averaged Perceptron</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Nonlinear-Feature"><span class="nav-number">4.2.3.3.</span> <span class="nav-text">Nonlinear Feature</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Practical-Considerations"><span class="nav-number">5.</span> <span class="nav-text">Practical Considerations</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#The-role-of-features-in-supervised-learning"><span class="nav-number">5.1.</span> <span class="nav-text">The role of features in supervised learning</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Classification-metrics-beyond-error-rate"><span class="nav-number">5.2.</span> <span class="nav-text">Classification metrics beyond error rate</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Confusion-matrix"><span class="nav-number">5.2.1.</span> <span class="nav-text">Confusion matrix</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ROC-Curve"><span class="nav-number">5.2.2.</span> <span class="nav-text">ROC Curve</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PR-Curve"><span class="nav-number">5.2.3.</span> <span class="nav-text">PR Curve</span></a></li></ol></li></ol></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Machine-Learning"><span class="nav-number">1.</span> <span class="nav-text">Machine Learning</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Supervised-learning"><span class="nav-number">2.</span> <span class="nav-text">Supervised learning</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Decision-Trees"><span class="nav-number">2.1.</span> <span class="nav-text">Decision Trees</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Formal-Setup"><span class="nav-number">2.1.1.</span> <span class="nav-text">Formal Setup</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Definition"><span class="nav-number">2.1.2.</span> <span class="nav-text">Definition</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Error"><span class="nav-number">2.1.3.</span> <span class="nav-text">Error</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Training"><span class="nav-number">2.1.4.</span> <span class="nav-text">Training</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#Split"><span class="nav-number">2.1.4.0.1.</span> <span class="nav-text">Split</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Score"><span class="nav-number">2.1.4.0.2.</span> <span class="nav-text">Score</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Build"><span class="nav-number">2.1.4.0.3.</span> <span class="nav-text">Build</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#Score-imporved-Information-Gain"><span class="nav-number">2.1.4.0.4.</span> <span class="nav-text">Score (imporved) &#x2F; Information Gain</span></a></li></ol></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Issues"><span class="nav-number">2.1.5.</span> <span class="nav-text">Issues</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Limits-of-Learning"><span class="nav-number">2.2.</span> <span class="nav-text">Limits of Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Bayes-optimal-classifier"><span class="nav-number">2.2.1.</span> <span class="nav-text">Bayes optimal classifier</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Noise"><span class="nav-number">2.2.2.</span> <span class="nav-text">Noise</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Construct-model-using-test-data"><span class="nav-number">2.2.3.</span> <span class="nav-text">Construct model using test data</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Terminologies"><span class="nav-number">2.2.4.</span> <span class="nav-text">Terminologies</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Select-hyperparameters"><span class="nav-number">2.2.5.</span> <span class="nav-text">Select hyperparameters</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Validation-set"><span class="nav-number">2.2.5.1.</span> <span class="nav-text">Validation set</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#N-fold-Cross-Validation"><span class="nav-number">2.2.5.2.</span> <span class="nav-text">N-fold Cross Validation</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#k-Nearest-Neighbors-k-NN"><span class="nav-number">2.3.</span> <span class="nav-text">k-Nearest Neighbors, k-NN</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Feature-Encoding"><span class="nav-number">2.3.0.1.</span> <span class="nav-text">Feature Encoding:</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Variations"><span class="nav-number">2.3.0.2.</span> <span class="nav-text">Variations</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Issues-1"><span class="nav-number">2.3.1.</span> <span class="nav-text">Issues</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Scaling"><span class="nav-number">2.3.1.1.</span> <span class="nav-text">Scaling</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Interference-from-Irrelevant-Features"><span class="nav-number">2.3.1.2.</span> <span class="nav-text">Interference from Irrelevant Features</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Dimension-Volume"><span class="nav-number">2.3.1.3.</span> <span class="nav-text">Dimension Volume</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Distance-Weirdness"><span class="nav-number">2.3.1.4.</span> <span class="nav-text">Distance Weirdness</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Select-k"><span class="nav-number">2.3.2.</span> <span class="nav-text">Select k</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Unsupervised-Learning"><span class="nav-number">3.</span> <span class="nav-text">Unsupervised Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#K-Means"><span class="nav-number">3.1.</span> <span class="nav-text">K-Means</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Process"><span class="nav-number">3.1.1.</span> <span class="nav-text">Process</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Determine-k"><span class="nav-number">3.1.2.</span> <span class="nav-text">Determine k</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Linear-Classification-Perceptron"><span class="nav-number">4.</span> <span class="nav-text">Linear Classification; Perceptron</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Linear-Classification"><span class="nav-number">4.1.</span> <span class="nav-text">Linear Classification</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Perceptron-Algorithm"><span class="nav-number">4.2.</span> <span class="nav-text">Perceptron Algorithm</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Issues-2"><span class="nav-number">4.2.1.</span> <span class="nav-text">Issues</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Hyperparameter"><span class="nav-number">4.2.1.1.</span> <span class="nav-text">Hyperparameter</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Data-Shuffling"><span class="nav-number">4.2.1.2.</span> <span class="nav-text">Data Shuffling</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Convergence"><span class="nav-number">4.2.2.</span> <span class="nav-text">Convergence</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Margin"><span class="nav-number">4.2.2.1.</span> <span class="nav-text">Margin</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Perceptron-Convergence-Theorem"><span class="nav-number">4.2.2.2.</span> <span class="nav-text">Perceptron Convergence Theorem</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Practical-versions"><span class="nav-number">4.2.3.</span> <span class="nav-text">Practical versions</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Voting-Perceptron"><span class="nav-number">4.2.3.1.</span> <span class="nav-text">Voting Perceptron</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Averaged-Perceptron"><span class="nav-number">4.2.3.2.</span> <span class="nav-text">Averaged Perceptron</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Nonlinear-Feature"><span class="nav-number">4.2.3.3.</span> <span class="nav-text">Nonlinear Feature</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Practical-Considerations"><span class="nav-number">5.</span> <span class="nav-text">Practical Considerations</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#The-role-of-features-in-supervised-learning"><span class="nav-number">5.1.</span> <span class="nav-text">The role of features in supervised learning</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Classification-metrics-beyond-error-rate"><span class="nav-number">5.2.</span> <span class="nav-text">Classification metrics beyond error rate</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Confusion-matrix"><span class="nav-number">5.2.1.</span> <span class="nav-text">Confusion matrix</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ROC-Curve"><span class="nav-number">5.2.2.</span> <span class="nav-text">ROC Curve</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PR-Curve"><span class="nav-number">5.2.3.</span> <span class="nav-text">PR Curve</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Model-Evaluation-amp-Comparison"><span class="nav-number">5.3.</span> <span class="nav-text">Model Evaluation &amp; Comparison</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Confidence-Intervals-CIs"><span class="nav-number">5.3.1.</span> <span class="nav-text">Confidence Intervals (CIs)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#CI-for-mean-known-variance"><span class="nav-number">5.3.2.</span> <span class="nav-text">CI for mean, known variance</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#CI-for-mean-unknown-variance"><span class="nav-number">5.3.3.</span> <span class="nav-text">CI for mean, unknown variance</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Linear-Models"><span class="nav-number">6.</span> <span class="nav-text">Linear Models</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Ordinary-Least-Squares-OLS"><span class="nav-number">6.1.</span> <span class="nav-text">Ordinary Least Squares (OLS)</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Linear-Regression"><span class="nav-number">6.1.1.</span> <span class="nav-text">Linear Regression</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Geometric-interpretation"><span class="nav-number">6.1.2.</span> <span class="nav-text">Geometric interpretation</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Maximum-Likelihood-Estimation%EF%BC%8CMLE"><span class="nav-number">6.1.3.</span> <span class="nav-text">Maximum Likelihood Estimation，MLE</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%B8%E6%80%A7"><span class="nav-number">6.1.4.</span> <span class="nav-text">凸性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%91%E4%BC%BC%E8%A7%A3%E6%B3%95"><span class="nav-number">6.1.5.</span> <span class="nav-text">近似解法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Regularization-%E6%AD%A3%E5%88%99%E5%8C%96"><span class="nav-number">6.1.6.</span> <span class="nav-text">Regularization 正则化</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%B3%E5%AE%9A%E7%B3%BB%E6%95%B0"><span class="nav-number">6.1.7.</span> <span class="nav-text">决定系数</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Logistic-Regression"><span class="nav-number">6.2.</span> <span class="nav-text">Logistic Regression</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Sigmoid"><span class="nav-number">6.2.1.</span> <span class="nav-text">Sigmoid</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Odds-Logit"><span class="nav-number">6.2.2.</span> <span class="nav-text">Odds, Logit</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Training-Binary-Cross-Entropy-Loss"><span class="nav-number">6.2.3.</span> <span class="nav-text">Training, Binary Cross-Entropy Loss</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#SVM"><span class="nav-number">6.3.</span> <span class="nav-text">SVM</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Kernel-Trick"><span class="nav-number">6.3.1.</span> <span class="nav-text">Kernel  Trick</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Mercer%E2%80%99s-theorem"><span class="nav-number">6.3.2.</span> <span class="nav-text">Mercer’s theorem</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PCA-%E9%99%8D%E7%BB%B4"><span class="nav-number">6.4.</span> <span class="nav-text">PCA 降维</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3%EF%BC%88EVD%EF%BC%89"><span class="nav-number">6.4.1.</span> <span class="nav-text">特征值分解（EVD）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3%EF%BC%88SVD%EF%BC%89"><span class="nav-number">6.4.2.</span> <span class="nav-text">奇异值分解（SVD）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Neural-Network"><span class="nav-number">7.</span> <span class="nav-text">Neural Network</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Representation"><span class="nav-number">7.0.1.</span> <span class="nav-text">Representation</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Training-1"><span class="nav-number">7.0.2.</span> <span class="nav-text">Training</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Loss-Function"><span class="nav-number">7.0.2.1.</span> <span class="nav-text">Loss Function</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Gradient-Descent"><span class="nav-number">7.0.2.2.</span> <span class="nav-text">Gradient Descent</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="nav-number">7.0.2.3.</span> <span class="nav-text">初始化</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#How-to-Train-a-Neural-Network"><span class="nav-number">7.1.</span> <span class="nav-text">How to Train a Neural Network</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9A%E4%BD%8D%E9%97%AE%E9%A2%98"><span class="nav-number">7.1.1.</span> <span class="nav-text">定位问题</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Batch"><span class="nav-number">7.1.2.</span> <span class="nav-text">Batch</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Momentum"><span class="nav-number">7.1.3.</span> <span class="nav-text">Momentum</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Adaptive-Learning-Rate"><span class="nav-number">7.1.4.</span> <span class="nav-text">Adaptive Learning Rate</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Convolutional-Neural-Networks-CNN"><span class="nav-number">8.</span> <span class="nav-text">Convolutional Neural Networks, CNN</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Computer-Vision-Tasks"><span class="nav-number">8.1.</span> <span class="nav-text">Computer Vision Tasks</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Object-Detection-R-CNN"><span class="nav-number">8.2.</span> <span class="nav-text">Object Detection: R-CNN</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#R-CNN-and-Region-Proposals"><span class="nav-number">8.2.1.</span> <span class="nav-text">R-CNN and Region Proposals</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8E%A8%E7%90%86"><span class="nav-number">8.2.1.1.</span> <span class="nav-text">推理</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%AE%AD%E7%BB%83"><span class="nav-number">8.2.1.2.</span> <span class="nav-text">训练</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Fast-R-CNN"><span class="nav-number">8.2.2.</span> <span class="nav-text">Fast R-CNN</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Semantic-Segmentation"><span class="nav-number">8.3.</span> <span class="nav-text">Semantic Segmentation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#YOLO-v1"><span class="nav-number">8.4.</span> <span class="nav-text">YOLO v1</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%81%E7%A8%8B"><span class="nav-number">8.4.1.</span> <span class="nav-text">流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Loss"><span class="nav-number">8.4.2.</span> <span class="nav-text">Loss</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Recurrent-Neural-Network"><span class="nav-number">9.</span> <span class="nav-text">Recurrent Neural Network</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Different-Types-of-RNNs"><span class="nav-number">9.0.1.</span> <span class="nav-text">Different Types of RNNs</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Speech-recognition"><span class="nav-number">9.0.2.</span> <span class="nav-text">Speech recognition</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Reinforcement-Learning"><span class="nav-number">10.</span> <span class="nav-text">Reinforcement Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Reinforcement-Learning-1"><span class="nav-number">10.1.</span> <span class="nav-text">Reinforcement Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Loss-1"><span class="nav-number">10.1.1.</span> <span class="nav-text">Loss</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Policy-Gradient"><span class="nav-number">10.1.2.</span> <span class="nav-text">Policy Gradient</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Critic"><span class="nav-number">10.1.3.</span> <span class="nav-text">Critic</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Advantage-Actor-Critic"><span class="nav-number">10.1.4.</span> <span class="nav-text">Advantage Actor-Critic</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Q-Learning"><span class="nav-number">10.2.</span> <span class="nav-text">Q-Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Select-theta-prime"><span class="nav-number">10.2.0.1.</span> <span class="nav-text">Select $\theta^{\prime}$</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Training-Q"><span class="nav-number">10.2.0.2.</span> <span class="nav-text">Training $Q$</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF"><span class="nav-number">10.2.0.3.</span> <span class="nav-text">工程技术</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Imitation-learning"><span class="nav-number">10.3.</span> <span class="nav-text">Imitation learning</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Reward-Shaping"><span class="nav-number">10.3.1.</span> <span class="nav-text">Reward Shaping</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Behavior-Cloning"><span class="nav-number">10.3.2.</span> <span class="nav-text">Behavior Cloning</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#dataset-aggregation%EF%BC%8CDAgger"><span class="nav-number">10.3.2.1.</span> <span class="nav-text">dataset aggregation，DAgger</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Inverse-Reinforcement-Learning"><span class="nav-number">10.3.3.</span> <span class="nav-text">Inverse Reinforcement Learning</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Transformer"><span class="nav-number">10.4.</span> <span class="nav-text">Transformer</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Self-Attention"><span class="nav-number">10.4.1.</span> <span class="nav-text">Self-Attention</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Transformer-1"><span class="nav-number">10.4.2.</span> <span class="nav-text">Transformer</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#Encoder"><span class="nav-number">10.4.2.1.</span> <span class="nav-text">Encoder</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Decoder"><span class="nav-number">10.4.2.2.</span> <span class="nav-text">Decoder</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%AE%AD%E7%BB%83-1"><span class="nav-number">10.4.2.3.</span> <span class="nav-text">训练</span></a></li></ol></li></ol></li></ol></li></ol></div>
       </div>
       <!--/noindex-->
 
@@ -649,20 +1292,20 @@ h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)</scri
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">4</span>
+          <span class="site-state-item-count">5</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
             <a href="/categories/">
           
-        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-count">3</span>
         <span class="site-state-item-name">categories</span></a>
       </div>
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">1</span>
+        <span class="site-state-item-count">2</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
@@ -782,6 +1425,7 @@ h(x) = \operatorname{sign}\left(\sum_{k=0}^K c^{(k)} h_{w^{(k)}}(x)\right)</scri
   if (typeof MathJax === 'undefined') {
     window.MathJax = {
       loader: {
+          load: ['[tex]/color', '[tex]/textmacros'],
         source: {
           '[tex]/amsCd': '[tex]/amscd',
           '[tex]/AMScd': '[tex]/amscd'
