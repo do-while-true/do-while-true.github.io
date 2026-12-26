@@ -10,7 +10,58 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
   <link rel="mask-icon" href="/images/logo.svg" color="#222">
 
+<script>
+// Apply the saved choice before the first paint.
+(() => {
+  const key = 'blog-appearance';
+  const modes = ['system', 'light', 'dark'];
+  const labels = { system: '跟随系统', light: '日间模式', dark: '夜间模式' };
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  let mode, button, timer;
+
+  function apply(choice) {
+    mode = modes.includes(choice) ? choice : 'system';
+    const dark = mode === 'system' ? system.matches : mode === 'dark';
+    root.dataset.mode = mode;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#191c21' : '#ffffff';
+    if (button) {
+      const next = modes[(modes.indexOf(mode) + 1) % modes.length];
+      button.setAttribute('aria-label', labels[mode] + '，点击切换至' + labels[next]);
+      button.querySelector('span').textContent = labels[mode];
+    }
+  }
+
+  function restore() {
+    let stored;
+    try { stored = localStorage.getItem(key); } catch {}
+    apply(stored);
+  }
+
+  restore();
+  system.addEventListener('change', () => { if (mode === 'system') apply(mode); });
+  window.addEventListener('storage', e => {
+    if (e.key === key || !e.key) restore();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.getElementById('appearance');
+    if (!button) return;
+    apply(mode);
+    button.addEventListener('click', () => {
+      apply(modes[(modes.indexOf(mode) + 1) % modes.length]);
+      try { localStorage.setItem(key, mode); } catch {}
+      button.classList.add('show-mode');
+      clearTimeout(timer);
+      timer = setTimeout(() => button.classList.remove('show-mode'), 1400);
+    });
+  });
+})();
+</script>
+
 <link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/appearance.css">
 
 
 <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
@@ -167,11 +218,26 @@
 </div>
     </header>
 
-    
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
+    <div id="reading-tools" role="group" aria-label="阅读工具">
+    <button type="button" class="sidebar-toggle" aria-label="切换侧栏" title="切换侧栏">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="menu-lines" d="M3 5h18M3 12h18M3 19h18"/>
+        <path class="close-lines" d="M5 5l14 14M5 19 19 5"/>
+      </svg>
+    </button>
+  <button type="button" id="appearance" aria-label="切换显示模式">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g class="system"><rect x="2" y="3.5" width="20" height="14" rx="2.4"/><path d="M12 18v3M8 21h8"/></g>
+      <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      <path class="dark" d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/>
+    </svg>
+    <span role="status" aria-live="polite"></span>
+  </button>
+    <button type="button" class="back-to-top" aria-label="返回顶部" title="返回顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>
+      <span>0%</span>
+    </button>
+</div>
 
 
     <main class="main">
@@ -275,12 +341,6 @@
         </div>
           
   
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
   <aside class="sidebar">
     <div class="sidebar-inner">
 
