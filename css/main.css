@@ -1160,6 +1160,12 @@ pre .javascript .function {
 .cc-license img {
   display: inline-block;
 }
+.site-author-link {
+  border-bottom: none;
+  display: block;
+  margin: 0 auto;
+  width: fit-content;
+}
 .site-author-image {
   border: 2px solid #333;
   display: block;
