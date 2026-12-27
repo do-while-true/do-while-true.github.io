@@ -563,11 +563,11 @@
 <p>对 32 位机器，地址由 32 bit 表示，访问内存地址限制为 4GB ($2^{32}$ bytes)</p>
 <p>对 64 位机器，地址由 64 bit 表示，访问内存地址限制为 18EB</p>
 <p>字长由硬件和编译器共同决定，例如 GCC 可以选取 32 或 64 位编译器。</p>
-<p><img src="https://picx.zhimg.com/v2-ff5e55905f55d5c413cc12614571cc25_1440w.jpg" alt="img" style="zoom: 67%;" /></p>
+<p><img width="395" height="616" loading="lazy" decoding="async" src="https://picx.zhimg.com/v2-ff5e55905f55d5c413cc12614571cc25_1440w.jpg" alt="img" style="zoom: 67%;" /></p>
 <p>大端序：更低的有效位，在更高的地址空间上。</p>
 <p>小端序：更低的有效位，在更低的地址空间上。</p>
 <p>for example, 对 0x01234567 两种方法在内存中的存储方式为</p>
-<p><img src="/images/ics-notes/image-20260309160819692.png" alt="image-20260309160819692"></p>
+<p><img width="1940" height="646" loading="lazy" decoding="async" src="/images/ics-notes/image-20260309160819692.png" alt="image-20260309160819692"></p>
 <p>Example:</p>
 <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="meta-keyword">include</span><span class="meta-string">&lt;bits/stdc++.h&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="keyword">typedef</span> <span class="keyword">unsigned</span> <span class="keyword">char</span> *pointer;</span><br><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">show_bytes</span><span class="params">(pointer start, <span class="keyword">size_t</span> len)</span></span>&#123;</span><br><span class="line">    <span class="keyword">size_t</span> i;</span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; len; i++)</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;%p\t0x%.2x\n&quot;</span>,start+i, start[i]);</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line">    <span class="keyword">int</span> a = <span class="number">15213</span>;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;int a = 15213;\n&quot;</span>);</span><br><span class="line">    <span class="built_in">show_bytes</span>((pointer) &amp;a, <span class="built_in"><span class="keyword">sizeof</span></span>(<span class="keyword">int</span>));</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>在我的 x86-64 上输出为</p>
@@ -577,16 +577,16 @@
 <h2 id="Floating-Points"><a href="#Floating-Points" class="headerlink" title="Floating Points"></a>Floating Points</h2><p>若选取某个位置为小数点，前面若干位表示整数部分的二进制，后面若干位表示小数部分的二进制位。这种表示方式不太合理：</p>
 <p>Limitation #1: 仅能精确表示 $x/2^k$，其余小数是循环小数。</p>
 <p>Limitation #2: 表示范围过小，what if very small values and large values ?</p>
-<h3 id="Floating-Point-Representation"><a href="#Floating-Point-Representation" class="headerlink" title="Floating Point Representation"></a>Floating Point Representation</h3><p><img src="/images/ics-notes/image-20260309163407275.png" alt="image-20260309163407275"></p>
+<h3 id="Floating-Point-Representation"><a href="#Floating-Point-Representation" class="headerlink" title="Floating Point Representation"></a>Floating Point Representation</h3><p><img width="1863" height="828" loading="lazy" decoding="async" src="/images/ics-notes/image-20260309163407275.png" alt="image-20260309163407275"></p>
 <p>s 符号位，exp 表示指数，frac 为 $M\in [1.0,2.0)$</p>
-<p><img src="/images/ics-notes/image-20260309163055426.png" alt="image-20260309163055426" style="zoom: 50%;" /></p>
+<p><img width="1844" height="971" loading="lazy" decoding="async" src="/images/ics-notes/image-20260309163055426.png" alt="image-20260309163055426" style="zoom: 50%;" /></p>
 <p>对 exp 而言，有三种情况：</p>
 <p>Normalized (规格化值): exp ≠ 0 and exp ≠ 11…11</p>
 <p>Denormalized (非规格化值): exp = 00…00</p>
 <p>Special (特殊值): exp = 11…11</p>
 <p>其中规格化值将零点定义在偏移量 Bias 处。例如 Bias = 127, E = 13 时，exp = E + Bias = 140。</p>
 <p>对 frac 而言：由于 M 的首位一定为 1，所以只将小数点之后的部分转为二进制。</p>
-<p><img src="/images/ics-notes/image-20260316140925016.png" alt="image-20260316140925016" style="zoom:40%;" /></p>
+<p><img width="1696" height="994" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316140925016.png" alt="image-20260316140925016" style="zoom:40%;" /></p>
 <h4 id="Special-Values"><a href="#Special-Values" class="headerlink" title="Special Values"></a>Special Values</h4><ul>
 <li><strong>Condition:</strong> exp = 111…1</li>
 <li><strong>Case:</strong> exp = 111…1, frac = 000…0<ul>
@@ -610,12 +610,12 @@
 <p>Question: 为什么这里 E 的计算要 +1，如果不 +1 不是可以表示更小的数吗？</p>
 <p>因为这里 M 的整数部分是 0 而不是 1，为了保证数据的连续性，这里 E 取 -126 而不是 -127</p>
 <p>下图展示了浮点数表示的三个范围。</p>
-<p><img src="/images/ics-notes/image-20260316143436520.png" alt="image-20260316143436520" style="zoom: 50%;" /></p>
-<h3 id="Rounding"><a href="#Rounding" class="headerlink" title="Rounding"></a>Rounding</h3><p><img src="/images/ics-notes/image-20260316143706261.png" alt="image-20260316143706261" style="zoom:40%;" /></p>
+<p><img width="1540" height="1004" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316143436520.png" alt="image-20260316143436520" style="zoom: 50%;" /></p>
+<h3 id="Rounding"><a href="#Rounding" class="headerlink" title="Rounding"></a>Rounding</h3><p><img width="1599" height="833" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316143706261.png" alt="image-20260316143706261" style="zoom:40%;" /></p>
 <p>向偶数取整，保证了在统计时不会特别偏大 / 偏小。此处“向偶数取整”指，保留有效数字的最低位是 0（二进制）。</p>
-<p><img src="/images/ics-notes/image-20260316144107136.png" alt="image-20260316144107136" style="zoom: 50%;" /></p>
+<p><img width="1437" height="783" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316144107136.png" alt="image-20260316144107136" style="zoom: 50%;" /></p>
 <p>例如此处保留到 1/4，所以后两种情况，末尾为 100… 时保证 Rounded 小数点后第 2 位是 0。</p>
-<h3 id="FP-Multiplication"><a href="#FP-Multiplication" class="headerlink" title="FP Multiplication"></a>FP Multiplication</h3><p><img src="/images/ics-notes/image-20260316145417122.png" alt="image-20260316145417122" style="zoom:40%;" /></p>
+<h3 id="FP-Multiplication"><a href="#FP-Multiplication" class="headerlink" title="FP Multiplication"></a>FP Multiplication</h3><p><img width="1359" height="936" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316145417122.png" alt="image-20260316145417122" style="zoom:40%;" /></p>
 <p>exponent 向更大的对齐。</p>
 <h1 id="Assembly-Basics"><a href="#Assembly-Basics" class="headerlink" title="Assembly Basics"></a>Assembly Basics</h1><h3 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h3><ul>
 <li>The C programs are translated into</li>
@@ -629,23 +629,23 @@
 <li>Object program are stored as a <strong>binary disk file</strong></li>
 </ul>
 <p>Also referred to as <strong>executable object files</strong></p>
-<p><img src="/images/ics-notes/image-20260316151158571.png" alt="image-20260316151158571" style="zoom:45%;" /></p>
+<p><img width="1398" height="925" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316151158571.png" alt="image-20260316151158571" style="zoom:45%;" /></p>
 <p>Preprocessor 预处理器 -&gt; 文本替换和宏展开等</p>
 <p>Compiler 编译器 -&gt; 汇编程序</p>
 <p>Assembler 汇编器 -&gt; 目标代码</p>
 <p>Linker 链接器 -&gt; 可执行的目标代码</p>
 <p>目标代码也可以反汇编 (disassemble) 得到汇编语言。</p>
-<p><img src="/images/ics-notes/image-20260316160144104.png" alt="image-20260316160144104"></p>
+<p><img width="1468" height="975" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316160144104.png" alt="image-20260316160144104"></p>
 <p>CPU 部分：</p>
 <p>程序计数器：用来存放下一条指令的地址，在 x86-64 架构中称为 RIP 寻址。</p>
 <p>寄存器文件：储存在寄存器中的数据。</p>
 <p>条件码：一些特定的条件结果。</p>
 <p>从内存的角度来看，地址可以理解为没有类型的指针，不关心具体的数据类型。</p>
-<h3 id="General-Purpose-Register-GPR-通用寄存器"><a href="#General-Purpose-Register-GPR-通用寄存器" class="headerlink" title="General-Purpose Register, GPR 通用寄存器"></a>General-Purpose Register, GPR 通用寄存器</h3><p><img src="/images/ics-notes/image-20260316162432859.png" alt="image-20260316162432859"></p>
+<h3 id="General-Purpose-Register-GPR-通用寄存器"><a href="#General-Purpose-Register-GPR-通用寄存器" class="headerlink" title="General-Purpose Register, GPR 通用寄存器"></a>General-Purpose Register, GPR 通用寄存器</h3><p><img width="1633" height="858" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316162432859.png" alt="image-20260316162432859"></p>
 <p>base pointer 栈的基础指针（栈底指针），从内存哪里开始</p>
 <p>stack pointer 栈指针（栈顶指针）</p>
-<p><img src="/images/ics-notes/image-20260316163125997.png" alt="image-20260316163125997"></p>
-<p><img src="/images/ics-notes/image-20260316163140280.png" alt="image-20260316163140280"></p>
+<p><img width="1729" height="1012" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316163125997.png" alt="image-20260316163125997"></p>
+<p><img width="1446" height="860" loading="lazy" decoding="async" src="/images/ics-notes/image-20260316163140280.png" alt="image-20260316163140280"></p>
 <h3 id="Moving-Data"><a href="#Moving-Data" class="headerlink" title="Moving Data"></a>Moving Data</h3><p><strong>movq _Source, Dest_</strong></p>
 <p><strong>Operand Types</strong>:</p>
 <ul>
@@ -658,50 +658,50 @@
 <li><strong>Register</strong>: One of 16 integer registers</li>
 <li><strong>Memory</strong>: 8 consecutive bytes of memory at address given by register (8 bytes because of 64-bit word)</li>
 </ul>
-<p><img src="/images/ics-notes/image-20260323141156930.png" alt="image-20260323141156930" style="zoom:50%;" /></p>
+<p><img width="1390" height="609" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323141156930.png" alt="image-20260323141156930" style="zoom:50%;" /></p>
 <p>不能 movq Mem Mem</p>
 <h4 id="Extension"><a href="#Extension" class="headerlink" title="Extension"></a>Extension</h4><p><strong>指定字节：</strong></p>
-<p><img src="/images/ics-notes/image-20260323143130750.png" alt="image-20260323143130750" style="zoom: 33%;" /></p>
+<p><img width="1387" height="667" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323143130750.png" alt="image-20260323143130750" style="zoom: 33%;" /></p>
 <p><strong>指定扩展方式：</strong></p>
-<p><img src="/images/ics-notes/image-20260323143254013.png" alt="image-20260323143254013" style="zoom: 33%;" /></p>
-<p><img src="/images/ics-notes/image-20260323144240801.png" alt="image-20260323144240801" style="zoom:33%;" /></p>
+<p><img width="1313" height="709" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323143254013.png" alt="image-20260323143254013" style="zoom: 33%;" /></p>
+<p><img width="1400" height="717" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323144240801.png" alt="image-20260323144240801" style="zoom:33%;" /></p>
 <p><strong>Example:</strong></p>
-<p><img src="/images/ics-notes/image-20260323143348796.png" alt="image-20260323143348796" style="zoom:33%;" /></p>
+<p><img width="1288" height="426" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323143348796.png" alt="image-20260323143348796" style="zoom:33%;" /></p>
 <h4 id="Addressing-Modes"><a href="#Addressing-Modes" class="headerlink" title="Addressing Modes"></a>Addressing Modes</h4><p><code>(%rax)</code> 表示内存中地址为 <code>%rax</code> 的数据</p>
 <p><code>(%rax,%rdx)</code> 表示内存中地址为 <code>%rax</code> 偏移量为 <code>%rdx</code> 的数据</p>
 <p><code>-12(%rax)</code> 表示内存中地址为 <code>%rax</code> 偏移量为 <code>-12</code> 的数据。</p>
-<p><img src="/images/ics-notes/image-20260323143842583.png" alt="image-20260323143842583" style="zoom:50%;" /></p>
+<p><img width="1282" height="448" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323143842583.png" alt="image-20260323143842583" style="zoom:50%;" /></p>
 <p>Ri 是 Index 个数，那么 Scale 描述的是 Index 增加时应该跨几个字节。</p>
 <p>这里 D, Ri, S 均可省略与否。</p>
-<p><img src="/images/ics-notes/image-20260323144457569.png" alt="image-20260323144457569" style="zoom: 50%;" /></p>
+<p><img width="1451" height="855" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323144457569.png" alt="image-20260323144457569" style="zoom: 50%;" /></p>
 <h3 id="Load-Effective-Address"><a href="#Load-Effective-Address" class="headerlink" title="Load Effective Address"></a>Load Effective Address</h3><p><strong>leaq _Src, Dst_</strong> (Load Effective Address)</p>
-<p><img src="/images/ics-notes/image-20260323151517491.png" alt="image-20260323151517491" style="zoom:50%;" /></p>
+<p><img width="2032" height="1096" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323151517491.png" alt="image-20260323151517491" style="zoom:50%;" /></p>
 <p><code>movq Src Dst</code> 相当于把 Src 的值写入 Dst</p>
 <p><code>leaq Src Dst</code> 相当于把 Src 的地址写入 Dst</p>
 <p>而 <code>Src</code> 可以写成表达式形式，故可以利用 <code>(%rdi, %rdi, 2)</code> 计算 <code>%rdi + %rdi * 2</code>，写入 <code>%rax</code></p>
-<h3 id="Arithmetic-and-Logical-Operations"><a href="#Arithmetic-and-Logical-Operations" class="headerlink" title="Arithmetic and Logical Operations"></a>Arithmetic and Logical Operations</h3><p><img src="/images/ics-notes/image-20260323152239297.png" alt="image-20260323152239297"  /></p>
-<p><img src="/images/ics-notes/image-20260323152325047.png" alt="image-20260323152325047"></p>
-<h1 id="Control-Condition-codes"><a href="#Control-Condition-codes" class="headerlink" title="Control: Condition codes"></a>Control: Condition codes</h1><h2 id="Conditional-branches"><a href="#Conditional-branches" class="headerlink" title="Conditional branches"></a>Conditional branches</h2><p><img src="/images/ics-notes/image-20260323160012966.png" alt="image-20260323160012966" style="zoom:50%;" /></p>
-<h3 id="Implicit-Setting"><a href="#Implicit-Setting" class="headerlink" title="Implicit Setting"></a>Implicit Setting</h3><p><img src="/images/ics-notes/image-20260323160140912.png" alt="image-20260323160140912" style="zoom:50%;" /></p>
+<h3 id="Arithmetic-and-Logical-Operations"><a href="#Arithmetic-and-Logical-Operations" class="headerlink" title="Arithmetic and Logical Operations"></a>Arithmetic and Logical Operations</h3><p><img width="1742" height="843" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323152239297.png" alt="image-20260323152239297"  /></p>
+<p><img width="1807" height="771" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323152325047.png" alt="image-20260323152325047"></p>
+<h1 id="Control-Condition-codes"><a href="#Control-Condition-codes" class="headerlink" title="Control: Condition codes"></a>Control: Condition codes</h1><h2 id="Conditional-branches"><a href="#Conditional-branches" class="headerlink" title="Conditional branches"></a>Conditional branches</h2><p><img width="2061" height="1106" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323160012966.png" alt="image-20260323160012966" style="zoom:50%;" /></p>
+<h3 id="Implicit-Setting"><a href="#Implicit-Setting" class="headerlink" title="Implicit Setting"></a>Implicit Setting</h3><p><img width="1743" height="937" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323160140912.png" alt="image-20260323160140912" style="zoom:50%;" /></p>
 <p>隐式设置：设置的过程中 Programmer 不知道，但是 Programmer 可以读状态码。</p>
 <p>不会被 leaq 设置（它在 ALU 中是一个单独的运算单元计算）</p>
-<h3 id="Compare"><a href="#Compare" class="headerlink" title="Compare"></a>Compare</h3><p><img src="/images/ics-notes/image-20260323160749680.png" alt="image-20260323160749680" style="zoom:40%;" /></p>
+<h3 id="Compare"><a href="#Compare" class="headerlink" title="Compare"></a>Compare</h3><p><img width="1928" height="928" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323160749680.png" alt="image-20260323160749680" style="zoom:40%;" /></p>
 <p>进行比较，相当于计算 <code>a-b</code>，但不保存结果，通过条件状态码 Condition Codes 判断。</p>
-<h3 id="Test"><a href="#Test" class="headerlink" title="Test"></a>Test</h3><p><img src="/images/ics-notes/image-20260323160802994.png" alt="image-20260323160802994" style="zoom:40%;" /></p>
+<h3 id="Test"><a href="#Test" class="headerlink" title="Test"></a>Test</h3><p><img width="1675" height="889" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323160802994.png" alt="image-20260323160802994" style="zoom:40%;" /></p>
 <p>计算 <code>a&amp;b</code> 但不保存结果通过条件状态码 Condition Codes 判断结果。使得可以像掩码那样判断。</p>
-<h3 id="Reading"><a href="#Reading" class="headerlink" title="Reading"></a>Reading</h3><p><img src="/images/ics-notes/image-20260323161254931.png" alt="image-20260323161254931"></p>
+<h3 id="Reading"><a href="#Reading" class="headerlink" title="Reading"></a>Reading</h3><p><img width="2017" height="1023" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323161254931.png" alt="image-20260323161254931"></p>
 <p>通过这系列 set 指令，将 Condition Codes 存到寄存器 / 内存中。</p>
 <p><strong>Example：</strong></p>
-<p><img src="/images/ics-notes/image-20260323161638748.png" alt="image-20260323161638748" style="zoom:40%;" /></p>
-<h3 id="Jumping"><a href="#Jumping" class="headerlink" title="Jumping"></a>Jumping</h3><p><img src="/images/ics-notes/image-20260323161859960.png" alt="image-20260323161859960" style="zoom:40%;" /></p>
+<p><img width="1610" height="959" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323161638748.png" alt="image-20260323161638748" style="zoom:40%;" /></p>
+<h3 id="Jumping"><a href="#Jumping" class="headerlink" title="Jumping"></a>Jumping</h3><p><img width="1717" height="924" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323161859960.png" alt="image-20260323161859960" style="zoom:40%;" /></p>
 <p><strong>Example：</strong></p>
-<p><img src="/images/ics-notes/image-20260323161918371.png" alt="image-20260323161918371" style="zoom:40%;" /></p>
+<p><img width="2056" height="840" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323161918371.png" alt="image-20260323161918371" style="zoom:40%;" /></p>
 <p>事实上，这个逻辑很像 C 语言中的 <code>goto</code></p>
 <h3 id="Using-Conditional-Moves"><a href="#Using-Conditional-Moves" class="headerlink" title="Using Conditional Moves"></a>Using Conditional Moves</h3><p>条件 Move</p>
-<p><img src="/images/ics-notes/image-20260323162754038.png" alt="image-20260323162754038" style="zoom:40%;" /></p>
+<p><img width="2076" height="1064" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323162754038.png" alt="image-20260323162754038" style="zoom:40%;" /></p>
 <p>由于条件判断和计算在 ALU 中可以并行（因为有很多加法减法单元）。所以不用等待条件判断完了再算，而是把多个表达式均计算完，然后决定 move 哪一个。也就是在上图中右侧 Goto Version 中的前三行可以并行。</p>
-<h4 id="Example88"><a href="#Example88" class="headerlink" title="Example88"></a>Example88</h4><p><img src="/images/ics-notes/image-20260323163117644.png" alt="image-20260323163117644" style="zoom:40%;" /></p>
-<h4 id="Bad-Cases"><a href="#Bad-Cases" class="headerlink" title="Bad Cases"></a>Bad Cases</h4><p><img src="/images/ics-notes/image-20260323163305885.png" alt="image-20260323163305885" style="zoom:40%;" /></p>
+<h4 id="Example88"><a href="#Example88" class="headerlink" title="Example88"></a>Example88</h4><p><img width="2077" height="992" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323163117644.png" alt="image-20260323163117644" style="zoom:40%;" /></p>
+<h4 id="Bad-Cases"><a href="#Bad-Cases" class="headerlink" title="Bad Cases"></a>Bad Cases</h4><p><img width="1417" height="1191" loading="lazy" decoding="async" src="/images/ics-notes/image-20260323163305885.png" alt="image-20260323163305885" style="zoom:40%;" /></p>
 <p>Expensive Computations：</p>
 <p>两个表达式花费过多的时钟周期。</p>
 <p>Risky Computations：</p>
@@ -711,64 +711,64 @@
 <p>Computation with side effects：</p>
 <p>会产生其他副作用。</p>
 <h2 id="Loops"><a href="#Loops" class="headerlink" title="Loops"></a>Loops</h2><p>对于循环，可以视作 Do-While 循环，再翻译成 goto 类型的汇编语言。利用条件码判断是否需要 goto 到循环主体的开头。</p>
-<h3 id="Example"><a href="#Example" class="headerlink" title="Example"></a>Example</h3><p><img src="/images/ics-notes/image-20260330141242981.png" alt="image-20260330141242981" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260330141258298.png" alt="image-20260330141258298" style="zoom:50%;" /></p>
+<h3 id="Example"><a href="#Example" class="headerlink" title="Example"></a>Example</h3><p><img width="1696" height="703" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330141242981.png" alt="image-20260330141242981" style="zoom:50%;" /></p>
+<p><img width="1905" height="780" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330141258298.png" alt="image-20260330141258298" style="zoom:50%;" /></p>
 <h3 id="Translation"><a href="#Translation" class="headerlink" title="Translation"></a>Translation</h3><p>对于不同的循环类型，<strong>翻译成 Goto 逻辑</strong> 的结果如下：</p>
-<h4 id="Do-While"><a href="#Do-While" class="headerlink" title="Do-While"></a>Do-While</h4><p><img src="/images/ics-notes/image-20260330141414878.png" alt="image-20260330141414878" style="zoom:50%;" /></p>
+<h4 id="Do-While"><a href="#Do-While" class="headerlink" title="Do-While"></a>Do-While</h4><p><img width="1285" height="398" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330141414878.png" alt="image-20260330141414878" style="zoom:50%;" /></p>
 <h4 id="While-Translation-1-Used-with-Og"><a href="#While-Translation-1-Used-with-Og" class="headerlink" title="While Translation 1 (Used with -Og)"></a>While Translation 1 (Used with <code>-Og</code>)</h4><p>将一部分用于判断是否进入循环。这种方法叫作 <strong>Jump to Middle</strong></p>
-<p><img src="/images/ics-notes/image-20260330141432990.png" alt="image-20260330141432990" style="zoom: 50%;" /></p>
+<p><img width="1576" height="579" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330141432990.png" alt="image-20260330141432990" style="zoom: 50%;" /></p>
 <h4 id="While-Translation-2-Used-with-O1"><a href="#While-Translation-2-Used-with-O1" class="headerlink" title="While Translation 2 (Used with -O1)"></a>While Translation 2 (Used with <code>-O1</code>)</h4><p>转成：先条件判断 + 再 Do-While，再将 Do-While 转成 Goto</p>
-<p><img src="/images/ics-notes/image-20260330141709422.png" alt="image-20260330141709422" style="zoom:50%;" /></p>
-<h4 id="For-Loop"><a href="#For-Loop" class="headerlink" title="For Loop"></a>For Loop</h4><p><img src="/images/ics-notes/image-20260330142211120.png" alt="image-20260330142211120" style="zoom:45%;" /></p>
-<p><img src="/images/ics-notes/image-20260330142233009.png" alt="image-20260330142233009" style="zoom:50%;" /></p>
-<h3 id="Switch"><a href="#Switch" class="headerlink" title="Switch"></a>Switch</h3><p><img src="/images/ics-notes/image-20260330144326703.png" alt="image-20260330144326703" style="zoom:50%;" /></p>
+<p><img width="1597" height="908" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330141709422.png" alt="image-20260330141709422" style="zoom:50%;" /></p>
+<h4 id="For-Loop"><a href="#For-Loop" class="headerlink" title="For Loop"></a>For Loop</h4><p><img width="885" height="998" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330142211120.png" alt="image-20260330142211120" style="zoom:45%;" /></p>
+<p><img width="1618" height="920" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330142233009.png" alt="image-20260330142233009" style="zoom:50%;" /></p>
+<h3 id="Switch"><a href="#Switch" class="headerlink" title="Switch"></a>Switch</h3><p><img width="1998" height="1146" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330144326703.png" alt="image-20260330144326703" style="zoom:50%;" /></p>
 <p>Jump Table 在汇编代码中。它存储了不同 Case 应该执行的 Body 的代码的地址。</p>
-<p><img src="/images/ics-notes/image-20260330144530523.png" alt="image-20260330144530523" style="zoom:50%;" /></p>
+<p><img width="1751" height="864" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330144530523.png" alt="image-20260330144530523" style="zoom:50%;" /></p>
 <p>在这个例子中，Jump Table 在 <code>.L4</code> 的位置。如果 $x\leq 6$ 不成立，会 Direct Jump 到 <code>.L8</code> 的位置（也就是 <code>default</code> 的情况）</p>
 <p>否则会定位到 <code>.L4</code> 的位置，取出这个第 <code>%rdi</code>  个的地址，然后跳转过去。其中 <code>8</code> 是因为在 <code>Jump Table</code> 中 <code>.align 8</code> 指定以 8 字节对齐。</p>
 <p>注意到这里是直接按照 <code>%rdi</code> 定位，所以对于 <code>switch</code> 中缺少的几个 case 就要填为缺省的 <code>.L8</code>。</p>
-<p><img src="/images/ics-notes/image-20260330145344837.png" alt="image-20260330145344837" style="zoom:50%;" /></p>
+<p><img width="1586" height="926" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330145344837.png" alt="image-20260330145344837" style="zoom:50%;" /></p>
 <p>名称：</p>
 <p><code>jmp .L8</code>：<strong>Direct Jump</strong></p>
 <p><code>jmp *.L4(,%rdi,8)</code>：<strong>Indirect Jump</strong></p>
-<p><img src="/images/ics-notes/image-20260330150122328.png" alt="image-20260330150122328" style="zoom:50%;" /></p>
-<h1 id="Procedures"><a href="#Procedures" class="headerlink" title="Procedures"></a>Procedures</h1><h2 id="Stack-Construre"><a href="#Stack-Construre" class="headerlink" title="Stack Construre"></a>Stack Construre</h2><p><img src="/images/ics-notes/image-20260330150905143.png" alt="image-20260330150905143" style="zoom:45%;" /></p>
+<p><img width="1925" height="915" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330150122328.png" alt="image-20260330150122328" style="zoom:50%;" /></p>
+<h1 id="Procedures"><a href="#Procedures" class="headerlink" title="Procedures"></a>Procedures</h1><h2 id="Stack-Construre"><a href="#Stack-Construre" class="headerlink" title="Stack Construre"></a>Stack Construre</h2><p><img width="1829" height="818" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330150905143.png" alt="image-20260330150905143" style="zoom:45%;" /></p>
 <p>栈在内存中 Bottom 在地址较大的地方，Top 在地址较小的地方。</p>
 <h3 id="Push-and-Pop"><a href="#Push-and-Pop" class="headerlink" title="Push and Pop"></a>Push and Pop</h3><p><code>pushq Src</code>：把 <code>Src</code> 赋值给 <code>(%rsp)</code>，再将 <code>%rsp</code> 减少 8，其中这里 <code>%rsp</code> 存的是内存中的一个地址（也就是栈在内存中的栈顶地址。</p>
 <p><code>popq Dest</code>：把 <code>(%rsp)</code> 的值赋值给 <code>Dest</code> 再将 <code>%rsp</code> 增加 8。</p>
-<h2 id="Calling-Conventions"><a href="#Calling-Conventions" class="headerlink" title="Calling Conventions"></a>Calling Conventions</h2><h3 id="Passing-control"><a href="#Passing-control" class="headerlink" title="Passing control"></a>Passing control</h3><h4 id="Example-1"><a href="#Example-1" class="headerlink" title="Example"></a>Example</h4><p><img src="/images/ics-notes/image-20260330152156210.png" alt="image-20260330152156210"></p>
+<h2 id="Calling-Conventions"><a href="#Calling-Conventions" class="headerlink" title="Calling Conventions"></a>Calling Conventions</h2><h3 id="Passing-control"><a href="#Passing-control" class="headerlink" title="Passing control"></a>Passing control</h3><h4 id="Example-1"><a href="#Example-1" class="headerlink" title="Example"></a>Example</h4><p><img width="1847" height="774" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330152156210.png" alt="image-20260330152156210"></p>
 <p>上图展示了栈的一个用法，当调用函数时，需要用到 <code>%rbx</code> 寄存器，于是先将它压入栈中，等待函数结束后再取出值到 <code>%rbx</code> 中。</p>
 <h4 id="Procedure-Control"><a href="#Procedure-Control" class="headerlink" title="Procedure Control"></a>Procedure Control</h4><p>这里才是寄存器在控制方面的作用。下面的过程展示了函数调用时，使用栈来保存<strong>结束调用</strong>后<strong>应该跳转</strong>到汇编代码中的<strong>哪个位置</strong>。</p>
-<p><img src="/images/ics-notes/image-20260330152443548.png" alt="image-20260330152443548"></p>
-<p><img src="/images/ics-notes/image-20260330152528425.png" alt="image-20260330152528425" style="zoom:40%;" /></p>
-<p><img src="/images/ics-notes/image-20260330152549699.png" alt="image-20260330152549699" style="zoom:40%;" /></p>
-<p><img src="/images/ics-notes/image-20260330152606610.png" alt="image-20260330152606610" style="zoom:40%;" /></p>
-<p><img src="/images/ics-notes/image-20260330152625713.png" alt="image-20260330152625713" style="zoom:40%;" /></p>
+<p><img width="1828" height="985" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330152443548.png" alt="image-20260330152443548"></p>
+<p><img width="1593" height="1017" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330152528425.png" alt="image-20260330152528425" style="zoom:40%;" /></p>
+<p><img width="1584" height="996" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330152549699.png" alt="image-20260330152549699" style="zoom:40%;" /></p>
+<p><img width="1527" height="1009" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330152606610.png" alt="image-20260330152606610" style="zoom:40%;" /></p>
+<p><img width="1602" height="1000" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330152625713.png" alt="image-20260330152625713" style="zoom:40%;" /></p>
 <h3 id="Passing-data"><a href="#Passing-data" class="headerlink" title="Passing data"></a>Passing data</h3><p>在下图这个例子中，在调用 <code>mult2</code> 时传的参数 <code>x,y</code> 就在 <code>multstore</code> 的 <code>%rsi,%rdx</code> 之中，所以 <code>callq</code> 到 <code>mult2</code> 时取 <code>%rsi,%rdx</code> 就是传进去的 <code>a,b</code> 的值。</p>
-<p><img src="/images/ics-notes/image-20260330153523904.png" alt="image-20260330153523904" style="zoom:40%;" /></p>
+<p><img width="1833" height="736" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330153523904.png" alt="image-20260330153523904" style="zoom:40%;" /></p>
 <h2 id="Managing-local-data"><a href="#Managing-local-data" class="headerlink" title="Managing local data"></a>Managing local data</h2><h3 id="Stack-Frames"><a href="#Stack-Frames" class="headerlink" title="Stack Frames"></a>Stack Frames</h3><p>栈帧。程序运行中，函数调用关系形成一棵树，在跑到某一步时，栈中存放着所有正在调用中的函数的数据。一个 Frame（帧）就是<strong>这一次函数调用的私有栈空间</strong>。</p>
-<p><img src="/images/ics-notes/image-20260330160348481.png" alt="image-20260330160348481" style="zoom:40%;" /></p>
-<h3 id="Example-2"><a href="#Example-2" class="headerlink" title="Example"></a>Example</h3><p><img src="/images/ics-notes/image-20260330161034396.png" alt="image-20260330161034396" style="zoom:40%;" /></p>
+<p><img width="1523" height="832" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330160348481.png" alt="image-20260330160348481" style="zoom:40%;" /></p>
+<h3 id="Example-2"><a href="#Example-2" class="headerlink" title="Example"></a>Example</h3><p><img width="1575" height="943" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330161034396.png" alt="image-20260330161034396" style="zoom:40%;" /></p>
 <p>注：默认 return <code>%rax</code> 中的值。</p>
-<p><img src="/images/ics-notes/image-20260330161109666.png" alt="image-20260330161109666" style="zoom:40%;" /></p>
+<p><img width="1882" height="1029" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330161109666.png" alt="image-20260330161109666" style="zoom:40%;" /></p>
 <p><code>subq</code> 让栈顶指针向下走，分配给这个 Frame 空间，之后就可以 <code>8(%rsp)</code> 来读取对应的栈空间。</p>
 <p>这里将 <code>8(%rsp)</code> 视作 <code>v1</code>，而 <code>v2</code> 是函数调用返回的 <code>%rax</code>。结束 <code>call_incr</code> 后再将栈顶指针归位，于是 <code>addq $16 %rsp</code></p>
 <h3 id="Register-Saving-Conventions"><a href="#Register-Saving-Conventions" class="headerlink" title="Register Saving Conventions"></a>Register Saving Conventions</h3><p>在函数调用函数传递 Data 时，由于 caller 和 callee 都要用到寄存器，于是需要寄存器管理。为了寄存器能够复用，需要将寄存器中的值存到栈中，那么 caller 和 callee 谁来把寄存器存到栈空间就需要进行权限划分。</p>
 <p>callee-saved 的意思是，如果 callee 想要用这个寄存器，那么就要预先保存好里面的值，用完了以后恢复。</p>
 <p>caller-saved 的意思是，这个寄存器由 caller 负责存储，callee 可以随意使用这个寄存器，无需进行版本管理。</p>
-<p><img src="/images/ics-notes/image-20260330161933584.png" alt="image-20260330161933584" style="zoom:40%;" /></p>
-<p><img src="/images/ics-notes/image-20260330162405052.png" alt="image-20260330162405052"></p>
-<p><img src="/images/ics-notes/image-20260330162421609.png" alt="image-20260330162421609"></p>
+<p><img width="1488" height="837" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330161933584.png" alt="image-20260330161933584" style="zoom:40%;" /></p>
+<p><img width="1661" height="951" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330162405052.png" alt="image-20260330162405052"></p>
+<p><img width="1752" height="964" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330162421609.png" alt="image-20260330162421609"></p>
 <h2 id="Machine-Execution"><a href="#Machine-Execution" class="headerlink" title="Machine Execution"></a>Machine Execution</h2><h3 id="Array"><a href="#Array" class="headerlink" title="Array"></a>Array</h3><p>申请 <code>T A[L]</code> 时会在内存申请 <code>L*sizeof(T)</code> 空间的内存。</p>
-<h4 id="Example-3"><a href="#Example-3" class="headerlink" title="Example"></a>Example</h4><p><img src="/images/ics-notes/image-20260413142032992.png" alt="image-20260413142032992" style="zoom:45%;" /></p>
-<h3 id="Multidimensional-Arrays"><a href="#Multidimensional-Arrays" class="headerlink" title="Multidimensional Arrays"></a>Multidimensional Arrays</h3><p><img src="/images/ics-notes/image-20260413143031395.png" alt="image-20260413143031395" style="zoom:45%;" /></p>
-<p><img src="/images/ics-notes/image-20260413144057733.png" alt="image-20260413144057733" style="zoom:45%;" /></p>
+<h4 id="Example-3"><a href="#Example-3" class="headerlink" title="Example"></a>Example</h4><p><img width="1445" height="907" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413142032992.png" alt="image-20260413142032992" style="zoom:45%;" /></p>
+<h3 id="Multidimensional-Arrays"><a href="#Multidimensional-Arrays" class="headerlink" title="Multidimensional Arrays"></a>Multidimensional Arrays</h3><p><img width="1129" height="237" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413143031395.png" alt="image-20260413143031395" style="zoom:45%;" /></p>
+<p><img width="1266" height="773" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413144057733.png" alt="image-20260413144057733" style="zoom:45%;" /></p>
 <h3 id="Multi-Level-Array-Example"><a href="#Multi-Level-Array-Example" class="headerlink" title="Multi-Level Array Example"></a>Multi-Level Array Example</h3><p>将一维数组重组为二维数组。</p>
-<p><img src="/images/ics-notes/image-20260413144711712.png" alt="image-20260413144711712" style="zoom:45%;" /></p>
-<p><img src="/images/ics-notes/image-20260413144729472.png" alt="image-20260413144729472" style="zoom:45%;" /></p>
+<p><img width="1335" height="780" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413144711712.png" alt="image-20260413144711712" style="zoom:45%;" /></p>
+<p><img width="1238" height="806" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413144729472.png" alt="image-20260413144729472" style="zoom:45%;" /></p>
 <h3 id="Structure"><a href="#Structure" class="headerlink" title="Structure"></a>Structure</h3><p>Tow Examples</p>
-<p><img src="/images/ics-notes/image-20260413145816541.png" alt="image-20260413145816541" style="zoom:45%;" /></p>
-<p><img src="/images/ics-notes/image-20260413150217583.png" alt="image-20260413150217583" style="zoom:45%;" /></p>
+<p><img width="1565" height="977" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413145816541.png" alt="image-20260413145816541" style="zoom:45%;" /></p>
+<p><img width="1683" height="769" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413150217583.png" alt="image-20260413150217583" style="zoom:45%;" /></p>
 <p>这里 element $i$ 产生内存对齐。</p>
 <p>内存对齐可以通过实际硬件构造解释。内存分成若干块，假设为八块，那么可以通过八块分别接到总线上，一起并行传输，从而实现一次 8bit 即 1 字节的读取。</p>
 <p>课上讲的对齐规则：</p>
@@ -776,7 +776,7 @@
 <li>对于结构体中 4 字节的数据，其实地址必须是 4 字节的倍数。（其余同理）</li>
 <li>结构体末尾内存对齐必须要补充到<strong>最大成员字节数</strong>的倍数。</li>
 </ul>
-<p>所以有时可以通过排列  <code>struct</code> 中的声明顺序达到节约空间的效果。<br><img src="/images/ics-notes/image-20260413152339440.png" alt="image-20260413152339440" style="zoom:45%;" /></p>
+<p>所以有时可以通过排列  <code>struct</code> 中的声明顺序达到节约空间的效果。<br><img width="1488" height="959" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413152339440.png" alt="image-20260413152339440" style="zoom:45%;" /></p>
 <h1 id="Optimizing-Program-Performance"><a href="#Optimizing-Program-Performance" class="headerlink" title="Optimizing Program Performance"></a>Optimizing Program Performance</h1><h2 id="Machine-Independent-Optimization"><a href="#Machine-Independent-Optimization" class="headerlink" title="Machine-Independent Optimization"></a>Machine-Independent Optimization</h2><ul>
 <li>周期数：处理器执行一个指令所需的时钟周期数。时钟周期是计算机系统中的基本时间单位，它的频率由处理器的主频决定。</li>
 <li>元素：指的是在计算任务中需要处理的数据单元，可以是数组、矩阵、图像等。元素的数量决定了计算任务的规模。</li>
@@ -791,7 +791,7 @@
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">combine4</span><span class="params">(vec_ptr v, <span class="keyword">data_t</span> *dest)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="keyword">long</span> i;</span><br><span class="line">    <span class="keyword">long</span> <span class="keyword">int</span> length = vec_length(v);</span><br><span class="line">    <span class="keyword">data_t</span> *data = get_vec_start(v);</span><br><span class="line">    <span class="keyword">data_t</span> acc = IDENT;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt;length; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        acc = acc OP data[i];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    *dest = acc;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>在 <code>combine3</code> 中，每次循环都要：读 <code>*dest</code>；计算；写回 <code>*dest</code>。每轮都会在内存中作读写。</p>
 <p>在 <code>combine4</code> 中可以将累积值存储在寄存器中，有利于循环展开。</p>
-<h2 id="Modern-Processors"><a href="#Modern-Processors" class="headerlink" title="Modern Processors"></a>Modern Processors</h2><p><img src="/images/ics-notes/image-20260420140707861.png" alt="image-20260420140707861" style="zoom:50%;" /></p>
+<h2 id="Modern-Processors"><a href="#Modern-Processors" class="headerlink" title="Modern Processors"></a>Modern Processors</h2><p><img width="1385" height="926" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420140707861.png" alt="image-20260420140707861" style="zoom:50%;" /></p>
 <h3 id="Fetch-Control"><a href="#Fetch-Control" class="headerlink" title="Fetch Control"></a>Fetch Control</h3><h4 id="Branch-Predication"><a href="#Branch-Predication" class="headerlink" title="Branch Predication"></a>Branch Predication</h4><p>分支预测。</p>
 <h4 id="Speculative-Execution"><a href="#Speculative-Execution" class="headerlink" title="Speculative Execution"></a>Speculative Execution</h4><p>投机执行。</p>
 <h3 id="Instrucion-Decode"><a href="#Instrucion-Decode" class="headerlink" title="Instrucion Decode"></a>Instrucion Decode</h3><p>在取出执行后，会进行指令解码。将一个程序的指令拆解成若干更加基础的指令。包括单个加法运算，Load, Store 等。</p>
@@ -806,86 +806,86 @@
 <p>从而数据不会直接重新存给 <code>%rdx</code>，而是直接从数据的 <code>producer</code> 传输给 <code>consumer</code>。</p>
 <p>也就是，不同运算器之间，不需要在存取寄存器，直接通过前一个运算器的结果，输给下一个运算器的输入</p>
 <p>实现这个功能得益于下面的架构。</p>
-<h3 id="Execution-Unit"><a href="#Execution-Unit" class="headerlink" title="Execution Unit"></a>Execution Unit</h3><p><img src="/images/ics-notes/image-20260420143743961.png" alt="image-20260420143743961" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420143917748.png" alt="image-20260420143917748" style="zoom:50%;" /></p>
+<h3 id="Execution-Unit"><a href="#Execution-Unit" class="headerlink" title="Execution Unit"></a>Execution Unit</h3><p><img width="1584" height="964" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420143743961.png" alt="image-20260420143743961" style="zoom:50%;" /></p>
+<p><img width="1350" height="733" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420143917748.png" alt="image-20260420143917748" style="zoom:50%;" /></p>
 <p>对于不同的运算，硬件实现上的时钟周期数有最低限制。</p>
-<p><img src="/images/ics-notes/image-20260420143959495.png" alt="image-20260420143959495" style="zoom:50%;" /></p>
+<p><img width="1560" height="594" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420143959495.png" alt="image-20260420143959495" style="zoom:50%;" /></p>
 <p>Latency 计算完需要多少个时钟周期。Throughput = 1/Latency 最小间隔时间。</p>
 <p>Issue 上一次输入后隔多少时钟周期可以再输入。</p>
 <p>Capacity 是这个 CPU 上可以执行这个运算的运算单元处。    </p>
 <p>注意到这里乘法器的 Latency=3，但是 Issue=1，可以理解为乘法器内部有多个步骤，算完乘法需要走完许多步骤，但是乘法器算完一个步骤后数据已经到内部的另一个子运算单元了，就可以再进行输入。</p>
-<h3 id="Data-Flow-Graphs"><a href="#Data-Flow-Graphs" class="headerlink" title="Data-Flow Graphs"></a>Data-Flow Graphs</h3><p><img src="/images/ics-notes/image-20260420145544070.png" alt="image-20260420145544070" style="zoom:50%;" /></p>
+<h3 id="Data-Flow-Graphs"><a href="#Data-Flow-Graphs" class="headerlink" title="Data-Flow Graphs"></a>Data-Flow Graphs</h3><p><img width="1549" height="763" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420145544070.png" alt="image-20260420145544070" style="zoom:50%;" /></p>
 <p>含义为：</p>
 <p>取出 $a_i$；累乘；$i\gets i+1$；判断 $i&lt;n$ 是否终止循环。</p>
 <p>形成了如下的依赖关系，红圈画出的指，必须在 load 之后才能 add</p>
-<p><img src="/images/ics-notes/image-20260420145749710.png" alt="image-20260420145749710" style="zoom:50%;" /></p>
+<p><img width="535" height="679" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420145749710.png" alt="image-20260420145749710" style="zoom:50%;" /></p>
 <p>cmp, jne 和乘法运算可以并行掉，我们这里只看乘法运算可以看出相邻两次执行时，<code>%xmm0</code> 和 <code>%rdx</code> 可以进行寄存器重命名。</p>
-<p><img src="/images/ics-notes/image-20260420145929888.png" alt="image-20260420145929888" style="zoom: 50%;" /></p>
+<p><img width="598" height="841" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420145929888.png" alt="image-20260420145929888" style="zoom: 50%;" /></p>
 <p>于是数据流图可以转化为下图模式</p>
-<p><img src="/images/ics-notes/image-20260420150024323.png" alt="image-20260420150024323" style="zoom: 50%;" /></p>
+<p><img width="1311" height="822" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420150024323.png" alt="image-20260420150024323" style="zoom: 50%;" /></p>
 <p>观察右图，<code>load</code>，<code>add</code> 的时钟周期都是 1，<code>mul</code> 的时钟周期是 <code>5</code>，此时对于一个循环体（灰框部分），并行后，开销的时钟周期就是 <code>5</code>，因为 <code>load</code> 和前一个循环体的 <code>mul</code> 并行了。</p>
 <p>所以 <code>combine4</code> 的浮点数乘法运算的 CPE 接近 5。</p>
 <p> 能不能更强一点：</p>
-<p><img src="/images/ics-notes/image-20260420150726673.png" alt="image-20260420150726673" style="zoom:50%;" /></p>
+<p><img width="1492" height="565" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420150726673.png" alt="image-20260420150726673" style="zoom:50%;" /></p>
 <h2 id="More-Code-Optimization"><a href="#More-Code-Optimization" class="headerlink" title="More Code Optimization"></a>More Code Optimization</h2><h3 id="Loop-Unrolling"><a href="#Loop-Unrolling" class="headerlink" title="Loop Unrolling"></a>Loop Unrolling</h3><p>循环展开</p>
-<p><img src="/images/ics-notes/image-20260420151230230.png" alt="image-20260420151230230" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420151308102.png" alt="image-20260420151308102" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420151324606.png" alt="image-20260420151324606"></p>
-<p><img src="/images/ics-notes/image-20260420151342616.png" alt="image-20260420151342616" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420151401656.png" alt="image-20260420151401656" style="zoom:50%;" /></p>
+<p><img width="1619" height="997" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151230230.png" alt="image-20260420151230230" style="zoom:50%;" /></p>
+<p><img width="1191" height="473" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151308102.png" alt="image-20260420151308102" style="zoom:50%;" /></p>
+<p><img width="1680" height="735" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151324606.png" alt="image-20260420151324606"></p>
+<p><img width="1329" height="789" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151342616.png" alt="image-20260420151342616" style="zoom:50%;" /></p>
+<p><img width="1721" height="993" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151401656.png" alt="image-20260420151401656" style="zoom:50%;" /></p>
 <p>此时仅有 + 的 CPE 降低。因为对于 * 而言，在每个循环体中依然需要两次 <code>mul</code>，那么能不能尝试让这个两个 <code>mul</code> 可以并行呢？<code>combine6</code> 分奇偶分别计算累加/累乘结果，再在最后加/乘起来。</p>
-<p><img src="/images/ics-notes/image-20260420151654932.png" alt="image-20260420151654932" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420151742098.png" alt="image-20260420151742098" style="zoom:50%;" /></p>
+<p><img width="1341" height="811" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151654932.png" alt="image-20260420151654932" style="zoom:50%;" /></p>
+<p><img width="1790" height="1050" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420151742098.png" alt="image-20260420151742098" style="zoom:50%;" /></p>
 <p>另一种支持 <code>mul</code> 并行的方法是：</p>
-<p><img src="/images/ics-notes/image-20260420152002428.png" alt="image-20260420152002428" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420152135742.png" alt="image-20260420152135742" style="zoom:50%;" /></p>
+<p><img width="1279" height="818" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420152002428.png" alt="image-20260420152002428" style="zoom:50%;" /></p>
+<p><img width="1821" height="1062" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420152135742.png" alt="image-20260420152135742" style="zoom:50%;" /></p>
 <p>在这里 <code>mul</code> 在相邻的循环体中并行。</p>
 <p>所以有吞吐量（Throughput）概念，其值取决于硬件上运算器的次数。</p>
 <p>这里如果采用更多的循环展开，会由于寄存器不足，导致在内存上读取，造成额外的开销。</p>
-<h3 id="Branch-Prediction"><a href="#Branch-Prediction" class="headerlink" title="Branch Prediction"></a>Branch Prediction</h3><p><img src="/images/ics-notes/image-20260420153103133.png" alt="image-20260420153103133" style="zoom:50%;" /></p>
+<h3 id="Branch-Prediction"><a href="#Branch-Prediction" class="headerlink" title="Branch Prediction"></a>Branch Prediction</h3><p><img width="1340" height="521" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420153103133.png" alt="image-20260420153103133" style="zoom:50%;" /></p>
 <p>Speculative execution 投机执行即为分支预测要走那一边，先做一部分操作，并且不会改变寄存器和内存。如果预测正确那么这里恰好能并行进去。</p>
-<p><img src="/images/ics-notes/image-20260420153322712.png" alt="image-20260420153322712" style="zoom:50%;" /></p>
+<p><img width="1517" height="755" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420153322712.png" alt="image-20260420153322712" style="zoom:50%;" /></p>
 <p>所以如何写出编译器友好的代码？</p>
-<p><img src="/images/ics-notes/image-20260420153924199.png" alt="image-20260420153924199" style="zoom: 50%;" /></p>
+<p><img width="1032" height="505" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420153924199.png" alt="image-20260420153924199" style="zoom: 50%;" /></p>
 <h1 id="Memory-Hierarchy"><a href="#Memory-Hierarchy" class="headerlink" title="Memory Hierarchy"></a>Memory Hierarchy</h1><p>存储器层次。</p>
-<h3 id="Random-Access-Memory-RAM"><a href="#Random-Access-Memory-RAM" class="headerlink" title="Random-Access Memory (RAM)"></a>Random-Access Memory (RAM)</h3><p><img src="/images/ics-notes/image-20260420155516030.png" alt="image-20260420155516030" style="zoom:50%;" /></p>
+<h3 id="Random-Access-Memory-RAM"><a href="#Random-Access-Memory-RAM" class="headerlink" title="Random-Access Memory (RAM)"></a>Random-Access Memory (RAM)</h3><p><img width="993" height="448" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420155516030.png" alt="image-20260420155516030" style="zoom:50%;" /></p>
 <p>RAM 的最小单元是一个 cell 存储一个 bit，许多 cells 组成一个 chip。许多 chips 组成一个内存条。</p>
 <p>静态 RAM（SRAM），数据不需要电信号刷新就能存储。动态 RAM （DRAM）电容中需要不断刷新维持电压差。</p>
-<p><img src="/images/ics-notes/image-20260601143426936.png" alt="image-20260601143426936" style="zoom:50%;" /></p>
-<h3 id="Nonvolatile-Memories"><a href="#Nonvolatile-Memories" class="headerlink" title="Nonvolatile Memories"></a>Nonvolatile Memories</h3><p><img src="/images/ics-notes/image-20260420161037168.png" alt="image-20260420161037168"></p>
+<p><img width="1383" height="329" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143426936.png" alt="image-20260601143426936" style="zoom:50%;" /></p>
+<h3 id="Nonvolatile-Memories"><a href="#Nonvolatile-Memories" class="headerlink" title="Nonvolatile Memories"></a>Nonvolatile Memories</h3><p><img width="1776" height="939" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420161037168.png" alt="image-20260420161037168"></p>
 <h3 id="Bus"><a href="#Bus" class="headerlink" title="Bus"></a>Bus</h3><p>总线</p>
-<p><img src="/images/ics-notes/image-20260420161022970.png" alt="image-20260420161022970" style="zoom:50%;" /></p>
+<p><img width="1595" height="989" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420161022970.png" alt="image-20260420161022970" style="zoom:50%;" /></p>
 <p>transaction：原子的不可拆分的任务</p>
-<p><img src="/images/ics-notes/image-20260420161550410.png" alt="image-20260420161550410" style="zoom:50%;" /></p>
-<h3 id="Reading-a-disk-sector"><a href="#Reading-a-disk-sector" class="headerlink" title="Reading a disk sector"></a>Reading a disk sector</h3><p><img src="/images/ics-notes/image-20260420161943858.png" alt="image-20260420161943858" style="zoom:50%;" /></p>
+<p><img width="1568" height="1046" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420161550410.png" alt="image-20260420161550410" style="zoom:50%;" /></p>
+<h3 id="Reading-a-disk-sector"><a href="#Reading-a-disk-sector" class="headerlink" title="Reading a disk sector"></a>Reading a disk sector</h3><p><img width="1551" height="986" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420161943858.png" alt="image-20260420161943858" style="zoom:50%;" /></p>
 <p>当外部设备需要与计算机系统进行数据交互时，首先发送请求信号给 I/O Bridge。</p>
-<p><img src="/images/ics-notes/image-20260420162000058.png" alt="image-20260420162000058" style="zoom:50%;" /></p>
+<p><img width="1409" height="848" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420162000058.png" alt="image-20260420162000058" style="zoom:50%;" /></p>
 <p>磁盘的数据需要先传输到内存，才能传输到 CPU。</p>
-<p><img src="/images/ics-notes/image-20260420162015210.png" alt="image-20260420162015210" style="zoom:50%;" /></p>
+<p><img width="1354" height="840" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420162015210.png" alt="image-20260420162015210" style="zoom:50%;" /></p>
 <p>通过总线传输设备数据之后，外部设备会传输给 CPU 一个中断信号。</p>
-<h3 id="Locality"><a href="#Locality" class="headerlink" title="Locality"></a>Locality</h3><p><img src="/images/ics-notes/image-20260420162847272.png" alt="image-20260420162847272"></p>
+<h3 id="Locality"><a href="#Locality" class="headerlink" title="Locality"></a>Locality</h3><p><img width="1683" height="846" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420162847272.png" alt="image-20260420162847272"></p>
 <p>时间局部性，一个被引用的内存会在将来多次被引用。</p>
 <p>空间局部性，程序引用一个内存位置，将来可能引用附近的位置。</p>
-<p><img src="/images/ics-notes/image-20260420163140077.png" alt="image-20260420163140077" style="zoom:50%;" /></p>
+<p><img width="1352" height="698" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420163140077.png" alt="image-20260420163140077" style="zoom:50%;" /></p>
 <p>在这个例子中，无论 Data 还是 Instruction 都有良好的局部性。</p>
-<p><img src="/images/ics-notes/image-20260420163356666.png" alt="image-20260420163356666" style="zoom:50%;" /></p>
+<p><img width="1534" height="977" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420163356666.png" alt="image-20260420163356666" style="zoom:50%;" /></p>
 <p>在这个金字塔中，越靠下存储容量越大，存取速度越慢。而缓存机制本质上是从低一级存储通过复制向高一级存储传输。</p>
-<p><img src="/images/ics-notes/image-20260420164248547.png" alt="image-20260420164248547" style="zoom:50%;" /></p>
+<p><img width="1546" height="931" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420164248547.png" alt="image-20260420164248547" style="zoom:50%;" /></p>
 <p>访问数据时，如果在缓存中找到，Hit，命中缓存，能够使得程序更高效。而如果 Miss 未命中缓存就需要进入低一级存储。</p>
-<p><img src="/images/ics-notes/image-20260420164654679.png" alt="image-20260420164654679" style="zoom:50%;" /></p>
+<p><img width="1702" height="939" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420164654679.png" alt="image-20260420164654679" style="zoom:50%;" /></p>
 <p>Cold miss 是指缓存冷启动后还是空的，于是 Miss。</p>
 <p>Capacity miss 是缓存容量不够导致的 Miss。</p>
 <p>Conflict miss 策略导致 Miss，刚放进缓存又踢出去。</p>
-<h2 id="Cache-memories"><a href="#Cache-memories" class="headerlink" title="Cache memories"></a>Cache memories</h2><p><img src="/images/ics-notes/image-20260420165122809.png" alt="image-20260420165122809"></p>
+<h2 id="Cache-memories"><a href="#Cache-memories" class="headerlink" title="Cache memories"></a>Cache memories</h2><p><img width="1527" height="926" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420165122809.png" alt="image-20260420165122809"></p>
 <p>缓存由很多个 array of set 组成</p>
 <p>tag 用来标识当前内存，是内存地址的一个子集（后面提到就是地址的前 t 位）。</p>
 <p>valid 表示当前信息是否有效。</p>
-<p><img src="/images/ics-notes/image-20260420165422892.png" alt="image-20260420165422892" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420165437564.png" alt="image-20260420165437564" style="zoom:50%;" /></p>
+<p><img width="1438" height="760" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420165422892.png" alt="image-20260420165422892" style="zoom:50%;" /></p>
+<p><img width="1568" height="924" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420165437564.png" alt="image-20260420165437564" style="zoom:50%;" /></p>
 <p>这里 t 就是剩下多少位，用来存 tag。</p>
 <p>其中 s 是描述 set 索引的位数。</p>
 <p>对于一个内存地址，它被分为了如下三部分。</p>
-<p><img src="/images/ics-notes/image-20260420165746364.png" alt="image-20260420165746364" style="zoom:50%;" /></p>
+<p><img width="1550" height="880" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420165746364.png" alt="image-20260420165746364" style="zoom:50%;" /></p>
 <p>怎么通过内存地址在缓存中找一个字节的数据</p>
 <ol>
 <li>通过 set index 找到属于第几个 set</li>
@@ -893,24 +893,24 @@
 <li>通过 valid 确定这个缓存能不能用</li>
 <li>根据 block offset，在缓存的高速缓存块中，取出对应的数据。</li>
 </ol>
-<p><img src="/images/ics-notes/image-20260420170328143.png" alt="image-20260420170328143" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420170606821.png" alt="image-20260420170606821" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420171005614.png" alt="image-20260420171005614" style="zoom:50%;" /></p>
+<p><img width="1333" height="672" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420170328143.png" alt="image-20260420170328143" style="zoom:50%;" /></p>
+<p><img width="1886" height="1012" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420170606821.png" alt="image-20260420170606821" style="zoom:50%;" /></p>
+<p><img width="1609" height="1016" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420171005614.png" alt="image-20260420171005614" style="zoom:50%;" /></p>
 <p>为什么采用中间的 bits 作为 index，这里发现，如果我在内存中连续访问，相邻的地址采用相同的缓存，会导致每次访问的时候都会进行替换。所以利用 middle bits 存储 index 可以更好利用空间局部性。</p>
 <p>缓存更新的策略例如下</p>
-<p><img src="/images/ics-notes/image-20260420171404859.png" alt="image-20260420171404859" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260420171805475.png" alt="image-20260420171805475" style="zoom:50%;" /></p>
+<p><img width="1620" height="788" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420171404859.png" alt="image-20260420171404859" style="zoom:50%;" /></p>
+<p><img width="1662" height="799" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420171805475.png" alt="image-20260420171805475" style="zoom:50%;" /></p>
 <p>在缓存上写入时，如果 Write through 一直往更低一级存储去写，会使得时间开销很大。</p>
 <p>于是有 Write back 写回机制。只有当这个 cache block 将要被替换出去时，才把修改过的数据写回更低一级存储。需要一个 dirty bit 记录这个 block 是否被修改过。</p>
 <p>综合上述所有，为了编写缓存友好的程序，需要让程序更满足局部性。</p>
 <p>miss 到下一层时，访问的还是同一个地址；但因为下一层 cache 的结构可能不同，所以 tag / set index / block offset 的划分可能会变。</p>
 <h1 id="Linking"><a href="#Linking" class="headerlink" title="Linking"></a>Linking</h1><p><code>.c</code> 和 <code>.h</code>  [preprocessor] -&gt; [compiler] -&gt; [assembly] -&gt; .o -&gt; [linker] -&gt; program</p>
 <p>​    在这个过程中，预处理器，编译器，汇编器，对不同代码<strong>分别编译</strong>得到 relocatable object files（.o 文件），之后 linker 将它们链接成一个 program</p>
-<p><img src="/images/ics-notes/image-20260427144209361.png" alt="image-20260427144209361" style="zoom:50%;" /></p>
+<p><img width="1291" height="953" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427144209361.png" alt="image-20260427144209361" style="zoom:50%;" /></p>
 <h2 id="What-Do-Linkers-Do"><a href="#What-Do-Linkers-Do" class="headerlink" title="What Do Linkers Do?"></a>What Do Linkers Do?</h2><h3 id="Step-1-Symbol-resolution"><a href="#Step-1-Symbol-resolution" class="headerlink" title="Step 1: Symbol resolution"></a>Step 1: Symbol resolution</h3><p>符号解析。</p>
 <p>Symbol 包括 global variables and functions, static variable。</p>
 <p>每个符号对应于一个 global variables or functions, static variable，目的是将每个<strong>符号引用</strong>正好和一个<strong>符号定义</strong>关联起来。</p>
-<p><img src="/images/ics-notes/image-20260427145218893.png" alt="image-20260427145218893" style="zoom:33%;" /></p>
+<p><img width="1410" height="781" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427145218893.png" alt="image-20260427145218893" style="zoom:33%;" /></p>
 <h3 id="Step-2-Relocation"><a href="#Step-2-Relocation" class="headerlink" title="Step 2: Relocation"></a>Step 2: Relocation</h3><p>Merges separate code and data sections into single sections</p>
 <p>例如，在 main.c 中对 sum 的 reference 能够 relocate 到 sum.c 中的实现。</p>
 <h2 id="Object-Files"><a href="#Object-Files" class="headerlink" title="Object Files"></a>Object Files</h2><p>目标文件</p>
@@ -929,7 +929,7 @@
 <p>Special type of relocatable object file that can be loaded into memory and linked dynamically, at either load time or run-time. </p>
 <p>Called Dynamic Link Libraries (DLLs) by Windows</p>
 <h2 id="ELF-Format"><a href="#ELF-Format" class="headerlink" title="ELF Format"></a>ELF Format</h2><p>.o .out .so 的格式。</p>
-<p><img src="/images/ics-notes/image-20260427150046446.png" alt="image-20260427150046446"></p>
+<p><img width="1403" height="1010" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427150046446.png" alt="image-20260427150046446"></p>
 <p><strong>Elf header</strong> 定义了这个程序总体属性，如字长等。</p>
 <p><strong>Section header table</strong></p>
 <p>在 run 的时候程序以 segment 为单位。segment header table 描述哪些 segment 的信息，包含哪些 section。</p>
@@ -939,8 +939,8 @@
 <p><strong>.data section</strong>：variable (global and static)</p>
 <p><strong>.bss section</strong>：Uninitialized global variables</p>
 <p>这里单独用一个 section 描述因为它是未初始化的，不用把具体的内容显式的存在 .o 中。</p>
-<p><img src="/images/ics-notes/image-20260427151314721.png" alt="image-20260427151314721"></p>
-<p><img src="/images/ics-notes/image-20260427151328076.png" alt="image-20260427151328076"></p>
+<p><img width="1780" height="779" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427151314721.png" alt="image-20260427151314721"></p>
+<p><img width="1673" height="333" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427151328076.png" alt="image-20260427151328076"></p>
 <h2 id="Linker-Symbols"><a href="#Linker-Symbols" class="headerlink" title="Linker Symbols"></a>Linker Symbols</h2><ul>
 <li><p><strong>Global symbols</strong></p>
 <p>Symbols defined by module m that can be referenced by other modules. </p>
@@ -955,33 +955,33 @@
 <p>​    Symbols that are defined and referenced exclusively by module m.</p>
 <p>​    e.g. C functions and global variables defined with the static attribute. </p>
 <p>Clarification：这里 symbol 和 variable 不是一个概念，Symbol 是对于 linker 来说的，它指的是只由 module m 定义和引用的变量和函数。而一个 loacal variable 并不属于 linker 的一个 symbol，它直接写在汇编里面操作（不会涉及 relocate 等）</p>
-<p><img src="/images/ics-notes/image-20260427151912883.png" alt="image-20260427151912883" style="zoom:50%;" /></p>
+<p><img width="1360" height="996" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427151912883.png" alt="image-20260427151912883" style="zoom:50%;" /></p>
 <p>在这个例子中，<code>int val</code> 和 <code>int i, s = 0</code>  linker 都不会知道。它负责的是例如 <code>main.c</code> 中 <code>sum</code> 的引用，定义于 <code>sum.c</code> 中的 <code>sum</code> 函数。</p>
 <h3 id="Resolve-Duplicated-Symbol"><a href="#Resolve-Duplicated-Symbol" class="headerlink" title="Resolve Duplicated Symbol"></a>Resolve Duplicated Symbol</h3><p>如果出现同名的 Symbol，linker 需要决定应用哪个 Definition，规则如下。</p>
-<p><img src="/images/ics-notes/image-20260427152609067.png" alt="image-20260427152609067" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260427152836296.png" alt="image-20260427152836296" style="zoom:50%;" /></p>
+<p><img width="1303" height="808" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427152609067.png" alt="image-20260427152609067" style="zoom:50%;" /></p>
+<p><img width="1301" height="972" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427152836296.png" alt="image-20260427152836296" style="zoom:50%;" /></p>
 <h3 id="Loading"><a href="#Loading" class="headerlink" title="Loading"></a>Loading</h3><p>左边的可执行文件里的各个 section，经过 loader 加载后，会在右边映射成进程虚拟地址空间中的这些 segment。</p>
-<p><img src="/images/ics-notes/image-20260427161121883.png" alt="image-20260427161121883"></p>
+<p><img width="1404" height="1001" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427161121883.png" alt="image-20260427161121883"></p>
 <h2 id="Packaging"><a href="#Packaging" class="headerlink" title="Packaging"></a>Packaging</h2><p>之前的讨论中，我们都是假设链接器读取一组可重定位目标文件，并把它们链接起来，形成一个输出的可执行文件。</p>
 <p>在这里我们讨论编译系统的另一个机制，将所有相关的目标模块打包成为一个单独的文件，称为<strong>静态库（static library）</strong></p>
 <h3 id="Static-Libraries"><a href="#Static-Libraries" class="headerlink" title="Static Libraries"></a>Static Libraries</h3><p>用 <code>ar rs libc.a a.o b.o, ...</code> 建立静态链接库 <code>libc</code></p>
-<p><img src="/images/ics-notes/image-20260427162044684.png" alt="image-20260427162044684" style="zoom:50%;" /></p>
+<p><img width="1320" height="946" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427162044684.png" alt="image-20260427162044684" style="zoom:50%;" /></p>
 <p>在下面这个例子中，采用静态链接库进行链接。</p>
-<p><img src="/images/ics-notes/image-20260427162148757.png" alt="image-20260427162148757" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260427162203982.png" alt="image-20260427162203982" style="zoom:50%;" /></p>
+<p><img width="1381" height="921" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427162148757.png" alt="image-20260427162148757" style="zoom:50%;" /></p>
+<p><img width="1398" height="983" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427162203982.png" alt="image-20260427162203982" style="zoom:50%;" /></p>
 <p>使用 <code>gcc -static -o prog2c main2.o -L. -lvector</code> 可以编译。</p>
-<p><img src="/images/ics-notes/image-20260427162241231.png" alt="image-20260427162241231" style="zoom: 50%;" /></p>
-<p><img src="/images/ics-notes/image-20260427162256184.png" alt="image-20260427162256184" style="zoom:50%;" /></p>
+<p><img width="700" height="144" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427162241231.png" alt="image-20260427162241231" style="zoom: 50%;" /></p>
+<p><img width="707" height="236" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427162256184.png" alt="image-20260427162256184" style="zoom:50%;" /></p>
 <p>这里注意顺序，这里相当于先扫 <code>main2.o</code>，然后将没有定义的引用，标记为待 resolve，此时扫到后面的链接库时会 resolve 掉对应的 symbol。</p>
 <p>而如果采用命令 <code>gcc -static -o prog2c -L. -lvector main2.o</code> 就会产生错误，因为先扫到链接库再扫到 .o，没办法 resolve 和 relocate。</p>
 <h3 id="Shared-library【TBD】"><a href="#Shared-library【TBD】" class="headerlink" title="Shared library【TBD】"></a>Shared library【TBD】</h3><p>共享库是一个目标模块，在运行 load 或加载 run 时，可以加载到任意的<strong>内存地址</strong>，并和一个在内存中的程序链接起来。</p>
 <p>这个过程称为动态链接（dynamic linking），由动态链接器（dynamic linker) 来执行的。</p>
 <p>“shared”：同一份库代码可以被多个进程共同使用。</p>
-<p><img src="/images/ics-notes/image-20260427162616307.png" alt="image-20260427162616307" style="zoom:50%;" /></p>
+<p><img width="1260" height="255" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427162616307.png" alt="image-20260427162616307" style="zoom:50%;" /></p>
 <p>Windows 动态链接库 DLLs。</p>
 <p>Linux 动态链接库 <code>.so</code>。</p>
 <p>动态链接库能在 load-time 或者 run-time 的时候进行链接，可以支持例如 web 应用热更新的效果。</p>
-<p><img src="/images/ics-notes/image-20260427163603140.png" alt="image-20260427163603140" style="zoom:50%;" /></p>
+<p><img width="1120" height="367" loading="lazy" decoding="async" src="/images/ics-notes/image-20260427163603140.png" alt="image-20260427163603140" style="zoom:50%;" /></p>
 <h1 id="Processes-and-Multitasking"><a href="#Processes-and-Multitasking" class="headerlink" title="Processes and Multitasking"></a>Processes and Multitasking</h1><h2 id="Process"><a href="#Process" class="headerlink" title="Process"></a>Process</h2><p>Definition: A <strong>process</strong> is an <strong>instance</strong> of a running <strong>program</strong>.</p>
 <p><strong>Two key abstraction:</strong></p>
 <ul>
@@ -993,34 +993,34 @@
 </ul>
 <p>Each program seems to have exclusive use of the CPU</p>
 <p>一个 CPU 核心一次只能 run 一条 machine instructions。所以需要进行 context switch。在 kernel code 中进行 context switch，切换到另一个线程运行。</p>
-<p><img src="/images/ics-notes/image-20260511150429324.png" alt="image-20260511150429324"></p>
+<p><img width="1038" height="755" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511150429324.png" alt="image-20260511150429324"></p>
 <p>下图示例了一个单核处理器的切换，这里会 save registers</p>
-<p><img src="/images/ics-notes/image-20260511150753638.png" alt="image-20260511150753638" style="zoom:50%;" /></p>
+<p><img width="961" height="669" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511150753638.png" alt="image-20260511150753638" style="zoom:50%;" /></p>
 <p>下图展示了多核处理器中，多个 Process 在 <strong>并行 ( parallel )</strong>。</p>
-<p><img src="/images/ics-notes/image-20260511151118835.png" alt="image-20260511151118835" style="zoom:50%;" /></p>
+<p><img width="958" height="693" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511151118835.png" alt="image-20260511151118835" style="zoom:50%;" /></p>
 <p>下图展示单核处理器中，多个 Process 在 <strong>并发 ( conurrent )</strong>。</p>
-<p><img src="/images/ics-notes/image-20260511151339916.png" alt="image-20260511151339916"></p>
+<p><img width="911" height="681" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511151339916.png" alt="image-20260511151339916"></p>
 <h2 id="System-Calls"><a href="#System-Calls" class="headerlink" title="System Calls"></a>System Calls</h2><p>操作系统底层给上层提供了一些内核的接口。</p>
 <p>由于进程抛出错误之后可以输出报错信息。</p>
-<p><img src="/images/ics-notes/image-20260511151737194.png" alt="image-20260511151737194" style="zoom:50%;" /></p>
-<h2 id="Process-Control"><a href="#Process-Control" class="headerlink" title="Process Control"></a>Process Control</h2><p><img src="/images/ics-notes/image-20260511152017408.png" alt="image-20260511152017408" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260511152405062.png" alt="image-20260511152405062" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260511152504863.png" alt="image-20260511152504863" style="zoom:50%;" /></p>
-<h3 id="Creating-Processes"><a href="#Creating-Processes" class="headerlink" title="Creating Processes"></a>Creating Processes</h3><h4 id="fork"><a href="#fork" class="headerlink" title="fork"></a>fork</h4><p><img src="/images/ics-notes/image-20260511152606804.png" alt="image-20260511152606804" style="zoom:50%;" /></p>
+<p><img width="972" height="570" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511151737194.png" alt="image-20260511151737194" style="zoom:50%;" /></p>
+<h2 id="Process-Control"><a href="#Process-Control" class="headerlink" title="Process Control"></a>Process Control</h2><p><img width="456" height="206" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511152017408.png" alt="image-20260511152017408" style="zoom:50%;" /></p>
+<p><img width="900" height="636" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511152405062.png" alt="image-20260511152405062" style="zoom:50%;" /></p>
+<p><img width="929" height="603" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511152504863.png" alt="image-20260511152504863" style="zoom:50%;" /></p>
+<h3 id="Creating-Processes"><a href="#Creating-Processes" class="headerlink" title="Creating Processes"></a>Creating Processes</h3><h4 id="fork"><a href="#fork" class="headerlink" title="fork"></a>fork</h4><p><img width="909" height="644" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511152606804.png" alt="image-20260511152606804" style="zoom:50%;" /></p>
 <p>fork 会复制出一个子进程，它会返回两次。在子进程中返回 0，在父进程中返回子进程的 pid。</p>
 <p>并且子进程会拷贝父进程的 open file descriptors （父进程已经打开的文件描述符）</p>
 <p>子进程与父进程 pid 不同</p>
-<p><img src="/images/ics-notes/image-20260511153035430.png" alt="image-20260511153035430"></p>
+<p><img width="954" height="705" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511153035430.png" alt="image-20260511153035430"></p>
 <p>代码段是一样的，但是后面运行时数据段会不同。</p>
-<p><img src="/images/ics-notes/image-20260511153120038.png" alt="image-20260511153120038"></p>
+<p><img width="972" height="705" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511153120038.png" alt="image-20260511153120038"></p>
 <p>这里展示了一个 fork 的例子，可以看到父进程和子进程 <code>printf</code> 的顺序不可预测。</p>
-<p><img src="/images/ics-notes/image-20260511153544870.png" alt="image-20260511153544870"></p>
+<p><img width="948" height="680" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511153544870.png" alt="image-20260511153544870"></p>
 <p>可以利用 Process Graphs 分析，任意拓扑序都是可能的运行顺序。</p>
-<p><img src="/images/ics-notes/image-20260511155137507.png" alt="image-20260511155137507"></p>
-<p><img src="/images/ics-notes/image-20260511155312695.png" alt="image-20260511155312695" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260511155918151.png" alt="image-20260511155918151" style="zoom:50%;" /></p>
+<p><img width="918" height="546" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511155137507.png" alt="image-20260511155137507"></p>
+<p><img width="957" height="672" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511155312695.png" alt="image-20260511155312695" style="zoom:50%;" /></p>
+<p><img width="1017" height="706" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511155918151.png" alt="image-20260511155918151" style="zoom:50%;" /></p>
 <p>对于可能的 Zombie 进程，需要父进程进行回收。</p>
-<p><img src="/images/ics-notes/image-20260511160550216.png" alt="image-20260511160550216" style="zoom:50%;" /></p>
+<p><img width="951" height="705" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511160550216.png" alt="image-20260511160550216" style="zoom:50%;" /></p>
 <h4 id="wait"><a href="#wait" class="headerlink" title="wait"></a>wait</h4><p><code>pid_t waitpid(pid_t pid, int *status, int options)</code></p>
 <p>在父进程中 waitpid，如果指定 pid 子进程已经 terminated，则返回。如果子进程还没有，则父进程在此处被阻塞。</p>
 <ul>
@@ -1033,32 +1033,32 @@
 </ul>
 <p>若没有子进程则返回 -1，并且将 errno 设置为 ECHILD。</p>
 <p><code>wait(&amp;status)</code> 则完全等价于 <code>waitpid(-1, &amp;status, 0)</code></p>
-<h4 id="execve"><a href="#execve" class="headerlink" title="execve"></a>execve</h4><p><img src="/images/ics-notes/image-20260511161736305.png" alt="image-20260511161736305" style="zoom:50%;" /></p>
+<h4 id="execve"><a href="#execve" class="headerlink" title="execve"></a>execve</h4><p><img width="1019" height="748" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511161736305.png" alt="image-20260511161736305" style="zoom:50%;" /></p>
 <p>filename 是 shell 解释器，argv 文件名以及后续参数，envp 为环境变量。</p>
-<p><img src="/images/ics-notes/image-20260511162024923.png" alt="image-20260511162024923" style="zoom:50%;" /></p>
+<p><img width="1204" height="862" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511162024923.png" alt="image-20260511162024923" style="zoom:50%;" /></p>
 <p>这里 execve 会直接用调用的程序替换当前进程。如果替换失败则报错后 exit(1)。</p>
-<p><img src="/images/ics-notes/image-20260511162231303.png" alt="image-20260511162231303" style="zoom:50%;" /></p>
+<p><img width="1251" height="850" loading="lazy" decoding="async" src="/images/ics-notes/image-20260511162231303.png" alt="image-20260511162231303" style="zoom:50%;" /></p>
 <h1 id="Exceptional-Control-Flow"><a href="#Exceptional-Control-Flow" class="headerlink" title="Exceptional Control Flow"></a>Exceptional Control Flow</h1><p>在 Processor 角度，控制流是一连串指令。在之前的学习中，只有 jump 和 call, return 能够改变控制流。但是对系统的一些操作（例如 Ctrl-C 退出）不够支持。</p>
 <h2 id="Exceptions"><a href="#Exceptions" class="headerlink" title="Exceptions"></a>Exceptions</h2><p>An <strong>exception</strong> is a transfer of control to the OS kernel in response to some event (i.e., change in processor state)</p>
 <ul>
 <li>Kernel is the memory-resident part of the OS</li>
 <li>Examples of events: Divide by 0, arithmetic overflow, page fault, I/O request completes, typing Ctrl-C</li>
 </ul>
-<p><img src="/images/ics-notes/image-20260518141732812.png" alt="image-20260518141732812" style="zoom:50%;" /></p>
+<p><img width="1238" height="505" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518141732812.png" alt="image-20260518141732812" style="zoom:50%;" /></p>
 <p>当前处理到 $I_{current}$ 时，出现了一个 Event，于是发送一个 Exception 交给内核处理，根据 exception-table （异常表）处理异常，之后会有三种返回方式（如图例）。</p>
-<p><img src="/images/ics-notes/image-20260518142053368.png" alt="image-20260518142053368" style="zoom:50%;" /></p>
+<p><img width="1352" height="742" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518142053368.png" alt="image-20260518142053368" style="zoom:50%;" /></p>
 <h3 id="Asynchronous-Exceptions-Interrupts"><a href="#Asynchronous-Exceptions-Interrupts" class="headerlink" title="Asynchronous Exceptions (Interrupts)"></a>Asynchronous Exceptions (Interrupts)</h3><p>异步发生的。通常由处理器外的设备（例如 I/O 设备接入）发生。外部设备通过给 CPU 的某个<strong>中断引脚</strong>发送信号，告诉 CPU 有中断发生。执行之后到源程序<strong>下一条指令</strong>进行。</p>
-<h3 id="Synchronous-Exceptions"><a href="#Synchronous-Exceptions" class="headerlink" title="Synchronous Exceptions"></a>Synchronous Exceptions</h3><p><img src="/images/ics-notes/image-20260518142525109.png" alt="image-20260518142525109"></p>
+<h3 id="Synchronous-Exceptions"><a href="#Synchronous-Exceptions" class="headerlink" title="Synchronous Exceptions"></a>Synchronous Exceptions</h3><p><img width="1255" height="812" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518142525109.png" alt="image-20260518142525109"></p>
 <p>Traps：用户程序向内核请求服务，例如读文件（read），加载（execve）等。相当于提供了一个内核服务的接口。陷阱处理程序运行后会回到<strong>之后的指令</strong>。</p>
 <p>Faults：运行当前指令出错了，处理完之后返回再尝试<strong>当前指令</strong>。</p>
 <p>Aborts：一些致命错误，直接终止应用程序。</p>
-<h3 id="System-Calls-1"><a href="#System-Calls-1" class="headerlink" title="System Calls"></a>System Calls</h3><p><img src="/images/ics-notes/image-20260518142848444.png" alt="image-20260518142848444" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260518143009555.png" alt="image-20260518143009555" style="zoom:50%;" /></p>
+<h3 id="System-Calls-1"><a href="#System-Calls-1" class="headerlink" title="System Calls"></a>System Calls</h3><p><img width="1196" height="806" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518142848444.png" alt="image-20260518142848444" style="zoom:50%;" /></p>
+<p><img width="1411" height="1009" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518143009555.png" alt="image-20260518143009555" style="zoom:50%;" /></p>
 <p>在这个指令中，syscall 转到内核中执行 Open file，再返回下一条指令继续执行。出现错误会返回一个负值 error number。</p>
 <p>在流程上和 function call 差不多，但这里实际上是把控制权交给了内核。</p>
-<p><img src="/images/ics-notes/image-20260518143423842.png" alt="image-20260518143423842" style="zoom:50%;" /></p>
+<p><img width="1313" height="926" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518143423842.png" alt="image-20260518143423842" style="zoom:50%;" /></p>
 <p>程序尝试写入内存时，发现这个内存页还没加载到物理内存上，还在磁盘上，就会发出 page fault，从磁盘调入内存后，再<strong>重新执行</strong>这条指令。</p>
-<p><img src="/images/ics-notes/image-20260518143703950.png" alt="image-20260518143703950" style="zoom:50%;" /></p>
+<p><img width="1345" height="943" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518143703950.png" alt="image-20260518143703950" style="zoom:50%;" /></p>
 <p>对于这种 fault example，会再发出一个 signal。老师教导：这里只是一个 special case，出现 page fault 这种 exception 后 kernal 发出 signal，然后由 handler 处理这个异常（表现为从磁盘加载到内存）。要有一个处理异常的流程综括。</p>
 <h2 id="Signal"><a href="#Signal" class="headerlink" title="Signal"></a>Signal</h2><p>例如，进程之间不知道之间的状态，但内核知道进程的状态。子进程出现问题时，内核得知，从而给前台进程发送 signal 通知。</p>
 <p>A <strong>signal</strong> is a small message that <strong>notifies a process</strong> that an event of <strong>some type has occurred in the system</strong>.</p>
@@ -1068,26 +1068,26 @@
 <li>Kernel has detected a system event such as divide-by-zero (SIGFPE) or the termination of a child process (SIGCHLD)，探测到除 0 等事件。</li>
 <li>Another process has invoked the kill system call to explicitly request the kernel to send a signal to the destination process，另一个进程发送了一个例如 kill 的 system call。</li>
 </ul>
-<h3 id="Receiving-a-Signal"><a href="#Receiving-a-Signal" class="headerlink" title="Receiving a Signal"></a>Receiving a Signal</h3><p><img src="/images/ics-notes/image-20260518145353184.png" alt="image-20260518145353184" style="zoom:50%;" /></p>
-<h3 id="Pending-and-Blocked-Signals"><a href="#Pending-and-Blocked-Signals" class="headerlink" title="Pending and Blocked Signals"></a>Pending and Blocked Signals</h3><p><img src="/images/ics-notes/image-20260518145847728.png" alt="image-20260518145847728" style="zoom:50%;" /></p>
+<h3 id="Receiving-a-Signal"><a href="#Receiving-a-Signal" class="headerlink" title="Receiving a Signal"></a>Receiving a Signal</h3><p><img width="1359" height="865" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518145353184.png" alt="image-20260518145353184" style="zoom:50%;" /></p>
+<h3 id="Pending-and-Blocked-Signals"><a href="#Pending-and-Blocked-Signals" class="headerlink" title="Pending and Blocked Signals"></a>Pending and Blocked Signals</h3><p><img width="1376" height="867" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518145847728.png" alt="image-20260518145847728" style="zoom:50%;" /></p>
 <p>内核默认阻塞所有处理程序正在处理信号类型的待处理信号。例如程序捕获信号 $s$，而此时信号的处理程序 $S$ 正在执行，则 $s$ 会被<strong>隐式阻塞</strong>。<strong>特别注意</strong>，即<strong>信号不排队</strong>。</p>
 <p>此外，也可以设置一个 block vector，可以<strong>显式阻塞</strong>一些信号。</p>
-<p><img src="/images/ics-notes/image-20260518153115091.png" alt="image-20260518153115091" style="zoom:50%;" /></p>
+<p><img width="1344" height="553" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518153115091.png" alt="image-20260518153115091" style="zoom:50%;" /></p>
 <h3 id="Signal-Groups"><a href="#Signal-Groups" class="headerlink" title="Signal Groups"></a>Signal Groups</h3><p>进程可以分成若干进程组，拥有 group id。例如执行 kill 时，也可以直接 kill 一个进程组。</p>
-<p><img src="/images/ics-notes/image-20260518150406047.png" alt="image-20260518150406047" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260518150605170.png" alt="image-20260518150605170" style="zoom:50%;" /></p>
+<p><img width="1282" height="853" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518150406047.png" alt="image-20260518150406047" style="zoom:50%;" /></p>
+<p><img width="1328" height="974" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518150605170.png" alt="image-20260518150605170" style="zoom:50%;" /></p>
 <p>Ctrl-C 时 default 发送 SIGINT，进程会直接 terminate。</p>
 <p>Ctrl-Z 时 default 发送 SIGTSTP，进程会 stop 停止（suspend 挂起）。</p>
-<h3 id="Receiving-Signals-流程"><a href="#Receiving-Signals-流程" class="headerlink" title="Receiving Signals (流程)"></a>Receiving Signals (流程)</h3><p><img src="/images/ics-notes/image-20260518151134512.png" alt="image-20260518151134512" style="zoom:50%;" /></p>
+<h3 id="Receiving-Signals-流程"><a href="#Receiving-Signals-流程" class="headerlink" title="Receiving Signals (流程)"></a>Receiving Signals (流程)</h3><p><img width="1292" height="790" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518151134512.png" alt="image-20260518151134512" style="zoom:50%;" /></p>
 <p>在箭头位置，内核准备从异常处理程序返回，并把 CPU 控制权交给进程 p 时，会检查 p 有没有待处理的信号。</p>
-<p><img src="/images/ics-notes/image-20260518151337411.png" alt="image-20260518151337411" style="zoom:50%;" /></p>
+<p><img width="1330" height="964" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518151337411.png" alt="image-20260518151337411" style="zoom:50%;" /></p>
 <p>pnb = pending &amp; ~blocked，已经到达并且未被阻塞的信号。</p>
 <p>然后从最低位开始逐步处理 pnb 中非零位  k 对应的 signal。用户接受信号之后会有 action：</p>
-<p><img src="/images/ics-notes/image-20260518151724751.png" alt="image-20260518151724751" style="zoom:50%;" /></p>
-<h3 id="Installing-Signal-Handlers"><a href="#Installing-Signal-Handlers" class="headerlink" title="Installing Signal Handlers"></a>Installing Signal Handlers</h3><p><img src="/images/ics-notes/image-20260518152136294.png" alt="image-20260518152136294" style="zoom:50%;" /></p>
+<p><img width="1253" height="313" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518151724751.png" alt="image-20260518151724751" style="zoom:50%;" /></p>
+<h3 id="Installing-Signal-Handlers"><a href="#Installing-Signal-Handlers" class="headerlink" title="Installing Signal Handlers"></a>Installing Signal Handlers</h3><p><img width="1384" height="956" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518152136294.png" alt="image-20260518152136294" style="zoom:50%;" /></p>
 <p>使用 signal() 来 install 一个 handler。当发生 signum 事件时，会执行 handler 函数。</p>
-<p><img src="/images/ics-notes/image-20260518152157106.png" alt="image-20260518152157106" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260518152546881.png" alt="image-20260518152546881" style="zoom:50%;" /></p>
+<p><img width="1430" height="1024" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518152157106.png" alt="image-20260518152157106" style="zoom:50%;" /></p>
+<p><img width="1370" height="860" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518152546881.png" alt="image-20260518152546881" style="zoom:50%;" /></p>
 <p>在这个流程中可以看到，Process A 和它的信号处理程序是并发的。它们会共享同一个数据段（所以可能出现死锁等情况）</p>
 <h3 id="Async-Signal-Safety"><a href="#Async-Signal-Safety" class="headerlink" title="Async-Signal-Safety"></a>Async-Signal-Safety</h3><p>在编写信号处理程序尽可能使用异步信号安全的函数。</p>
 <ol>
@@ -1095,31 +1095,31 @@
 <li><strong>不会被 signal 中断</strong>：系统保证它在 signal handler 里调用是安全的。</li>
 </ol>
 <p>尤其注意 printf, write 不安全。csapp 提供了安全的 I/O 函数。</p>
-<h3 id="Synchronizing-Flows-to-Avoid-Races"><a href="#Synchronizing-Flows-to-Avoid-Races" class="headerlink" title="Synchronizing Flows to Avoid Races"></a>Synchronizing Flows to Avoid Races</h3><p><img src="/images/ics-notes/image-20260518190809210.png" alt="image-20260518190809210" style="zoom:50%;" /></p>
+<h3 id="Synchronizing-Flows-to-Avoid-Races"><a href="#Synchronizing-Flows-to-Avoid-Races" class="headerlink" title="Synchronizing Flows to Avoid Races"></a>Synchronizing Flows to Avoid Races</h3><p><img width="916" height="451" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518190809210.png" alt="image-20260518190809210" style="zoom:50%;" /></p>
 <p>错误的 reap child 方式，因为多个子进程几乎同时结束时可能会产生隐式阻塞，导致 child_handler 执行次数不够。</p>
-<p><img src="/images/ics-notes/image-20260518190552076.png" alt="image-20260518190552076" style="zoom:50%;" /></p>
+<p><img width="1324" height="754" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518190552076.png" alt="image-20260518190552076" style="zoom:50%;" /></p>
 <p>这里当 SIGCHLD 事件发生，父进程会进入 handler 函数，进行 Reap CHild，将已经结束的 pid 在 job list 中删除。这里使用 while 循环批量显式阻塞，并且使用 sigprocmask 设置阻塞 mask，保证在执行 deletejob 时，不会有其它信号使得其它 handler 被调用，从而对 joblist（共享数据）也进行修改。</p>
 <p>注 1：这里讨论的是单线程程序，handler 是打断当前执行流后临时接管 CPU。handler 的打断是嵌套形式。这里阻塞是为了不会在 deletejob 到一半，被另一个 handler 打断之后导致 joblist 数据结构损坏。</p>
 <p>注 2：此处 waitpid 的第三个参数应为 WNOHANG。</p>
 <p>注 3：handler 在最后需要将 errno 恢复为旧的 errono，因为此 handler 可能打断了系统调用或者 signal handler，如果不恢复会导致被打断的报错信息异常。</p>
-<p><img src="/images/ics-notes/image-20260518190357154.png" alt="image-20260518190357154" style="zoom:50%;" /></p>
+<p><img width="1330" height="850" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518190357154.png" alt="image-20260518190357154" style="zoom:50%;" /></p>
 <p>这里是一个错误的例子。本来设想父进程先于子进程执行，先 addjob，等子进程结束之后触发 handler 执行 deletejob，再回到 main 中执行 addjob，可能导致对空的 joblist deletejob 之后再 addjob。</p>
 <p>期望在 fork 出 child 之前先阻塞掉 SIGCHLD（当然也可以全阻塞）。等到 addjob 完再恢复。但是由于子进程还要 execve 成其它程序，所以<strong>子进程要恢复被阻塞前的 signal mask</strong>。</p>
-<p><img src="/images/ics-notes/image-20260518202144706.png" alt="image-20260518202144706" style="zoom:50%;" /></p>
+<p><img width="1546" height="1051" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518202144706.png" alt="image-20260518202144706" style="zoom:50%;" /></p>
 <p>在父进程中如何显式等待这个信号到达？在 handler 中会设置 pid，所以可以用一个 <code>while(!pid);</code> 来空转等待 pid。这里不能用 wait 因为 handler 中已经用 wait 处理掉子进程了。</p>
 <ul>
 <li>handler：负责接收 SIGCHLD，并 waitpid 回收子进程</li>
 <li>main：负责等待 handler 把 pid 改成非 0</li>
 </ul>
-<p><img src="/images/ics-notes/image-20260518203442062.png" alt="image-20260518203442062" style="zoom: 33%;" /></p>
+<p><img width="1249" height="799" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518203442062.png" alt="image-20260518203442062" style="zoom: 33%;" /></p>
 <p>这里 pause(); 的形式可能会导致 Race，因为有可能 while 之后还没 pause 就收到了 SIGCHLD 然后修改成功 pid，然而又没有其他信号，会导致程序卡死在 pause(); 等待新的信号。</p>
 <h1 id="System-Level-I-O"><a href="#System-Level-I-O" class="headerlink" title="System-Level I/O"></a>System-Level I/O</h1><h2 id="Unix-I-O"><a href="#Unix-I-O" class="headerlink" title="Unix I/O"></a>Unix I/O</h2><p>I/O 设备被 Unix 抽象为文件。</p>
 <p>普通文件 (regular file): 还区分为文本文件 (text file) 和 二进制文件 (binary file)，前者是人类能看懂的 text，后者是例如图像文件等。</p>
 <h3 id="Short-Counts"><a href="#Short-Counts" class="headerlink" title="Short Counts"></a>Short Counts</h3><p>调用 read 或 write 时，请求读/写很多字节，但实际返回的字节数比请求的少。</p>
 <p>socket、pipe 等网络和管道是流式的，数据可能分批到达。</p>
 <p>read 时返回值 <0 error, =0 EOF, >0 为实际读取字节数。</p>
-<h3 id="File-Metadata"><a href="#File-Metadata" class="headerlink" title="File Metadata"></a>File Metadata</h3><p><img src="/images/ics-notes/image-20260518170042906.png" alt="image-20260518170042906" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260518170025948.png" alt="image-20260518170025948"></p>
+<h3 id="File-Metadata"><a href="#File-Metadata" class="headerlink" title="File Metadata"></a>File Metadata</h3><p><img width="1347" height="968" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518170042906.png" alt="image-20260518170042906" style="zoom:50%;" /></p>
+<p><img width="1422" height="993" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518170025948.png" alt="image-20260518170025948"></p>
 <p><strong>Descriptor table</strong>：文件描述符表，<strong>每个进程自己有一份</strong> 的表，里面的下标是文件描述符。</p>
 <p><strong>Open file table</strong>：打开文件表，<strong>所有进程共享</strong> 的内核表，每个 entry 表示一次“打开文件”的状态。</p>
 <p><strong>对应一次打开</strong>。</p>
@@ -1128,68 +1128,68 @@
 <p><strong>v-node table</strong>：文件本身的信息，<strong>所有进程共享</strong> 的表，描述真正的文件对象。</p>
 <p><strong>对应一个文件。</strong></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">File access  权限</span><br><span class="line">File size    文件大小</span><br><span class="line">File type    文件类型</span><br></pre></td></tr></table></figure>
-<p><img src="/images/ics-notes/image-20260518170318290.png" alt="image-20260518170318290"></p>
-<p><img src="/images/ics-notes/image-20260518170342888.png" alt="image-20260518170342888" style="zoom:50%;" /></p>
-<h2 id="Standard-I-O"><a href="#Standard-I-O" class="headerlink" title="Standard I/O"></a>Standard I/O</h2><p>​    <img src="/images/ics-notes/image-20260518170710283.png" alt="image-20260518170710283" style="zoom:50%;" /></p>
+<p><img width="1301" height="729" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518170318290.png" alt="image-20260518170318290"></p>
+<p><img width="1316" height="996" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518170342888.png" alt="image-20260518170342888" style="zoom:50%;" /></p>
+<h2 id="Standard-I-O"><a href="#Standard-I-O" class="headerlink" title="Standard I/O"></a>Standard I/O</h2><p>​    <img width="1234" height="996" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518170710283.png" alt="image-20260518170710283" style="zoom:50%;" /></p>
 <h1 id="Dynamic-Memory-Allocation"><a href="#Dynamic-Memory-Allocation" class="headerlink" title="Dynamic Memory Allocation:"></a><strong>Dynamic Memory Allocation:</strong></h1><h2 id="Basic-concepts"><a href="#Basic-concepts" class="headerlink" title="Basic concepts"></a>Basic concepts</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="meta-keyword">include</span> <span class="meta-string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">void</span> *<span class="title">malloc</span><span class="params">(<span class="keyword">size_t</span> size)</span></span></span><br><span class="line"><span class="function">    </span></span><br><span class="line"><span class="function">- Successful:</span></span><br><span class="line"><span class="function">	- Returns a pointer to a memory block of at least size bytes aligned to an 8-<span class="title">byte</span> <span class="params">(x86)</span> <span class="keyword">or</span> 16-<span class="title">byte</span> <span class="params">(x86<span class="number">-64</span>)</span> boundary</span></span><br><span class="line"><span class="function">	- If size </span>== <span class="number">0</span>, returns <span class="literal">NULL</span></span><br><span class="line">- Unsuccessful: returns <span class="literal">NULL</span> (<span class="number">0</span>) <span class="keyword">and</span> sets errno</span><br><span class="line">    </span><br><span class="line"><span class="keyword">void</span> <span class="built_in">free</span>(<span class="keyword">void</span> *p)</span><br><span class="line">    </span><br><span class="line">- Returns the block pointed at by p to pool of available memory</span><br><span class="line">p must come from a previous call to <span class="built_in">malloc</span> <span class="keyword">or</span> <span class="built_in">realloc</span></span><br><span class="line">Other functions</span><br><span class="line">    </span><br><span class="line">- <span class="built_in">calloc</span>: Version of <span class="built_in">malloc</span> that initializes allocated block to zero. </span><br><span class="line">- <span class="built_in">realloc</span>: Changes the size of a previously allocated block.</span><br><span class="line">- sbrk: Used internally by allocators to grow <span class="keyword">or</span> shrink the heap</span><br></pre></td></tr></table></figure>
-<p><img src="/images/ics-notes/image-20260525142042407.png" alt="image-20260525142042407" style="zoom: 33%;" /></p>
+<p><img width="1370" height="881" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525142042407.png" alt="image-20260525142042407" style="zoom: 33%;" /></p>
 <h3 id="Constraints"><a href="#Constraints" class="headerlink" title="Constraints"></a>Constraints</h3><p>对于 allocator 而言，实现的约束 / 困难点在于：</p>
-<p><img src="/images/ics-notes/image-20260525142129848.png" alt="image-20260525142129848" style="zoom: 50%;" /></p>
+<p><img width="1308" height="1010" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525142129848.png" alt="image-20260525142129848" style="zoom: 50%;" /></p>
 <h3 id="Performance"><a href="#Performance" class="headerlink" title="Performance"></a>Performance</h3><p>评判 allocator 优劣：</p>
-<p><img src="/images/ics-notes/image-20260525142907660.png" alt="image-20260525142907660" style="zoom:50%;" /></p>
+<p><img width="1385" height="860" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525142907660.png" alt="image-20260525142907660" style="zoom:50%;" /></p>
 <p>尽可能最小化 $O_k=(\max_{i\leq k}P_i)/H_k-1$ 浪费率。</p>
 <h3 id="Fragmentation"><a href="#Fragmentation" class="headerlink" title="Fragmentation"></a>Fragmentation</h3><p>分为 Internal fragmentation 和 External fragmentation。</p>
-<h4 id="Internal-Fragmentation"><a href="#Internal-Fragmentation" class="headerlink" title="Internal Fragmentation"></a>Internal Fragmentation</h4><p><img src="/images/ics-notes/image-20260525143330962.png" alt="image-20260525143330962" style="zoom:50%;" /></p>
+<h4 id="Internal-Fragmentation"><a href="#Internal-Fragmentation" class="headerlink" title="Internal Fragmentation"></a>Internal Fragmentation</h4><p><img width="1365" height="1025" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525143330962.png" alt="image-20260525143330962" style="zoom:50%;" /></p>
 <p>已经分配出去的 block 但不属于 payload（存储数据）的部分。</p>
 <p>Overhead of maintaining heap data structures: 描述 heap 的数据结构产生的额外开销，即 metadata，例如描述某个 block 的 size，可以存在 block 的 header 中，属于 internal fragmentation。</p>
 <p>Padding for alignment purposes：为了对齐内存产生的 padding。</p>
 <p>Explicit policy decisions：allocator 主动做出的策略性决定。</p>
-<h4 id="External-Fragmentation"><a href="#External-Fragmentation" class="headerlink" title="External Fragmentation"></a>External Fragmentation</h4><p><img src="/images/ics-notes/image-20260525143622674.png" alt="image-20260525143622674" style="zoom:50%;" /></p>
+<h4 id="External-Fragmentation"><a href="#External-Fragmentation" class="headerlink" title="External Fragmentation"></a>External Fragmentation</h4><p><img width="1379" height="947" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525143622674.png" alt="image-20260525143622674" style="zoom:50%;" /></p>
 <h3 id="Implicit-List"><a href="#Implicit-List" class="headerlink" title="Implicit List"></a>Implicit List</h3><p>对所有块（allcoated or freed）作双向链表。详细细节略。</p>
 <h3 id="Explicit-free-lists"><a href="#Explicit-free-lists" class="headerlink" title="Explicit free lists"></a>Explicit free lists</h3><p>对所有 freed 块采用双向链表维护，其中不一定按照位置顺序在链表中排列。</p>
 <h3 id="Segregated-free-lists"><a href="#Segregated-free-lists" class="headerlink" title="Segregated free lists"></a>Segregated free lists</h3><p>对 freed 块按 size 划分区间，统一区间内的 freed 块采用 explicit free list</p>
-<p><img src="/images/ics-notes/image-20260525160728299.png" alt="image-20260525160728299" style="zoom:33%;" /></p>
-<h1 id="Virtual-Memory"><a href="#Virtual-Memory" class="headerlink" title="Virtual Memory"></a>Virtual Memory</h1><h2 id="Concept"><a href="#Concept" class="headerlink" title="Concept"></a>Concept</h2><p><img src="/images/ics-notes/image-20260601141623039.png" alt="image-20260601141623039" style="zoom:50%;" /></p>
+<p><img width="1253" height="930" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525160728299.png" alt="image-20260525160728299" style="zoom:33%;" /></p>
+<h1 id="Virtual-Memory"><a href="#Virtual-Memory" class="headerlink" title="Virtual Memory"></a>Virtual Memory</h1><h2 id="Concept"><a href="#Concept" class="headerlink" title="Concept"></a>Concept</h2><p><img width="1324" height="959" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601141623039.png" alt="image-20260601141623039" style="zoom:50%;" /></p>
 <p>通过 MMU（Memory Management Unit）内存管理单元，实现主存，物理内存地址到虚拟内存地址</p>
-<p><img src="/images/ics-notes/image-20260601142652180.png" alt="image-20260601142652180" style="zoom:50%;" /></p>
+<p><img width="1294" height="641" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601142652180.png" alt="image-20260601142652180" style="zoom:50%;" /></p>
 <ul>
 <li>可以让程序把 DRAM 当作磁盘的一个 cache。</li>
 <li>简化内存管理（不需要绝对地址）</li>
 <li>隔离地址，process 不会访问其他无关的内存，也没有权限访问内核，而是通过 system call 调用内核相关接口。</li>
-<li><img src="/images/ics-notes/image-20260601143020763.png" alt="image-20260601143020763"></li>
+<li><img width="1312" height="952" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143020763.png" alt="image-20260601143020763"></li>
 </ul>
-<p><img src="/images/ics-notes/image-20260601143047267.png" alt="image-20260601143047267" style="zoom:50%;" /></p>
+<p><img width="1043" height="318" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143047267.png" alt="image-20260601143047267" style="zoom:50%;" /></p>
 <p>disk 里面并不是所有的 page 都加载到 physical memory 中。一个 cache block 叫作一个 <strong>page</strong>，共 $P=2^p$ 字节。所以一共 Virtual Pages 共 $2^{n-p}$ pages，编号为 $0\sim 2^{n-p}-1$。对于实际用到的 Vritual Memory 会加载到 Physical memory 中，它也分为 $2^{m-p}$   pages。</p>
-<p><img src="/images/ics-notes/image-20260601143643367.png" alt="image-20260601143643367" style="zoom: 67%;" /></p>
+<p><img width="1393" height="896" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143643367.png" alt="image-20260601143643367" style="zoom: 67%;" /></p>
 <p>速度 Disk &gt;&gt;&gt; DRAM &gt; SRAM。</p>
-<p><img src="/images/ics-notes/image-20260601144229281.png" alt="image-20260601144229281" style="zoom:67%;" /></p>
+<p><img width="1244" height="1010" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601144229281.png" alt="image-20260601144229281" style="zoom:67%;" /></p>
 <p>虚拟内存系统通过 page table (页表) 判定 virtual page 被加载到 DRAM 还是 disk 还是 null。如图示，一个 PTE 的 valid 位标明是否被加载到 DRAM。如果被加载，那么后面存的是 DRAM 地址。否则，null 表示未分配，有值则是 disk 地址。</p>
 <p>这种分 pages 的方法 workable 就是因为程序的空间 locality 特性，访问。</p>
-<p><img src="/images/ics-notes/image-20260601150615033.png" alt="image-20260601150615033" style="zoom: 67%;" /></p>
+<p><img width="1269" height="845" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601150615033.png" alt="image-20260601150615033" style="zoom: 67%;" /></p>
 <p>不同的 processes virtual page 也可以转换到同一个 physical page 中（例如 read-only library code）。</p>
-<p><img src="/images/ics-notes/image-20260601151222426.png" alt="image-20260601151222426" style="zoom:67%;" /></p>
-<h2 id="Translation-1"><a href="#Translation-1" class="headerlink" title="Translation"></a>Translation</h2><p><img src="/images/ics-notes/image-20260601152411873.png" alt="image-20260601152411873" style="zoom:67%;" /></p>
-<p><img src="/images/ics-notes/image-20260601152723813.png" alt="image-20260601152723813" style="zoom: 67%;" /></p>
+<p><img width="1195" height="672" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601151222426.png" alt="image-20260601151222426" style="zoom:67%;" /></p>
+<h2 id="Translation-1"><a href="#Translation-1" class="headerlink" title="Translation"></a>Translation</h2><p><img width="1253" height="829" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601152411873.png" alt="image-20260601152411873" style="zoom:67%;" /></p>
+<p><img width="1304" height="927" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601152723813.png" alt="image-20260601152723813" style="zoom: 67%;" /></p>
 <p>$n$ 位的 Virtual address，先根据 Virtual page number 找到 Page table 中的 page 位置，根据 virtual page offset 读表，如果 page hit 那么再根据 table 中记录的 physical page number 到 physica address 对应的 page 中根据 physical page offset (same as virtual page offset)  读取数据。</p>
 <p>在硬件层面是这样的流程：</p>
-<p><img src="/images/ics-notes/image-20260601153132194.png" alt="image-20260601153132194" style="zoom:67%;" /></p>
-<p><img src="/images/ics-notes/image-20260601153151573.png" alt="image-20260601153151573" style="zoom:67%;" /></p>
-<h2 id="TLB"><a href="#TLB" class="headerlink" title="TLB"></a>TLB</h2><p><img src="/images/ics-notes/image-20260601155537249.png" alt="image-20260601155537249"></p>
+<p><img width="1239" height="891" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601153132194.png" alt="image-20260601153132194" style="zoom:67%;" /></p>
+<p><img width="1351" height="977" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601153151573.png" alt="image-20260601153151573" style="zoom:67%;" /></p>
+<h2 id="TLB"><a href="#TLB" class="headerlink" title="TLB"></a>TLB</h2><p><img width="1482" height="843" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601155537249.png" alt="image-20260601155537249"></p>
 <p>由于 page table 需要访问很多次，所以 MMU 上面有一个 cache 叫作 TLB，专门存 PTE。它是 set-associative 组相联的 hardware。</p>
-<p><img src="/images/ics-notes/image-20260601155641254.png" alt="image-20260601155641254"></p>
+<p><img width="1523" height="969" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601155641254.png" alt="image-20260601155641254"></p>
 <p>TLB 也有 hit 和 miss 的情况，在硬件层面的流程如下：</p>
-<p><img src="/images/ics-notes/image-20260601155739837.png" alt="image-20260601155739837" style="zoom:50%;" /></p>
-<p><img src="/images/ics-notes/image-20260601155754854.png" alt="image-20260601155754854" style="zoom:50%;" /></p>
-<h2 id="Multi-Level-Page-Tables"><a href="#Multi-Level-Page-Tables" class="headerlink" title="Multi-Level Page Tables"></a>Multi-Level Page Tables</h2><p><img src="/images/ics-notes/image-20260601160447648.png" alt="image-20260601160447648" style="zoom:67%;" /></p>
+<p><img width="1205" height="904" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601155739837.png" alt="image-20260601155739837" style="zoom:50%;" /></p>
+<p><img width="1180" height="920" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601155754854.png" alt="image-20260601155754854" style="zoom:50%;" /></p>
+<h2 id="Multi-Level-Page-Tables"><a href="#Multi-Level-Page-Tables" class="headerlink" title="Multi-Level Page Tables"></a>Multi-Level Page Tables</h2><p><img width="1346" height="938" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601160447648.png" alt="image-20260601160447648" style="zoom:67%;" /></p>
 <p>这里的实际问题是什么，如果每个 virtual page 都安排一个 PTE，那么就会有 512GB 大小的 page table。问题的本质是什么？实际上一个程序用不了 512GB 的虚拟内存空间。通常都会有比较小的，所以只需要对用到的 page 的 PTE 进行存储即可。具体 solution 可以设计 Multi-level page table。在上图中，2-level page table，只会加载实际用到的 PTE 到 level 1 Table 中。</p>
-<p><img src="/images/ics-notes/image-20260601160917014.png" alt="image-20260601160917014" style="zoom: 50%;" /></p>
+<p><img width="1366" height="978" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601160917014.png" alt="image-20260601160917014" style="zoom: 50%;" /></p>
 <p>Level 1 中的一个 PTE 存的是下一层 Level 的入口地址。然后 pages number 的相对位移还是存在虚拟地址中。</p>
-<p><img src="/images/ics-notes/image-20260601160933591.png" alt="image-20260601160933591" style="zoom:50%;" /></p>
+<p><img width="1199" height="921" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601160933591.png" alt="image-20260601160933591" style="zoom:50%;" /></p>
 <p>这就展示了一个 $k$-level page table，每一次通过 page table 存的 PTE 找到下一个 page table 的入口地址，然后根据 VPN 再定位到对应的 PTE 找下一个 page table ……</p>
 <p>此处查数据方式是一个考点，具体的例题可以见课件。</p>
-<p><img src="/images/ics-notes/image-20260608142419780.png" alt="image-20260608142419780" style="zoom:50%;" /></p>
+<p><img width="1360" height="1011" loading="lazy" decoding="async" src="/images/ics-notes/image-20260608142419780.png" alt="image-20260608142419780" style="zoom:50%;" /></p>
 <p>这里有个小 trick，由于 VPO 到 PPO 是不变的，所以在查 L1 Cache 的时候《通过 CI 和 CO 定位 L1 Cache 中的哪一组》，可以和 Address Translation 并行。</p>
-<h2 id="Memory-Mapping"><a href="#Memory-Mapping" class="headerlink" title="Memory Mapping"></a>Memory Mapping</h2><p><img src="/images/ics-notes/image-20260608144058096.png" alt="image-20260608144058096" style="zoom:67%;" /></p>
+<h2 id="Memory-Mapping"><a href="#Memory-Mapping" class="headerlink" title="Memory Mapping"></a>Memory Mapping</h2><p><img width="1342" height="898" loading="lazy" decoding="async" src="/images/ics-notes/image-20260608144058096.png" alt="image-20260608144058096" style="zoom:67%;" /></p>
 <p>Memory Mapping 是将物理内存映射到虚拟内存空间，也就是将虚拟内存和后端 mapping 起来的过程。</p>
 <ul>
 <li>Regular file</li>
@@ -1204,18 +1204,18 @@
 </blockquote>
 <p>当一个 page 被写入之后它就变成 dirtied。存有有效数据的内存页。</p>
 <p>当物理内存紧张时，需要释放掉一些物理内存页。对于 regular file 会直接丢弃（未修改）或者写回对应的磁盘位置，而 anonymous file 就需要在磁盘上一个地方临时一下，也就是拷贝到 <strong>swap file</strong> 暂存，等到需要用的时候再拷贝回来。</p>
-<h3 id="Shared-Objects"><a href="#Shared-Objects" class="headerlink" title="Shared Objects"></a>Shared Objects</h3><p><img src="/images/ics-notes/image-20260608145659048.png" alt="image-20260608145659048" style="zoom: 50%;" /></p>
+<h3 id="Shared-Objects"><a href="#Shared-Objects" class="headerlink" title="Shared Objects"></a>Shared Objects</h3><p><img width="1456" height="1027" loading="lazy" decoding="async" src="/images/ics-notes/image-20260608145659048.png" alt="image-20260608145659048" style="zoom: 50%;" /></p>
 <p>会被两个共享 share 的 Shared object 被从 disk 加载到 memory 中时，当对其进行修改时，两个虚拟内存中访问它都会访问到修改后的内容。</p>
-<h3 id="Private-Memory"><a href="#Private-Memory" class="headerlink" title="Private Memory"></a>Private Memory</h3><p><img src="/images/ics-notes/image-20260608145949266.png" alt="image-20260608145949266" style="zoom:50%;" /></p>
+<h3 id="Private-Memory"><a href="#Private-Memory" class="headerlink" title="Private Memory"></a>Private Memory</h3><p><img width="1419" height="1029" loading="lazy" decoding="async" src="/images/ics-notes/image-20260608145949266.png" alt="image-20260608145949266" style="zoom:50%;" /></p>
 <p>比方说 fork 出一个之后，需要改一个 page 时，Process 2 会触发 Page Fault，然后又 Handler 去新建一个 page，这样就实现了 Copy-on-write。</p>
 <h1 id="Network-Programming"><a href="#Network-Programming" class="headerlink" title="Network Programming"></a>Network Programming</h1><h3 id="Network-Layers"><a href="#Network-Layers" class="headerlink" title="Network Layers"></a>Network Layers</h3><p>这一部分应该仔细学习一遍网络结构，应该是讲的 TCP/IP 五层模型，这里粘一下之前学到一半的 OSI 七层模型。</p>
 <h4 id="物理层"><a href="#物理层" class="headerlink" title="物理层"></a>物理层</h4><h5 id="集线器"><a href="#集线器" class="headerlink" title="集线器"></a>集线器</h5><p>将某个端口接受到的信息转发到其他所有端口，不作任何的过滤。</p>
 <p>MAC 地址是每个机子的物理地址，全球唯一且不可随意修改。</p>
-<p><img src="/images/ics-notes/image-20251216103632853.png" alt="image-20251216103632853" style="zoom: 33%;" /></p>
+<p><img width="1262" height="705" loading="lazy" decoding="async" src="/images/ics-notes/image-20251216103632853.png" alt="image-20251216103632853" style="zoom: 33%;" /></p>
 <h4 id="数据链路层"><a href="#数据链路层" class="headerlink" title="数据链路层"></a>数据链路层</h4><p>在第二层，<strong>数据包</strong>被称作<strong>帧</strong>。</p>
 <p>MAC 地址被烧录在<strong>网卡</strong>中。</p>
 <h5 id="交换机"><a href="#交换机" class="headerlink" title="交换机"></a>交换机</h5><p>每个设备发包时记录记录源 MAC 和目标 MAC 地址。交换机维护一个 MAC 地址表，有 MAC 地址到端口的映射。交换机收到包之后进行查表，从而将数据包从某个端口发出。</p>
-<p><img src="/images/ics-notes/image-20251216105022777.png" alt="image-20251216105022777" style="zoom: 20%;" /></p>
+<p><img width="2159" height="1203" loading="lazy" decoding="async" src="/images/ics-notes/image-20251216105022777.png" alt="image-20251216105022777" style="zoom: 20%;" /></p>
 <p>交换机在运行过程中会不断学习并建立自身的 MAC 地址表。</p>
 <ul>
 <li>学习：交换机接收到地址 X 发来的数据包，会记录下该 MAC 对应端口。</li>
@@ -1232,14 +1232,14 @@
 <li>如果不在同一子网中，交换机通过<strong>默认网关</strong>（IP 地址）发给<strong>路由器</strong>，路由器通过目标 IP 更改目标 MAC，继续发送给下一个路由器或者发送给交换机。</li>
 </ul>
 <p>其中路由器的<strong>每个端口</strong>都有一个 <strong>MAC 地址</strong>。</p>
-<p><img src="/images/ics-notes/image-20251216112053221.png" alt="image-20251216112053221" style="zoom: 35%;" /></p>
+<p><img width="1269" height="724" loading="lazy" decoding="async" src="/images/ics-notes/image-20251216112053221.png" alt="image-20251216112053221" style="zoom: 35%;" /></p>
 <h5 id="子网掩码"><a href="#子网掩码" class="headerlink" title="子网掩码"></a>子网掩码</h5><p>如何分别不同 IP 在同一子网？</p>
 <p>使用<strong>子网掩码</strong>。IP A 和 IP B 同时对子网掩码 C 进行按位与操作，若结果相同则在同一子网中。于是按 255.255.255.0 子网掩码，上述网络结构中左边三个 IP 构成一个子网（包括路由器对应端口），右边也一样。</p>
 <h5 id="ARP"><a href="#ARP" class="headerlink" title="ARP"></a>ARP</h5><p>默认网关，目标 IP，都仅为一个 IP 地址，如何知道对应 MAC 地址？</p>
 <p><strong>ARP（地址解析协议）</strong>：每台机子都有一个 <strong>ARP 表</strong>，维护 IP 地址到 MAC 地址的映射。发送信息时如果不存在映射，则<strong>广播</strong> ARP 请求。</p>
-<h3 id="C-S-架构"><a href="#C-S-架构" class="headerlink" title="C/S 架构"></a>C/S 架构</h3><p><img src="/images/ics-notes/image-20260824150433862.png" alt="image-20260824150433862" style="zoom:50%;" /></p>
+<h3 id="C-S-架构"><a href="#C-S-架构" class="headerlink" title="C/S 架构"></a>C/S 架构</h3><p><img width="1297" height="831" loading="lazy" decoding="async" src="/images/ics-notes/image-20260824150433862.png" alt="image-20260824150433862" style="zoom:50%;" /></p>
 <p>它的数据流在 Network Layer 上不完全地这样表示：</p>
-<p><img src="/images/ics-notes/image-20260824150534618.png" alt="image-20260824150534618" style="zoom:50%;" /></p>
+<p><img width="1305" height="668" loading="lazy" decoding="async" src="/images/ics-notes/image-20260824150534618.png" alt="image-20260824150534618" style="zoom:50%;" /></p>
 <p>之前我们学过，在 Kernel 中，无论是 Client, Server, 还是 Internet 都通过 Exception event（例如 Interrupt）呼起 Kernel 的 handler 进行处理。</p>
 
     </div>

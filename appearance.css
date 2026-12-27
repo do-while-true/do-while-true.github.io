@@ -165,3 +165,6 @@
 }
 
 
+
+/* Scale intrinsic image dimensions proportionally on narrow screens. */
+.post-body img[width][height] { height: auto; }
