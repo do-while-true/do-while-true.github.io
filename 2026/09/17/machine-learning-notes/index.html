@@ -377,8 +377,8 @@
 </li>
 </ul>
 <p>Example:  $I(y\neq \hat y),(y-y')^2,|y-y'|,\ldots$</p>
-<p><img width="1872" height="906" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819101141591.png" alt="image-20260819101141591" style="zoom:50%;" /></p>
-<h3 id="Definition"><a href="#Definition" class="headerlink" title="Definition"></a>Definition</h3><p><img width="607" height="784" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819101405012.png" alt="image-20260819101405012" style="zoom:50%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/c4b2ec179843cee78a9a7c4e62771fb925b76d3129e7bc95117908666789263a.webp"><img width="1872" height="906" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819101141591.png" alt="image-20260819101141591" style="zoom:50%;" /></picture></p>
+<h3 id="Definition"><a href="#Definition" class="headerlink" title="Definition"></a>Definition</h3><p><picture><source type="image/webp" srcset="/images/webp/28386f680875d4460693168e31be8bc909d2c3065f9ba8f6376479dd4cbd5fbe.webp"><img width="607" height="784" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819101405012.png" alt="image-20260819101405012" style="zoom:50%;" /></picture></p>
 <p>假设有 $d$ 维数据，在每个节点处都选择一个维度数据进行切分。</p>
 <p>Key advantage: Intepretability. </p>
 <p>理解：内部的机制与决策过程透明，用户可以观察决策过程进行微调，但模型过大是否意味着仍然无法在微观上进行调整？</p>
@@ -427,9 +427,9 @@ $$</p>
 <p>Generalized Score: feature $h$ 的好坏，取决于它能<strong>减少多少不确定性</strong>（即信息增益）。</p>
 <p>$Score(h, S) = u(S) - (p_L \cdot u(S_L) + p_R \cdot u(S_R))$</p>
 <h3 id="Issues"><a href="#Issues" class="headerlink" title="Issues"></a>Issues</h3><p><strong>错误</strong>的想法: 任意一个 feature 都不会减少 uncertainty 就 return。</p>
-<p>反例 (also <strong>Underfitting</strong>)：<img width="634" height="580" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819120018807.png" alt="image-20260819120018807" style="zoom:25%;" /></p>
+<p>反例 (also <strong>Underfitting</strong>)：<picture><source type="image/webp" srcset="/images/webp/8f484f39404f7850eb7d542c71ddd317845b2a6a62681da8793c50298eae19cb.webp"><img width="634" height="580" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819120018807.png" alt="image-20260819120018807" style="zoom:25%;" /></picture></p>
 <p><strong>Overfitting</strong>：决策树特别大导致过拟合。</p>
-<p>例子：<img width="1415" height="694" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819120101752.png" alt="image-20260819120101752" style="zoom: 33%;" /></p>
+<p>例子：<picture><source type="image/webp" srcset="/images/webp/5f8deb243fc9284e0dafa7b9ccfe1bc49ed58e202c6e1f889b2c3dd7b1077ab4.webp"><img width="1415" height="694" loading="lazy" decoding="async" src="/images/ml-notes/image-20260819120101752.png" alt="image-20260819120101752" style="zoom: 33%;" /></picture></p>
 <p>所以我们需要在 Underfitting 和 Overfitting 之间找到一个 balance point。</p>
 <h2 id="Limits-of-Learning"><a href="#Limits-of-Learning" class="headerlink" title="Limits of Learning"></a>Limits of Learning</h2><h3 id="Bayes-optimal-classifier"><a href="#Bayes-optimal-classifier" class="headerlink" title="Bayes optimal classifier"></a>Bayes optimal classifier</h3><p>目标是在数据分布 $D$ 下最优化 $L_D(f) = \mathbb{E}_{(x,y)\sim D}[l(y,f(x))]$，在离散的情况下审视该问题，对于一个离散的数据分布，分类器 $f$ 在每种 $x$ 值的所有可能中选取概率最大的那个，能使得 $L_D(f)$ 最小，即预测失败的期望惩罚最小。容易推广到连续的情况。</p>
 <div class="table-container">
@@ -530,7 +530,7 @@ $$</p>
 <h4 id="Variations"><a href="#Variations" class="headerlink" title="Variations"></a>Variations</h4><p>距离加权：邻居可以进行距离加权，设计权重 $w_i \propto \exp(-\beta \cdot d(x, x_i))$ 或 $w_i \propto \frac{1}{1 + d(x, x_i)^\beta}$，利用 $\beta$ 值调整距离权重衰减速度。</p>
 <p>类别概率估计：$\hat{P}(Y=y\vert{}x) = \frac{1}{k} \sum_{i \in N(x)} \mathbb{I}\{y_i = y\}$ 进行置信度计算，不达标时交给人工处理。</p>
 <h3 id="Issues-1"><a href="#Issues-1" class="headerlink" title="Issues"></a>Issues</h3><h4 id="Scaling"><a href="#Scaling" class="headerlink" title="Scaling"></a>Scaling</h4><p>不同的特征由于量纲问题，导致影响程度不一样，所以需要 Feature Standardization 特征标准化</p>
-<h4 id="Interference-from-Irrelevant-Features"><a href="#Interference-from-Irrelevant-Features" class="headerlink" title="Interference from Irrelevant Features"></a>Interference from Irrelevant Features</h4><p><img width="1046" height="630" loading="lazy" decoding="async" src="/images/ml-notes/image-20260827110820930.png" alt="image-20260827110820930" style="zoom:33%;" /></p>
+<h4 id="Interference-from-Irrelevant-Features"><a href="#Interference-from-Irrelevant-Features" class="headerlink" title="Interference from Irrelevant Features"></a>Interference from Irrelevant Features</h4><p><picture><source type="image/webp" srcset="/images/webp/59f7c1e8aeaa1ae3d8bc8642b78b9109d8c3cdc664e6b834d5da7f7486db5f3a.webp"><img width="1046" height="630" loading="lazy" decoding="async" src="/images/ml-notes/image-20260827110820930.png" alt="image-20260827110820930" style="zoom:33%;" /></picture></p>
 <p>在图示数据中，仅靠 $x_1$ 已经可以优秀分类，引入 $x_2$ 这一维无关特征会导致影响。</p>
 <h4 id="Dimension-Volume"><a href="#Dimension-Volume" class="headerlink" title="Dimension Volume"></a>Dimension Volume</h4><p>引入过多维度会使得体积总数指数级增加，导致样本点在绝对意义上比较稀疏。</p>
 <h4 id="Distance-Weirdness"><a href="#Distance-Weirdness" class="headerlink" title="Distance Weirdness"></a>Distance Weirdness</h4><p>在 $D$ 维空间下的半径 $r=1$ 的超球中，大小为 $\epsilon$ 的薄壳体积为 $1-(1-\epsilon)^D$，这意味着当 $D$ 过大时，$\epsilon$ 多小，体积占比依然很大。这意味着如果样本点数量正比于区域的体积，那么很大一部分样本点都会聚集在相近的距离，使得距离度量效果差。</p>
@@ -557,7 +557,7 @@ J = \sum_{n=1}^N \sum_{k=1}^K r_{nk} \Vert{}x_n - \mu_k\Vert{}^2
 $$</p>
 <h3 id="Determine-k"><a href="#Determine-k" class="headerlink" title="Determine k"></a>Determine k</h3><p>如何确定 $k$ 的取值。</p>
 <p><strong>肘部法 (Elbow Method)</strong></p>
-<p><img width="2318" height="1442" loading="lazy" decoding="async" src="/images/ml-notes/image-20261214205620777.png" alt="image-20261214205620777" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/f2276ffe66d5d51332d3afad4bae6555a96d6a1012bb182fa2eff48aa4e487fa.webp"><img width="2318" height="1442" loading="lazy" decoding="async" src="/images/ml-notes/image-20261214205620777.png" alt="image-20261214205620777" style="zoom:33%;" /></picture></p>
 <p>从 $K=3$ 开始，继续增加簇数带来的 WCSS (簇内平方和) 降低幅度明显变小。即找到增加 $K$ 后收益开始明显下降的位置确定为想要的 $K$。</p>
 <h1 id="Linear-Classification-Perceptron"><a href="#Linear-Classification-Perceptron" class="headerlink" title="Linear Classification; Perceptron"></a>Linear Classification; Perceptron</h1><p>线性分类器与感知机。</p>
 <h2 id="Linear-Classification"><a href="#Linear-Classification" class="headerlink" title="Linear Classification"></a>Linear Classification</h2><p>预设一组权重向量 $w$，对于特征向量 $x$，衡量 $w\cdot x$ 的正负，决定结果是 $+1$ 还是 $-1$。例如垃圾邮件判定，对于 free 等次具有正权重，对于 lecture 等学术用词具有负权重。</p>
@@ -607,7 +607,7 @@ $$</p>
 <p>Margin of <strong>dataset</strong> $S$: </p>
 <p>$$
 \operatorname{margin}(S) = \max\limits_{w: \|w\|_2 = 1} \operatorname{margin}(S, w)
-$$<br><img width="411" height="375" loading="lazy" decoding="async" src="/images/ml-notes/image-20260828170213650.png" alt="image-20260828170213650" style="zoom: 50%;" /></p>
+$$<br><picture><source type="image/webp" srcset="/images/webp/9c2a0aaff41fdbc3a3d5b03e752c011baf85438490016a33b521f56745edb83e.webp"><img width="411" height="375" loading="lazy" decoding="async" src="/images/ml-notes/image-20260828170213650.png" alt="image-20260828170213650" style="zoom: 50%;" /></picture></p>
 <p>在几何上相当于，在所有 Separable 的单位法向量 $w$ 中，找到使得《距离超平面的最近样本点距离》最大的那个间隔 $\gamma$（即图中的虚线带宽度）。（hard margin，后面还有 soft margin）</p>
 <h4 id="Perceptron-Convergence-Theorem"><a href="#Perceptron-Convergence-Theorem" class="headerlink" title="Perceptron Convergence Theorem"></a>Perceptron Convergence Theorem</h4><p>Novikoff 1962</p>
 <p>Assume:</p>
@@ -637,7 +637,7 @@ $$<br>即在预测的时候进行加权投票。</p>
 <p>$h(x) = \operatorname{sign}(\langle\overline{w}, x\rangle)$, where $\overline{w} = \frac{1}{T}\sum_t w_t = \frac{1}{\sum_{k=0}^K c^{(k)}} \sum_{k=0}^K c^{(k)} w^{(k)}$ is the averaged predictor。</p>
 <p>等价于使用 $\operatorname{sign}\left(\left\langle \sum_{k=0}^K c^{(k)} w^{(k)}, x \right\rangle\right)$ 进行预测。</p>
 <p>在实现上，由于 $w$ 的维度会特别大，$x$ 的维度会较小，所以在计算时可以用这个 trick：拆贡献，考虑第 $k$ 次错误时的改变量 $yx$，假设在第 $t_k$ 时刻发生，一共有 $T$ 时刻，那么它在最终的 model 中会出现 $(T-t_k)$ 次，其中只需要累加 $-t_kyx$，最终加上 $T\left(\sum yx\right)=T\cdot w_K$ 即可。这样子每次错误只需要遍历 $x$ 非零的维度。</p>
-<p><img width="1116" height="904" loading="lazy" decoding="async" src="/images/ml-notes/image-20260831153101347.png" alt="image-20260831153101347" style="zoom: 50%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/651affd047dcd6a7deb281c903b2b00e7cea828859d0a6424b0d3d4784bfece4.webp"><img width="1116" height="904" loading="lazy" decoding="async" src="/images/ml-notes/image-20260831153101347.png" alt="image-20260831153101347" style="zoom: 50%;" /></picture></p>
 <h4 id="Nonlinear-Feature"><a href="#Nonlinear-Feature" class="headerlink" title="Nonlinear Feature"></a>Nonlinear Feature</h4><p>同理，这里只是对 parameter 线性，也可以将实际 feature 作非线性组合加入到 parameter 中，例如 $x_1x_2,z^2$ 等。</p>
 <p>在低维情况不可分时，可以通过这种方式把所有点映射到高维，然后转化成 linear classification 问题。例如在二维平面中用椭圆进行二分类，就可以引入 $x^2,xy,y^2$ 二次项。</p>
 <h1 id="Practical-Considerations"><a href="#Practical-Considerations" class="headerlink" title="Practical Considerations"></a>Practical Considerations</h1><h2 id="The-role-of-features-in-supervised-learning"><a href="#The-role-of-features-in-supervised-learning" class="headerlink" title="The role of features in supervised learning"></a>The role of features in supervised learning</h2><p>Irrelevant Features: 不相关的特征。</p>
@@ -693,19 +693,19 @@ $$<br>即在预测的时候进行加权投票。</p>
 <h3 id="ROC-Curve"><a href="#ROC-Curve" class="headerlink" title="ROC Curve"></a><strong>ROC Curve</strong></h3><p>在二分类中，先计算一个实数分值 $c(x)$，再通过阈值 $t$ 截断来做硬判决：$h_t(x) = +1$ 当且仅当 $c(x) &gt; t$。</p>
 <p>比方说对于 Perceptron 可以选取到超平面的有符号距离；对于 Decision Tree 可以选取 example 最终落入的叶子中，正向 training example 的出现频率。</p>
 <p>将样本按 $c(x)$ 降序排列后，每次遇到一个样本，对应修改 TPR 和 FPR 然后绘制点。得到 ROC Curve。</p>
-<p><img width="1696" height="1022" loading="lazy" decoding="async" src="/images/ml-notes/image-20260917105914950.png" alt="image-20260917105914950" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/7147bb08f4e51635cb00c85721f188eaa22b3f11a87f0aaf596bb001d9a8bd0d.webp"><img width="1696" height="1022" loading="lazy" decoding="async" src="/images/ml-notes/image-20260917105914950.png" alt="image-20260917105914950" style="zoom:33%;" /></picture></p>
 <p>一个衡量模型强弱指标的参数：AUC，计算 ROC 曲线下的几何积分面积。<br>$$
 \text{AUC}(c) = \frac{\sum_{x_- \in S_-} \sum_{x_+ \in S_+} \mathbb{I}(c(x_+) &gt; c(x_-))}{N_- \cdot N_+}
 $$<br>该计算公式等价于在横轴上作积分。</p>
 <h3 id="PR-Curve"><a href="#PR-Curve" class="headerlink" title="PR Curve"></a>PR Curve</h3><p>如果对样本误报 FP 特别敏感，可以考虑用 PR Curve。</p>
 <p>横轴为 Recall (TPR)，纵轴为 Precision。理想目标点位于右上角 $(1.0, 1.0)$</p>
-<p><img width="1290" height="1096" loading="lazy" decoding="async" src="/images/ml-notes/image-20260917112443250.png" alt="image-20260917112443250" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/1cdbf89cba17a8c97672943d97ecc742b967ce56fb598b109afe67b52ceb1f98.webp"><img width="1290" height="1096" loading="lazy" decoding="async" src="/images/ml-notes/image-20260917112443250.png" alt="image-20260917112443250" style="zoom:33%;" /></picture></p>
 <p>也不一定必须用其中某一项，可以作组合，例如 $F_1 = \frac{2}{\text{recall}^{-1} + \text{precision}^{-1}}$，这里选取调和平均数是因为均值不等式中它最接近两者的 $\min$，能够更好给出短板的惩罚。</p>
 <h2 id="Model-Evaluation-amp-Comparison"><a href="#Model-Evaluation-amp-Comparison" class="headerlink" title="Model Evaluation &amp; Comparison"></a>Model Evaluation &amp; Comparison</h2><h3 id="Confidence-Intervals-CIs"><a href="#Confidence-Intervals-CIs" class="headerlink" title="Confidence Intervals (CIs)"></a>Confidence Intervals (CIs)</h3><p>为了找到一个客观存在的真实数据 $\theta$（例如 model accuracy）。</p>
 <p>给定样本 $X_1, \dots, X_n$ 和置信水平 $1-\alpha$（如 $\alpha=0.05 \implies 95\%$），找到由样本决定的随机区间 $(a(X), b(X))$，使得 $P(\theta \in (a(X), b(X))) \ge 1-\alpha$。</p>
 <p>例如图中例子，为了预测均值 $\mu$，在 20 次样本种，$[a,b]$ 是对应组的线段。那么蓝色的是预测正确，红色的是预测错误，置信水平 $P(\mu\geq (a(X),b(X))=\frac{14}{20}=70\%$。</p>
 <p>注意，并<strong>不是</strong> $\theta$ 落在 $[a(X),b(X)]$ 中的概率是 $1-\alpha$，而是对于随机的取样 $X$，计算得到的区间 $[a(X),b(X)]$ 覆盖 $\theta$ 的概率至少为 $1-\alpha$。</p>
-<p><img width="1102" height="1072" loading="lazy" decoding="async" src="/images/ml-notes/image-20260922141313340.png" alt="image-20260922141313340" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/6b94597908081ba43f690220148920164f88ff83f14ec88a6ed026c91dbde73b.webp"><img width="1102" height="1072" loading="lazy" decoding="async" src="/images/ml-notes/image-20260922141313340.png" alt="image-20260922141313340" style="zoom:33%;" /></picture></p>
 <p>置信区间可以量化对 $\theta$ 的<strong>不确定性</strong>（置信区间越宽，不确定性越大）。</p>
 <h3 id="CI-for-mean-known-variance"><a href="#CI-for-mean-known-variance" class="headerlink" title="CI for mean, known variance"></a>CI for mean, known variance</h3><p>问题：要预测均值，在已知方差下进行均值置信区间的推导。</p>
 <p>前置知识：由中心极限定理，任意 i.i.d. 的分布在样本量 $n\to \infty$ 时，$\sum\limits_{i=1}^n X_i$ 为正态分布 $N(n\mu,n\sigma^2)$。</p>
@@ -772,7 +772,7 @@ $$<br>其中 $L(w)$ 是训练误差，$R(w)$ 是正则项，$\lambda\geq0$ 控�
 <p><strong>LASSO（L1 正则化）：</strong></p>
 <p>$J(w)=\frac12\|Xw-y\|^2+ \lambda\|w\|_1$</p>
 <p>相比 L2，L1 正则化的优点是，能够把一些权重直接压成零。这意味着它不仅可以抑制过拟合，还能自动进行特征选择（Feature Selection）。</p>
-<p><img width="2837" height="1236" loading="lazy" decoding="async" src="/images/ml-notes/image-20261226200359007.png" alt="image-20261226200359007"></p>
+<p><picture><source type="image/webp" srcset="/images/webp/4be42edabadf0f0c5c0ec429969a0d6bb9f5af962e3007069e49b8ba66a7cbc2.webp"><img width="2837" height="1236" loading="lazy" decoding="async" src="/images/ml-notes/image-20261226200359007.png" alt="image-20261226200359007"></picture></p>
 <p>将无限制优化问题，利用拉格朗日乘子，转成有限制优化问题。在转化后的问题中，从去除掉限制的最优解（椭圆中点），不断降低误差，直到某一条等高线第一次接触可行域，即找到有限制优化问题的最优解。</p>
 <p>此时观察，对于 L1 约束区域，有尖角，第一次碰到的解容易落在坐标轴上；对于 L2 约束区域的解，不容易落在坐标轴上。所以 L1SSO 可以支持特征选择。</p>
 <p>TBD: Bias–Variance Tradeoff</p>
@@ -820,7 +820,7 @@ $$</p>
 <h3 id="Mercer’s-theorem"><a href="#Mercer’s-theorem" class="headerlink" title="Mercer’s theorem"></a>Mercer’s theorem</h3><h2 id="PCA-降维"><a href="#PCA-降维" class="headerlink" title="PCA 降维"></a>PCA 降维</h2><h3 id="特征值分解（EVD）"><a href="#特征值分解（EVD）" class="headerlink" title="特征值分解（EVD）"></a>特征值分解（EVD）</h3><p>维度过多，可能有些维度是 redundant 冗余的 ，有些维度是 noisy 噪声。所以在处理高维数据的时候，会想到将它降维处理。</p>
 <p>首先，对于 noisy 维度，我们需要衡量一个维度的信息是否重要，此时可以用 Variance 刻画。为了尝试组合不同的维度，可以用 Covariance 刻画维度之间的相关程度。</p>
 <p>有的信息是多个维度组合后的结果（例如二维平面中的一条斜线），想要把这个信息压到一维，就需要利用坐标基变换，将坐标系进行旋转。例如，在下面的例子中，旋转坐标系后就可以忽略掉 $z_2$，只保留 Variance 更大的 $z_1$ .</p>
-<p><img width="1890" height="802" loading="lazy" decoding="async" src="/images/ml-notes/image-20261210130829222.png" alt="image-20261210130829222" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/b57661cce7aedc3562b60095abad35d862200d3f958688221f04e2da66a28f8a.webp"><img width="1890" height="802" loading="lazy" decoding="async" src="/images/ml-notes/image-20261210130829222.png" alt="image-20261210130829222" style="zoom:33%;" /></picture></p>
 <p>在这里，由于是给定的样本，所以在计算方差和协方差时，需要用样本的无偏方差估计，即：<br>$$
 \text{Var}(X_a) = \frac{\sum_{i=1}^{n}(X_a^{(i)} - \overline{X_a})^2}{n-1}\\
 \text{Cov}(X_a, X_b) = \frac{\sum_{i=1}^{n}(X_a^{(i)} - \overline{X_a})(X_b^{(i)} - \overline{X_b})}{n-1}
@@ -843,10 +843,10 @@ $$<br>对实对称矩阵 $C_X$ 进行相似对角化，即存在正交阵 $V$ �
 <p>$X^T X = (V S U^T)(U S V^T) = V S^2 V^T$，利用 $U^T U = I$ .</p>
 <p>因此：$C_X = \frac{1}{n-1} X^T X = V \left(\frac{S^2}{n-1}\right) V^T$，即有 $\lambda_i=\frac{{s_i}^2}{n-1}$ ，这里证明了直接对 $X$ 作 EVD 和对 $C_X=\frac{1}{n-1}XX^T$ SVD 是等价的。</p>
 <p>所以不用显示地算 $C_X$，只需要对 $X$ 进行 SVD 分解即可完成 PCA 降维。</p>
-<h1 id="Neural-Network"><a href="#Neural-Network" class="headerlink" title="Neural Network"></a>Neural Network</h1><h3 id="Representation"><a href="#Representation" class="headerlink" title="Representation"></a>Representation</h3><p><img width="1704" height="810" loading="lazy" decoding="async" src="/images/ml-notes/image-20261214205107618.png" alt="image-20261214205107618" style="zoom:33%;" /></p>
+<h1 id="Neural-Network"><a href="#Neural-Network" class="headerlink" title="Neural Network"></a>Neural Network</h1><h3 id="Representation"><a href="#Representation" class="headerlink" title="Representation"></a>Representation</h3><p><picture><source type="image/webp" srcset="/images/webp/0c71e71b2c4ea22a4a79375935d6fd19d8a118ae353547fd8abda68e6c96f998.webp"><img width="1704" height="810" loading="lazy" decoding="async" src="/images/ml-notes/image-20261214205107618.png" alt="image-20261214205107618" style="zoom:33%;" /></picture></p>
 <p>每个神经元都是输入向量 $x$，其中 $x_0$  隐藏的常数偏置项，先和权重函数 $\theta$ 作点乘，再经过激活函数 $g$ 得到输出。在上图中激活函数 $g$ 为 sigmoid 函数。即 $h_\theta(x) = g(\theta^T x) = \frac{1}{1 + e^{-\theta^T x}}$，其中 $\theta$ 是这个神经元的参数。</p>
 <p>将神经元分层连接就得到了神经网络，如下图所示。</p>
-<p><img width="1124" height="594" loading="lazy" decoding="async" src="/images/ml-notes/image-20261214205452833.png" alt="image-20261214205452833" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/fa2ff36ed57cb22a66feceb139f8020c1ee44fa9d24d53c6faf6d07e68f4a5af.webp"><img width="1124" height="594" loading="lazy" decoding="async" src="/images/ml-notes/image-20261214205452833.png" alt="image-20261214205452833" style="zoom:33%;" /></picture></p>
 <ul>
 <li><p>第 $j$ 层第 $i$ 个单元的输出值 $a_i^{(j)}$；其中 $a_0^{(j)} = 1$ 为第 $j$ 层的偏置单元；</p>
 </li>
@@ -950,7 +950,7 @@ $$</p>
 <p>式 $(1)$ 与式 $(2)$ 即为反向传播的递推公式。</p>
 <h4 id="初始化"><a href="#初始化" class="headerlink" title="初始化"></a>初始化</h4><p>所有权重不能初始化为 $0$，会导致同一隐藏层激活值相同，梯度下降时的修改量也相同，整个隐藏层退化为 1 个神经元。正确的做法为，初始化为接近零的随机值。</p>
 <p>学习率 $\alpha$ 设置：如果 $\alpha$ 过大，会导致步长迈得太大跨过最小值点，Cost 发生震荡或发散；如果 $\alpha$ 过小，更新幅度小，Cost 不能快速迭代减少。</p>
-<h2 id="How-to-Train-a-Neural-Network"><a href="#How-to-Train-a-Neural-Network" class="headerlink" title="How to Train a Neural Network"></a>How to Train a Neural Network</h2><h3 id="定位问题"><a href="#定位问题" class="headerlink" title="定位问题"></a>定位问题</h3><p><img width="1402" height="1098" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215161956900.png" alt="image-20261215161956900" style="zoom:33%;" /></p>
+<h2 id="How-to-Train-a-Neural-Network"><a href="#How-to-Train-a-Neural-Network" class="headerlink" title="How to Train a Neural Network"></a>How to Train a Neural Network</h2><h3 id="定位问题"><a href="#定位问题" class="headerlink" title="定位问题"></a>定位问题</h3><p><picture><source type="image/webp" srcset="/images/webp/737d66fb65183a51cf76e59d01a223b210022370f61a76bcbc87ad63b99b627a.webp"><img width="1402" height="1098" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215161956900.png" alt="image-20261215161956900" style="zoom:33%;" /></picture></p>
 <p><strong>一、训练损失（Training Loss）大</strong></p>
 <ul>
 <li>模型偏差（Model Bias）：模型太简单，学不会（海里没针）$\rightarrow$ 加特征、加深/加宽网络。</li>
@@ -969,13 +969,13 @@ $$</p>
 </ul>
 <h3 id="Batch"><a href="#Batch" class="headerlink" title="Batch"></a>Batch</h3><p>不用全部 $N$ 个样本算梯度，而是将其切分为若干大小为 $B$ 的 <strong>batch</strong>。每次仅在一个 batch 上梯度下降，实际修改量为 $B$ 个修改量的平均值。</p>
 <p>遍历完所有 batch 称为 1 个 <strong>Epoch</strong>，且每个 Epoch 结束后 Shuffle 并重新划分 batch。</p>
-<h3 id="Momentum"><a href="#Momentum" class="headerlink" title="Momentum"></a>Momentum</h3><p><img width="1500" height="1068" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215175224107.png" alt="image-20261215175224107" style="zoom:25%;" /></p>
+<h3 id="Momentum"><a href="#Momentum" class="headerlink" title="Momentum"></a>Momentum</h3><p><picture><source type="image/webp" srcset="/images/webp/69fef6ab5ff2ae5498fd4f5ae6c60f5331225fdf0c64c6dbfca875e07cd64c79.webp"><img width="1500" height="1068" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215175224107.png" alt="image-20261215175224107" style="zoom:25%;" /></picture></p>
 <p>每次按照梯度更新，可能会让解落在某个局部最优解中出不去。例如上图。</p>
 <p>所以可以让小球滚动的过程中具有逐渐衰减的动量（Momentum），让前面的梯度对现在有影响。</p>
 <p>初始化移动量 $m^0 = 0$，每次按比例衰减，再加上现在的梯度，得到现在的移动量。每一步走移动量 $m^i$ 就得到了 $t$ 时刻走到的点 $\theta^t$ .<br>$$
 m^{t+1} = \lambda m^t - \eta g^t, \quad \theta^{t+1} = \theta^t + m^{t+1}
 $$</p>
-<h3 id="Adaptive-Learning-Rate"><a href="#Adaptive-Learning-Rate" class="headerlink" title="Adaptive Learning Rate"></a>Adaptive Learning Rate</h3><p><img width="1512" height="1056" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215175714931.png" alt="image-20261215175714931" style="zoom:25%;" /></p>
+<h3 id="Adaptive-Learning-Rate"><a href="#Adaptive-Learning-Rate" class="headerlink" title="Adaptive Learning Rate"></a>Adaptive Learning Rate</h3><p><picture><source type="image/webp" srcset="/images/webp/f8fa05f8f81500890e25fc622f2b4d45860d8913cb49a3f37e41b0741cd02114.webp"><img width="1512" height="1056" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215175714931.png" alt="image-20261215175714931" style="zoom:25%;" /></picture></p>
 <p>在这个问题中，一方面单参数在山谷震荡时 gradient 大但 loss 降不下，需要合理下降 learning rate；另一方面不同参数的梯度数值尺度差异极大，导致全局统一的学习率 $\eta$ 无法兼顾。</p>
 <p>为此，我们需要为每个参数引入各自的有效学习率，使其既能根据历史梯度自动衰减，又能消除不同参数间梯度数值尺度的差异。 </p>
 <p>对于第 $i$ 个参数在 $t$ 时刻的更新，引入缩放系数 $\sigma_i^t$，使其有效学习率为 $\hat{\alpha}_i^t=\frac{\eta}{\sigma_i^t}$，则参数更新公式为 $\theta_i^{t+1} = \theta_i^t - \frac{\eta}{\sigma_i^t}g_i^t$</p>
@@ -1022,7 +1022,7 @@ $$</p>
 <li><strong>Stuff（不可数背景材质）</strong>：无法区分独立个体的区域，如天空、草地、水面、树林。</li>
 </ul>
 <p>例如在 Semantic Segmentation 中，可以对 Things 和 Stuff 识别，而 Objecti Detection 和 Instance Segmentation 仅识别 things。</p>
-<p><img width="2366" height="1058" loading="lazy" decoding="async" src="/images/ml-notes/image-20261218200007428.png" alt="image-20261218200007428" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/e678b44b09e667fe557eea163170bd30344c1bcfa5c18310572d33f76175cdce.webp"><img width="2366" height="1058" loading="lazy" decoding="async" src="/images/ml-notes/image-20261218200007428.png" alt="image-20261218200007428" style="zoom:33%;" /></picture></p>
 <h2 id="Object-Detection-R-CNN"><a href="#Object-Detection-R-CNN" class="headerlink" title="Object Detection: R-CNN"></a>Object Detection: R-CNN</h2><h3 id="R-CNN-and-Region-Proposals"><a href="#R-CNN-and-Region-Proposals" class="headerlink" title="R-CNN and Region Proposals"></a>R-CNN and Region Proposals</h3><p>算法的思想：通过启发式算法（selective search），找出一些可能分辨出 object 的方框（Region Proposals），对这些框起来的区域会经过上面的识别网络，得到 object 的识别与定位。</p>
 <p>在上图中，提取 $4096\times 1$ 的特征向量的网络是已经预训练好的，所以在我们的做特定 task（例如：分别一只猫并且把轮廓确认出来）的时候，只会对后半部分的 CNN 进行迭代更新，而不修改前面预训练好的模型参数。</p>
 <p>这整个可以叫作一个 CNN（同时也是下张图片示意中的 CNN）。</p>
@@ -1056,7 +1056,7 @@ $$<br>候选框 $P=(p_x,p_y,p_w,p_h)$，$(p_x,p_y)$ 是中心点坐标，$p_w,p_
 L(p) = L_{\text{cls}}(\hat{c}, c^*) + \lambda \cdot \mathbb{I}[c^* \neq \text{bg}] \cdot L_{\text{reg}}(t, t^*)
 $$<br><strong>分类损失</strong> $L_{\text{cls}}$（Softmax / 交叉熵）：正样本和背景样本<strong>都要算</strong>，用来教网络分辨这是猫、狗，还是背景。</p>
 <p><strong>回归损失</strong> $L_{\text{reg}}$（L2 Loss 或 Smooth L1 Loss）：只有<strong>正样本</strong>才算，bacground 不存在真实物体，不会产生回归损失。</p>
-<h3 id="Fast-R-CNN"><a href="#Fast-R-CNN" class="headerlink" title="Fast R-CNN"></a>Fast R-CNN</h3><p><img width="2260" height="1236" loading="lazy" decoding="async" src="/images/ml-notes/image-20261218212332973.png" alt="image-20261218212332973" style="zoom: 25%;" /></p>
+<h3 id="Fast-R-CNN"><a href="#Fast-R-CNN" class="headerlink" title="Fast R-CNN"></a>Fast R-CNN</h3><p><picture><source type="image/webp" srcset="/images/webp/6728cc824963b7f9d4673d29c8320a57a49a5fc2aa7fc81bc125c95562f289cb.webp"><img width="2260" height="1236" loading="lazy" decoding="async" src="/images/ml-notes/image-20261218212332973.png" alt="image-20261218212332973" style="zoom: 25%;" /></picture></p>
 <p>现在有个问题，对 2000 个 Proposal 都 CNN 一遍会很慢，其中很多候选框是相互重叠的，卷积与池化计算了很多重复部分。直接先对原图作卷积与池化 (wrap)，后面 Flatten + 全连接层。</p>
 <p>正确性：因为卷积和池化之后，特征还在对应的位置（左上角的信息还在左上角），所以可以同样定位到框，然后作一步 Crop + Resize features，再接入同样的 Flatten + 全连接层。</p>
 <p>速度：单张大图片的卷积，远快于 2000 个小区域的卷积。</p>
@@ -1065,7 +1065,7 @@ $$<br><strong>分类损失</strong> $L_{\text{cls}}$（Softmax / 交叉熵）：
 <p><strong>Fast R-CNN：</strong></p>
 <p>原始图像 $\to$ 卷积与池化 $\to$ Crop + Resize $\to$ Flatten + 全连接层 $\to$ 分类与边界框回归</p>
 <p>Crop + Resize 被称作 RoI Pooling 层。</p>
-<h2 id="Semantic-Segmentation"><a href="#Semantic-Segmentation" class="headerlink" title="Semantic Segmentation"></a>Semantic Segmentation</h2><p><img width="2940" height="1146" loading="lazy" decoding="async" src="/images/ml-notes/image-20261117105108067.png" alt="image-20261117105108067" style="zoom:50%;" /></p>
+<h2 id="Semantic-Segmentation"><a href="#Semantic-Segmentation" class="headerlink" title="Semantic Segmentation"></a>Semantic Segmentation</h2><p><picture><source type="image/webp" srcset="/images/webp/bd6060c8fe789cd40e36e0b7c9bde95725bb9ef3bbf072cb1c3156a4b5e38884.webp"><img width="2940" height="1146" loading="lazy" decoding="async" src="/images/ml-notes/image-20261117105108067.png" alt="image-20261117105108067" style="zoom:50%;" /></picture></p>
 <p>语义分割需要给图像中的每一个像素分配一个类别标签，从而把每个 instance 的具体 pixels 给染色出来</p>
 <p>直接做卷积神经网络的一个问题是，Receptive Field（感受野）是随卷积矩阵大小线性增长的，这样子，对一个像素去分辨类别的时候，只能看到这个像素周围的像素，不能从全貌上辨别类别。</p>
 <p>解决方法：</p>
@@ -1074,7 +1074,7 @@ $$<br><strong>分类损失</strong> $L_{\text{cls}}$（Softmax / 交叉熵）：
 <li>上采样，插值（Interpolation）或可学习的转置卷积（Transposed convolution 反卷积），恢复大图片，信息解码。</li>
 </ul>
 <p>之后对每个类别去预测一个 mask 图像，标注出这个类别出现的像素。这个任务同样有对应的预测网络和 loss。</p>
-<p><img width="2196" height="1054" loading="lazy" decoding="async" src="/images/ml-notes/image-20261117110239707.png" alt="image-20261117110239707" style="zoom:50%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/fc376cd5837bad34123d7d878e3b34268ed97e1b0eae2494b788e5f400902f4d.webp"><img width="2196" height="1054" loading="lazy" decoding="async" src="/images/ml-notes/image-20261117110239707.png" alt="image-20261117110239707" style="zoom:50%;" /></picture></p>
 <h2 id="YOLO-v1"><a href="#YOLO-v1" class="headerlink" title="YOLO v1"></a>YOLO v1</h2><h3 id="流程"><a href="#流程" class="headerlink" title="流程"></a>流程</h3><p>分为先找候选框、分类回归两阶段。直接用 CNN 把目标检测做成一个统一的回归问题</p>
 <ol>
 <li>划分：将输入图像划分为 $S \times S$ 个网格；</li>
@@ -1111,21 +1111,21 @@ $$</p>
 <p>假设字典较小，每个词都可以用 one-hot 编码。</p>
 <p>如果用普通的神经网络会有两个问题：1. 输入的序列长度不定；2. 不能很好的 share features</p>
 <p>解决方法：</p>
-<p><img width="2228" height="1252" loading="lazy" decoding="async" src="/images/ml-notes/image-20261117112251717.png" alt="image-20261117112251717" style="zoom:50%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/87a78501092b9d51d9978c4857e812b794b8c708b3708e977e4f9aa847e30ef1.webp"><img width="2228" height="1252" loading="lazy" decoding="async" src="/images/ml-notes/image-20261117112251717.png" alt="image-20261117112251717" style="zoom:50%;" /></picture></p>
 <p>注意这里 $\hat y^{&lt;t&gt;}$ 可以直接由 $a^{&lt;t&gt;}$ 得到，因为 $a^{&lt;t&gt;}$ 已经表达了 $x^{&lt;t&gt;}$ 和 $a^{&lt;t-1&gt;}$</p>
 <p>下图是简化写法，其中 $W_{aa},W_{ax}$ 合并为 $W_a$ 可以加速矩阵计算。</p>
-<p><img width="1734" height="418" loading="lazy" decoding="async" src="/images/ml-notes/image-20261219200932031.png" alt="image-20261219200932031" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/50d008fd54892b5ac78d9042c0950378096e9e4c22af84b516b10ac420dae756.webp"><img width="1734" height="418" loading="lazy" decoding="async" src="/images/ml-notes/image-20261219200932031.png" alt="image-20261219200932031" style="zoom:33%;" /></picture></p>
 <p>在反向传播的过程中，对于 $\mathcal{L}\to \hat y\to a$ 的过程中，不同时刻的梯度是可以并行计算的，但是 $a$ 之间还有反向传播的依赖，关于 $a$ 的反向传播需要串行计算。注意到 $\frac{\partial L_3}{\partial a_1}=\frac{\partial L_3}{\partial a_3}\frac{\partial a_3}{\partial a_2}\frac{\partial a_2}{\partial a_1}=\frac{\partial L_3}{\partial a_3}{W_a}^2$ ，如果更长，会有 ${W_a}^k$，这里当 $k$ 增大时，会发生梯度爆炸（某个数 $&gt;1$ 不断自乘变得特别大）或者梯度消失（某个数 $&lt;1$ 不断自乘变成 $0$）。</p>
 <h3 id="Different-Types-of-RNNs"><a href="#Different-Types-of-RNNs" class="headerlink" title="Different Types of RNNs"></a>Different Types of RNNs</h3><p>当 RNN 的输入输出分别是 many to many, many to one（例如情感判断）, one to many（例如音乐生成），这个时候需要改一下网络，调整输出的 $\hat y$ 在哪里即可。</p>
-<p><img width="2450" height="992" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124101758325.png" alt="image-20261124101758325" style="zoom: 25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/97c2d49f8034299d9bf44360e4650a0d7adb94df333edc5e291cebc774a54260.webp"><img width="2450" height="992" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124101758325.png" alt="image-20261124101758325" style="zoom: 25%;" /></picture></p>
 <h3 id="Speech-recognition"><a href="#Speech-recognition" class="headerlink" title="Speech recognition"></a>Speech recognition</h3><p>展示一下 RNN 如何做 Speech recognition。</p>
 <p>对一个语音，需要支持对每个句子求出它的概率。</p>
 <p>对一个 Training set: large corpus of English text，进行训练：</p>
-<p><img width="2608" height="1226" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124101900852.png" alt="image-20261124101900852" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/1f3c3e705da0f1d353ed3b99e7c07a13d08fedccdd3592be20267b2bf7f43415.webp"><img width="2608" height="1226" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124101900852.png" alt="image-20261124101900852" style="zoom:33%;" /></picture></p>
 <p>由于最终预测的是 $p(\text{Cats average 15 hours of sleep a day})$，所以在预测第二个单词的时候，训练的是条件概率 $p(\text{average}\ |\ \text{cats})$，即前面预测都正确的条件下（注意，这里并不是按照训练得到的正确词，而是这个 training sample 的正确词）。</p>
-<p><img width="2126" height="578" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124102221913.png" alt="image-20261124102221913" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/32c1a23328530fe881ffcf8c5d3cdae6ed3622b87325250b557e019565340496.webp"><img width="2126" height="578" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124102221913.png" alt="image-20261124102221913" style="zoom:33%;" /></picture></p>
 <p>每次输出一个向量，表示在前面预测单词的条件下，下一个单词是什么的条件概率。</p>
-<h1 id="Reinforcement-Learning"><a href="#Reinforcement-Learning" class="headerlink" title="Reinforcement Learning"></a>Reinforcement Learning</h1><h2 id="Reinforcement-Learning-1"><a href="#Reinforcement-Learning-1" class="headerlink" title="Reinforcement Learning"></a>Reinforcement Learning</h2><p><img width="1756" height="556" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124105133519.png" alt="image-20261124105133519" style="zoom:33%;" /></p>
+<h1 id="Reinforcement-Learning"><a href="#Reinforcement-Learning" class="headerlink" title="Reinforcement Learning"></a>Reinforcement Learning</h1><h2 id="Reinforcement-Learning-1"><a href="#Reinforcement-Learning-1" class="headerlink" title="Reinforcement Learning"></a>Reinforcement Learning</h2><p><picture><source type="image/webp" srcset="/images/webp/3d071bb105a7d106f0c09fe684cac84035fb3def1e2f7d7f91df977fca7a842a.webp"><img width="1756" height="556" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124105133519.png" alt="image-20261124105133519" style="zoom:33%;" /></picture></p>
 <p>在强化学习中，对于某个局面，如何决定下一个动作是什么。在 classification 任务中，只需要回答概率最大的预测即可。但是强化学习中，当前的决策会影响后面的局面，另一方面，环境也可能根据当前的选择进行自适应的回答。</p>
 <p>更特殊地，如果石头剪刀布每次都出石头，就会输得很多。所以这个地方要引入随机性，按照概率采样作出行动。</p>
 <p>要素构成：</p>
@@ -1137,13 +1137,13 @@ $$</p>
 </ul>
 <h3 id="Loss-1"><a href="#Loss-1" class="headerlink" title="Loss"></a>Loss</h3><p>actor 完成一局游戏（episode），获得得分（reward / return），需要最大化 reward $R$。</p>
 <p>把状态和动作全部组合起来得到的一个序列称为轨迹（trajectory） $\tau$</p>
-<p><img width="1650" height="1082" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124105948412.png" alt="image-20261124105948412" style="zoom: 25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/8b186547a82b818eb3db81fc93ea74b54f71fe25358165db3b1b5d49f01cc7ba.webp"><img width="1650" height="1082" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124105948412.png" alt="image-20261124105948412" style="zoom: 25%;" /></picture></p>
 <p>如果 Environment 和 Reward 都可以用 network 描述，那么整个任务可以 gradient decent，问题在于 Environment （Reward 通常与其绑定）通常难以建模，并且带有一定随机性，是一个黑盒。</p>
 <h3 id="Policy-Gradient"><a href="#Policy-Gradient" class="headerlink" title="Policy Gradient"></a>Policy Gradient</h3><p>在训练数据中，如果可以对每个状态下的决策 $\{s_i,a_i\}$ 进行打分 $A$，其中正分表示建议这样做，负分表示不建议这样做。其中 $e_n$表示有没有做这个动作 $1/0$ 和实际输出的概率分布 $p_n$ 的交叉熵。</p>
 <p>那么就可以这样建立一个优化目标，对其作梯度下降即可：</p>
-<p><img width="682" height="900" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124110648044.png" alt="image-20261124110648044" style="zoom: 33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/a4f1ebfb57a3534739e543a41ec58fd35e31b40d02b1256a11e331b701b33433.webp"><img width="682" height="900" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124110648044.png" alt="image-20261124110648044" style="zoom: 33%;" /></picture></p>
 <p>问题在于，如何得到这样的训练数据。可以让 actor 自己按照之前的策略随机玩，根据获得的数据变成自己的训练数据，而打分 $A$ 就是这一步的 reward $r$ .</p>
-<p><img width="1572" height="698" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124111038328.png" alt="image-20261124111038328" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/89e417de4dc9ba155b8081a4130f4bffde393897652579172bc95e85291deecd.webp"><img width="1572" height="698" loading="lazy" decoding="async" src="/images/ml-notes/image-20261124111038328.png" alt="image-20261124111038328" style="zoom:33%;" /></picture></p>
 <ol>
 <li><p>Reward Delay: 这样的贡献价值会有短视的问题，当前的动作可能没有 reward，但是会对后面的 reward 有很大影响。（例如，当前不动，后面 fire 就会有很高的得分，也就是当前不动是比较好的策略）</p>
 <p>所以令 $A_i$ 为 $r_i$ 的后缀和作为贡献：$A_i=r_i+r_{i+1}+r_{i+2}+\ldots+r_n$ .</p>
@@ -1186,19 +1186,19 @@ $$</p>
 <p>蒙特卡罗：$\operatorname{Var}(Y_{\mathrm{MC}})$ 通常更大，训练目标：$Y_{\mathrm{MC}}=G_t$，无偏。</p>
 <p>时序差分：$\operatorname{Var}(Y_{\mathrm{TD}})$ 通常更小，训练目标：$Y_{\mathrm{TD}}=r_t+\gamma V_\theta(s_{t+1})$，有偏，因为 $V_\theta(s_{t+1})$ 这部分是预测的，不是真实的。</p>
 <p>在下图这个例子中，能够更加直观看出两种打分的差别，假设网络已经训练好，完全拟合优化目标，那么 MC 和 TD 的 $V^\theta(s_a)$ 是不一样的。</p>
-<p><img width="2248" height="1310" loading="lazy" decoding="async" src="/images/ml-notes/image-20261219230918606.png" alt="image-20261219230918606" style="zoom: 25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/004ed5fc7ae97826a4a7a0892793b3cb547d6bb9a891c2e3db2888bc577b4cc2.webp"><img width="2248" height="1310" loading="lazy" decoding="async" src="/images/ml-notes/image-20261219230918606.png" alt="image-20261219230918606" style="zoom: 25%;" /></picture></p>
 <h3 id="Advantage-Actor-Critic"><a href="#Advantage-Actor-Critic" class="headerlink" title="Advantage Actor-Critic"></a>Advantage Actor-Critic</h3><p>如果采用 $A_t = G'_t - V^\theta(s_t)$ 作为打分，其中 $G'_t$ 是采取动作 $a_t$ 后实际采样得到的回报。</p>
 <p>由于环境的回馈也可能是随机的，所以 $G'_t$ 的噪声会很大。不如直接利用这一步的期望值替代，即采用：$A_t = r_t + V^\theta(s_{t+1}) - V^\theta(s_t)$ 作为打分。</p>
 <p>工程技巧：Parameter Sharing，Actor 和 Critic 可以共用提取特征的 network，后续分出一个 network 作为 Actor，一个 network 作为 Critic .</p>
 <h2 id="Q-Learning"><a href="#Q-Learning" class="headerlink" title="Q-Learning"></a>Q-Learning</h2><p>在上一节中，引入了评估状态好坏的状态价值函数 $V^\theta(s)$，这里引入<strong>状态-动作价值函数</strong> <strong>$Q^\theta(s, a)$</strong>，表示在状态 $s$ 下采取动作 $a$ 后，继续遵循策略 $\theta$ 所能获得的期望累积奖励。</p>
-<p><img width="2122" height="1266" loading="lazy" decoding="async" src="/images/ml-notes/image-20261220151004435.png" alt="image-20261220151004435" style="zoom:25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/d6fc3fbce333e1ef761c9dd5a7e91a30d182345431f87313028865e7a07b9eec.webp"><img width="2122" height="1266" loading="lazy" decoding="async" src="/images/ml-notes/image-20261220151004435.png" alt="image-20261220151004435" style="zoom:25%;" /></picture></p>
 <p>在这个学习框架下，策略 $\theta$ 和环境交互，利用 TD 或者 MC 方法学习到 $Q^\theta(s,a)$，然后找到更优的新策略 $\theta'$，再进行下一轮迭代更新。</p>
 <h4 id="Select-theta-prime"><a href="#Select-theta-prime" class="headerlink" title="Select $\theta^{\prime}$"></a><strong>Select</strong> $\theta^{\prime}$</h4><p>在这里，我们的定义新策略 $\theta'$ 是：<br>$$
 \theta'(s) = \arg\max_a Q^\theta(s, a)
 $$<br>由于是 $\arg\max$，所以只适用于离散的 $a$，否则需要进行连续函数最优化问题。</p>
 <p>结论：对于任意的局面 $s$，均有 $V^{\theta'}(s) \ge V^\theta(s)$，即新策略 $\theta'$ 一定比策略 $\theta$ 优秀。</p>
 <p>证明：</p>
-<p><img width="2172" height="1364" loading="lazy" decoding="async" src="/images/ml-notes/image-20261220151340448.png" alt="image-20261220151340448" style="zoom: 25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/370528bb156fd7fab7f1c6042ecfb31b0b8ee55f8dd98ce39b4f236a4a984d75.webp"><img width="2172" height="1364" loading="lazy" decoding="async" src="/images/ml-notes/image-20261220151340448.png" alt="image-20261220151340448" style="zoom: 25%;" /></picture></p>
 <h4 id="Training-Q"><a href="#Training-Q" class="headerlink" title="Training $Q$"></a>Training $Q$</h4><p>在 Q-Learning 中，要学习得到的 $Q^*$ 要满足<br>$$
 Q^*(s, a) = \mathbb{E}\left[r + \gamma \max_{a'} Q^*(s', a') \mid s, a\right]
 $$<br>使用参数为 $w$ 的神经网络 $Q_w$ 去逼近 $Q^*$ 时，将其转化为回归问题：使用 TD，预测 $Q_w(s_t, a_t)$，Target 为 $y_t = r_t + \gamma \max_{a'} Q_w(s_{t+1}, a')$，作 L2 Loss：$L(w) = \frac{1}{2}\left[y_t - Q_w(s_t, a_t)\right]^2$。</p>
@@ -1236,11 +1236,11 @@ $$<br>使用参数为 $w$ 的神经网络 $Q_w$ 去逼近 $Q^*$ 时，将其转�
 <li><p>循环执行上述步骤，最终同时输出学到的奖励函数和最优策略。</p>
 </li>
 </ol>
-<h2 id="Transformer"><a href="#Transformer" class="headerlink" title="Transformer"></a>Transformer</h2><h3 id="Self-Attention"><a href="#Self-Attention" class="headerlink" title="Self-Attention"></a>Self-Attention</h3><p><img width="690" height="1012" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215101342867.png" alt="image-20261215101342867" style="zoom:25%;" /></p>
+<h2 id="Transformer"><a href="#Transformer" class="headerlink" title="Transformer"></a>Transformer</h2><h3 id="Self-Attention"><a href="#Self-Attention" class="headerlink" title="Self-Attention"></a>Self-Attention</h3><p><picture><source type="image/webp" srcset="/images/webp/173e08a70cf80956c30dc51f055cc334bec1cde57f11bdc4ccad8df18ded4f3f.webp"><img width="690" height="1012" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215101342867.png" alt="image-20261215101342867" style="zoom:25%;" /></picture></p>
 <p>首先，计算两个向量的相关性，由于需要提取信息，不能直接用原来的向量，否则会有极大的相关性。所以先各自乘 $W^q,W^k$ 得到 $q,k$，两个向量在高维空间中的 cos 值可以描述它们之间的距离，所以计算 $q\cdot k$ 得到 attention .</p>
-<p><img width="1864" height="1382" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215101317387.png" alt="image-20261215101317387" style="zoom: 25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/426172e3834ab7a877f080bdafe69325964617f4546b3643661c8a08c37eae4f.webp"><img width="1864" height="1382" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215101317387.png" alt="image-20261215101317387" style="zoom: 25%;" /></picture></p>
 <p>对于每个 $a^i$，作为 query 计算所有 key 与其的 attention $\alpha_{i,j}$，再利用 Softmax 得到归一化后的权重。要按照 $a^i$ 和其它所有 $a^j$ 的相关度，将 $a^j$ 的信息加权和计算。所以还需要另一个 $W^v$ 与 $a_j$ 相乘得到 $v_j$，将 $v_j$ 按权重 $\alpha'_{i,j}$ 求和，得到输出 $b^i$ .</p>
-<p><img width="1522" height="1066" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215102440355.png" alt="image-20261215102440355" style="zoom:25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/24b0aad5121b9ae87d0bdccc572994d0bbdeccca77fdbc8782fcb4edd28e5082.webp"><img width="1522" height="1066" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215102440355.png" alt="image-20261215102440355" style="zoom:25%;" /></picture></p>
 <p>总结一下 Self-Attention 计算过程：</p>
 <ul>
 <li>输入向量构成矩阵 $I$，和 $W^q,W^k,W^v$ 分别相乘得到 $Q,K,V$；</li>
@@ -1255,15 +1255,15 @@ $$<br>使用参数为 $w$ 的神经网络 $Q_w$ 去逼近 $Q^*$ 时，将其转�
 <p>与 RNN 对比：RNN 的一个好处，它的隐状态存储了历史信息，可以看作一种 Memory。1. RNN 不能并行，Self-Attention 可以；2. RNN 提取比较靠前的信息需要一直记住，容易丢失，Self-Attention 不会；3. 给定输入后，RNN 只看前面的信息，Self-Attention 则考虑输入的所有信息。</p>
 <h3 id="Transformer-1"><a href="#Transformer-1" class="headerlink" title="Transformer"></a>Transformer</h3><p>在 Sequence to Sequence 任务中，Input 经过 Encoder 得到一系列向量，再通过 Decoder 得到输出。</p>
 <h4 id="Encoder"><a href="#Encoder" class="headerlink" title="Encoder"></a>Encoder</h4><p>在初始架构中，只会经过一层 Self-Attention 和各自一个 FC 网络，最后会进行正则化和归一化（下图中未画出）</p>
-<p><img width="1646" height="1240" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215111751687.png" alt="image-20261215111751687" style="zoom:25%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/3e3becf4a4f78e23a228d2cf03e9d892c2bc0c942eff6cdaf3a9db0094f4a0af.webp"><img width="1646" height="1240" loading="lazy" decoding="async" src="/images/ml-notes/image-20261215111751687.png" alt="image-20261215111751687" style="zoom:25%;" /></picture></p>
 <p>在 Transformer 的 Encoder 中，加入了残差连接（residual connection），向量 $a$ 经过 self-attention / FC 网络之后得到 $a'$，都会和未经过的 $a$ 作一步加法 $a+a'$，再经过 layer norm 进行正则化和归一化，$x_i\to \frac{x_i-m}{\sigma}$，其中 $m$ 是 mean，$\sigma$ 是 standard deviation  .</p>
-<p><img width="794" height="926" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222095921268.png" alt="image-20261222095921268" style="zoom: 50%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/02725830d763709ab1be37a5c69ffb20ad3dc793585020f0fae53d607e7912a3.webp"><img width="794" height="926" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222095921268.png" alt="image-20261222095921268" style="zoom: 50%;" /></picture></p>
 <p>也有论文证明了，layer norm 放在残差连接之前也是可以的。</p>
 <h4 id="Decoder"><a href="#Decoder" class="headerlink" title="Decoder"></a>Decoder</h4><p>解码器比较常见的称为自回归的（autoregressive）解码器。</p>
 <p>以语音识别为例，和 RNN 一样，最开始要有一个代表开始的特殊符号 <code>&lt;BOS&gt;</code>，也用一个唯一的 one-hot 编码表示。此后Decoder 每次吐出一个向量，softmax 之后表示吐出词表的概率分布。每次 Decoder 输入前面所有词，再猜后面一个词。</p>
-<p><img width="854" height="1034" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222100427768.png" alt="image-20261222100427768" style="zoom: 33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/28e5db4557e45c80907c7a07dcc144ebd0fb7ac7d98aea95fd4263c03933f16d.webp"><img width="854" height="1034" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222100427768.png" alt="image-20261222100427768" style="zoom: 33%;" /></picture></p>
 <p>在 Decoder 中，由于输出一个个出来，所以计算 attention 的时候只能和前面的输出计算 attention，原来的  self-attention 是可以和后面计算的。所以这里只能和前面计算 attention 的层，叫作<strong>掩蔽自注意力（masked self-attention）</strong>。</p>
-<p><img width="952" height="620" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222101643940.png" alt="image-20261222101643940" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/535d1a29f198389a7e338e0864c8759ed8f3a757485167eb2ebe505927338eb5.webp"><img width="952" height="620" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222101643940.png" alt="image-20261222101643940" style="zoom:33%;" /></picture></p>
 <p>在 Decoder 的过程中，有可能会产生错误的答案，例如 “机气学习”，会导致这个 “气” 的错误会传到后面，称作误差传播。这里的更正方法有 Beam Search，还可以专门一个 Rescoring 的模型来打分，或者在训练的时候故意放进去一些可能比较容易出错的组合，让输出错了后面还能正常输出。</p>
 <p><strong>非自回归解码器</strong></p>
 <p>在前面的自回归 Decoder 中，后面的输出需要等前面的输出结束后经过 Decoder 得出。在非自回归 Decoder 中，各个位置的输出独立计算和输出。</p>
@@ -1280,11 +1280,11 @@ $$<br>使用参数为 $w$ 的神经网络 $Q_w$ 去逼近 $Q^*$ 时，将其转�
 </ul>
 <p><strong>Cross Attention</strong></p>
 <p>当然，Decoder 肯定还要输入的信息，所以这个地方直接将 Encoder 的 Key，经过 Decoder 的 Query 喂进来，这部分就是中间 Decoder 框架多的那部分。</p>
-<p><img width="1050" height="641" loading="lazy" decoding="async" src="/images/ml-notes/v2-0f19d2272db70c67890f8c3f8003c217_1440w.png" alt="交叉注意力机制 (Cross-Attention) 详解：从基础到前沿" style="zoom:33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/2a5e7f92664e62a1abae7af7b65607b8e8cf02b3cda2a2339f5b69c4c607c90e.webp"><img width="1050" height="641" loading="lazy" decoding="async" src="/images/ml-notes/v2-0f19d2272db70c67890f8c3f8003c217_1440w.png" alt="交叉注意力机制 (Cross-Attention) 详解：从基础到前沿" style="zoom:33%;" /></picture></p>
 <p><img width="512" height="718" loading="lazy" decoding="async" src="https://pic1.zhimg.com/v2-c585b089598ac32729d7dee53ebea1b0_1440w.jpg" alt="img" style="zoom: 50%;" /></p>
 <h4 id="训练-1"><a href="#训练-1" class="headerlink" title="训练"></a>训练</h4><p>Loss：Decoder 每一步输出的概率分布，和正确答案的 one-hot 的 cross-entropy。</p>
 <p>在这里，Decoder 每次往后传的不应该是模型的输出单词，而是正确答案的单词，和 RNN 训练的时候一样。这个称作 Teacher Forcing .</p>
-<p><img width="2248" height="980" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222105029632.png" alt="image-20261222105029632" style="zoom: 33%;" /></p>
+<p><picture><source type="image/webp" srcset="/images/webp/f81e8db99129ef93ac6f2ec7feac9e3a93203a74c122979b5dc1cf2c82f32615.webp"><img width="2248" height="980" loading="lazy" decoding="async" src="/images/ml-notes/image-20261222105029632.png" alt="image-20261222105029632" style="zoom: 33%;" /></picture></p>
 
     </div>
 
