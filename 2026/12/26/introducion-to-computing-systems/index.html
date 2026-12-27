@@ -341,7 +341,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --></head>
+<!-- hexo injector head_end end --><link rel="stylesheet" href="/math/chtml.css"></head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
   <div class="container use-motion">
@@ -513,7 +513,7 @@
     <div class="post-body" itemprop="articleBody">
 
       
-        <h1 id="Bits-Bytes-and-Integers"><a href="#Bits-Bytes-and-Integers" class="headerlink" title="Bits, Bytes, and Integers"></a>Bits, Bytes, and Integers</h1><p>补码：$-x_{w-1}\cdot 2^{w-1}+\sum\limits_{i=0}^{w-2}x_i\cdot 2^i$，其含义恰好为反码 +1 </p>
+        <h1 id="Bits-Bytes-and-Integers"><a href="#Bits-Bytes-and-Integers" class="headerlink" title="Bits, Bytes, and Integers"></a>Bits, Bytes, and Integers</h1><p>补码：<mjx-container role="math" aria-label="-x_{w-1}\cdot 2^{w-1}+\sum\limits_{i&#x3D;0}^{w-2}x_i\cdot 2^i" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-TeXAtom></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-msup space="3"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-TeXAtom></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2B"></mjx-c></mjx-mo><mjx-munderover space="3"><mjx-over style="padding-bottom: 0.142em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-TeXAtom></mjx-over><mjx-box><mjx-munder><mjx-row><mjx-base style="padding-left: 0.177em;"><mjx-mo class="mjx-sop"><mjx-c class="mjx-c2211 TEX-S1"></mjx-c></mjx-mo></mjx-base></mjx-row><mjx-row><mjx-under style="padding-top: 0.167em; padding-left: 0.131em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-TeXAtom></mjx-under></mjx-row></mjx-munder></mjx-box></mjx-munderover><mjx-msub space="2"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c22C5"></mjx-c></mjx-mo><mjx-msup space="3"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup></mjx-math></mjx-container>，其含义恰好为反码 +1 </p>
 <span id="more"></span>
 <h3 id="Expanding-and-Truncating"><a href="#Expanding-and-Truncating" class="headerlink" title="Expanding and Truncating"></a>Expanding and Truncating</h3><p>当产生显示 / 隐式类型转换时，会根据类型的不同进行 Expanding 或者 Truncating</p>
 <p>Expanding(e.g.,<code>short int</code>  to <code>int</code>):</p>
@@ -530,18 +530,18 @@
 <li>Signed: similar to mod</li>
 <li>For small numbers yields expected behavior</li>
 </ul>
-<h3 id="Addition"><a href="#Addition" class="headerlink" title="Addition"></a>Addition</h3><p>For unsigned addtion, it equals to mod $2^w-1$.If it results to mod, we call it “overflow”</p>
-<p>signed addtion: addition or subtraction of $2^w$ result in proper range. </p>
-<p>if it has $w$ bits, the range is $[-2^w,2^w-1]$, so</p>
-<p>If sum $\geq 2^w-1$, <strong>PosOver (正溢出)</strong>:</p>
+<h3 id="Addition"><a href="#Addition" class="headerlink" title="Addition"></a>Addition</h3><p>For unsigned addtion, it equals to mod <mjx-container role="math" aria-label="2^w-1" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math></mjx-container>.If it results to mod, we call it “overflow”</p>
+<p>signed addtion: addition or subtraction of <mjx-container role="math" aria-label="2^w" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup></mjx-math></mjx-container> result in proper range. </p>
+<p>if it has <mjx-container role="math" aria-label="w" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container> bits, the range is <mjx-container role="math" aria-label="[-2^w,2^w-1]" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c5B"></mjx-c></mjx-mo><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-msup space="2"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c5D"></mjx-c></mjx-mo></mjx-math></mjx-container>, so</p>
+<p>If sum <mjx-container role="math" aria-label="\geq 2^w-1" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2265"></mjx-c></mjx-mo><mjx-msup space="4"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math></mjx-container>, <strong>PosOver (正溢出)</strong>:</p>
 <ul>
 <li>Becomes negative</li>
-<li>At most once substract $2^w$</li>
+<li>At most once substract <mjx-container role="math" aria-label="2^w" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup></mjx-math></mjx-container></li>
 </ul>
-<p>If sum$&lt;-2^w-1$ <strong>NegOver (负溢出)</strong>:</p>
+<p>If sum<mjx-container role="math" aria-label="&lt;-2^w-1" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c3C"></mjx-c></mjx-mo><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math></mjx-container> <strong>NegOver (负溢出)</strong>:</p>
 <ul>
 <li>Becomes positive</li>
-<li>At most once add $2^w$</li>
+<li>At most once add <mjx-container role="math" aria-label="2^w" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D464 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup></mjx-math></mjx-container></li>
 </ul>
 <h3 id="Multiplication"><a href="#Multiplication" class="headerlink" title="Multiplication *"></a>Multiplication *</h3><p>对于无符号数，与加法类似，截断相当于取模。</p>
 <p>对于有符号数，乘法运算后的结果的符号位与乘数和被乘数的符号是无关的，如 <code>5*5=25</code>，<code>25</code> 的二进制表示为 <code>00011001</code>，截断后变成 <code>1001</code> 即 <code>-7</code>。</p>
@@ -560,7 +560,7 @@
 <li>Shift amount &lt; 0 or ≥ word size</li>
 </ul>
 <h3 id="Byte-Oriented-Memory-Organization"><a href="#Byte-Oriented-Memory-Organization" class="headerlink" title="Byte-Oriented Memory Organization"></a>Byte-Oriented Memory Organization</h3><p><strong>Word size</strong>: Nominal size of integer-valued data</p>
-<p>对 32 位机器，地址由 32 bit 表示，访问内存地址限制为 4GB ($2^{32}$ bytes)</p>
+<p>对 32 位机器，地址由 32 bit 表示，访问内存地址限制为 4GB (<mjx-container role="math" aria-label="2^{32}" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mn class="mjx-n"><mjx-c class="mjx-c33"></mjx-c><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-TeXAtom></mjx-script></mjx-msup></mjx-math></mjx-container> bytes)</p>
 <p>对 64 位机器，地址由 64 bit 表示，访问内存地址限制为 18EB</p>
 <p>字长由硬件和编译器共同决定，例如 GCC 可以选取 32 或 64 位编译器。</p>
 <p><img width="395" height="616" loading="lazy" decoding="async" src="https://picx.zhimg.com/v2-ff5e55905f55d5c413cc12614571cc25_1440w.jpg" alt="img" style="zoom: 67%;" /></p>
@@ -575,10 +575,10 @@
 <p>可以看到它是小端序。</p>
 <p>Compatibility: Byte ordering not an issue, 程序员无需考虑字节排序带来的复杂度。</p>
 <h2 id="Floating-Points"><a href="#Floating-Points" class="headerlink" title="Floating Points"></a>Floating Points</h2><p>若选取某个位置为小数点，前面若干位表示整数部分的二进制，后面若干位表示小数部分的二进制位。这种表示方式不太合理：</p>
-<p>Limitation #1: 仅能精确表示 $x/2^k$，其余小数是循环小数。</p>
+<p>Limitation #1: 仅能精确表示 <mjx-container role="math" aria-label="x&#x2F;2^k" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-TeXAtom texclass="ORD"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2F"></mjx-c></mjx-mo></mjx-TeXAtom><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup></mjx-math></mjx-container>，其余小数是循环小数。</p>
 <p>Limitation #2: 表示范围过小，what if very small values and large values ?</p>
 <h3 id="Floating-Point-Representation"><a href="#Floating-Point-Representation" class="headerlink" title="Floating Point Representation"></a>Floating Point Representation</h3><p><picture><source type="image/webp" srcset="/images/webp/dc9649fdacc6d246664c55d5ead1761c12e6783600e841dd847b5f7df34853ad.webp"><img width="1863" height="828" loading="lazy" decoding="async" src="/images/ics-notes/image-20260309163407275.png" alt="image-20260309163407275"></picture></p>
-<p>s 符号位，exp 表示指数，frac 为 $M\in [1.0,2.0)$</p>
+<p>s 符号位，exp 表示指数，frac 为 <mjx-container role="math" aria-label="M\in [1.0,2.0)" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D440 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c2208"></mjx-c></mjx-mo><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c5B"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c2E"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c32"></mjx-c><mjx-c class="mjx-c2E"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math></mjx-container></p>
 <p><picture><source type="image/webp" srcset="/images/webp/09599574506a088bd612f8c7a09c9f34febc7f9fd47d91de4f2b955698246bbb.webp"><img width="1844" height="971" loading="lazy" decoding="async" src="/images/ics-notes/image-20260309163055426.png" alt="image-20260309163055426" style="zoom: 50%;" /></picture></p>
 <p>对 exp 而言，有三种情况：</p>
 <p>Normalized (规格化值): exp ≠ 0 and exp ≠ 11…11</p>
@@ -593,20 +593,20 @@
 <li><strong>Represents value ∞ (infinity)</strong></li>
 <li>Operation that overflows</li>
 <li>Both positive and negative</li>
-<li>Example:<br>1.0 / 0.0 = -1.0 / -0.0 = $+\infty$<br>1.0 / -0.0 = $-\infty$</li>
+<li>Example:<br>1.0 / 0.0 = -1.0 / -0.0 = <mjx-container role="math" aria-label="+\infty" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2B"></mjx-c></mjx-mo><mjx-mi class="mjx-n"><mjx-c class="mjx-c221E"></mjx-c></mjx-mi></mjx-math></mjx-container><br>1.0 / -0.0 = <mjx-container role="math" aria-label="-\infty" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mi class="mjx-n"><mjx-c class="mjx-c221E"></mjx-c></mjx-mi></mjx-math></mjx-container></li>
 </ul>
 </li>
 <li><strong>Case:</strong> exp = 111…1, frac ≠ 000…0<ul>
 <li><strong>Not-a-Number (NaN)</strong></li>
 <li>Represents case when no numeric value can be determined</li>
-<li>Example:<br>$\sqrt{-1},\infty-\infty,\infty\times 0$</li>
+<li>Example:<br><mjx-container role="math" aria-label="\sqrt{-1},\infty-\infty,\infty\times 0" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msqrt><mjx-sqrt><mjx-surd><mjx-mo class="mjx-n"><mjx-c class="mjx-c221A"></mjx-c></mjx-mo></mjx-surd><mjx-box style="padding-top: 0.134em;"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-box></mjx-sqrt></mjx-msqrt><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mi class="mjx-n" space="2"><mjx-c class="mjx-c221E"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mi class="mjx-n" space="3"><mjx-c class="mjx-c221E"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mi class="mjx-n" space="2"><mjx-c class="mjx-c221E"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-cD7"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c30"></mjx-c></mjx-mn></mjx-math></mjx-container></li>
 </ul>
 </li>
 </ul>
-<h4 id="Denormalized-Encoding-Example"><a href="#Denormalized-Encoding-Example" class="headerlink" title="Denormalized Encoding Example"></a>Denormalized Encoding Example</h4><p>exp = 00000$_2$ = 0</p>
+<h4 id="Denormalized-Encoding-Example"><a href="#Denormalized-Encoding-Example" class="headerlink" title="Denormalized Encoding Example"></a>Denormalized Encoding Example</h4><p>exp = 00000<mjx-container role="math" aria-label="_2" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msub><mjx-mi class="mjx-n"></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mn class="mjx-n" size="s"><mjx-c class="mjx-c32"></mjx-c></mjx-mn></mjx-script></mjx-msub></mjx-math></mjx-container> = 0</p>
 <p>Bias = 127</p>
 <p>E = <font color='red'>1</font>-127</p>
-<p>并且此时 M = <font color='red'>0</font>.[frac]，即 frac 表示的小数就是 M $\in [0.0,1.0)$</p>
+<p>并且此时 M = <font color='red'>0</font>.[frac]，即 frac 表示的小数就是 M <mjx-container role="math" aria-label="\in [0.0,1.0)" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2208"></mjx-c></mjx-mo><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c5B"></mjx-c></mjx-mo><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c><mjx-c class="mjx-c2E"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c2C"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="2"><mjx-c class="mjx-c31"></mjx-c><mjx-c class="mjx-c2E"></mjx-c><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo></mjx-math></mjx-container></p>
 <p>Question: 为什么这里 E 的计算要 +1，如果不 +1 不是可以表示更小的数吗？</p>
 <p>因为这里 M 的整数部分是 0 而不是 1，为了保证数据的连续性，这里 E 取 -126 而不是 -127</p>
 <p>下图展示了浮点数表示的三个范围。</p>
@@ -724,7 +724,7 @@
 <h3 id="Switch"><a href="#Switch" class="headerlink" title="Switch"></a>Switch</h3><p><picture><source type="image/webp" srcset="/images/webp/a70318d93888251a4e6b8e4a43967eabc9a6f148a3120a3b12e9ab581d28bb85.webp"><img width="1998" height="1146" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330144326703.png" alt="image-20260330144326703" style="zoom:50%;" /></picture></p>
 <p>Jump Table 在汇编代码中。它存储了不同 Case 应该执行的 Body 的代码的地址。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/a6dd6a942c33ad647ebcb005caad63ed762fc27910cddfa7771b0df34321df78.webp"><img width="1751" height="864" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330144530523.png" alt="image-20260330144530523" style="zoom:50%;" /></picture></p>
-<p>在这个例子中，Jump Table 在 <code>.L4</code> 的位置。如果 $x\leq 6$ 不成立，会 Direct Jump 到 <code>.L8</code> 的位置（也就是 <code>default</code> 的情况）</p>
+<p>在这个例子中，Jump Table 在 <code>.L4</code> 的位置。如果 <mjx-container role="math" aria-label="x\leq 6" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D465 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c2264"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="4"><mjx-c class="mjx-c36"></mjx-c></mjx-mn></mjx-math></mjx-container> 不成立，会 Direct Jump 到 <code>.L8</code> 的位置（也就是 <code>default</code> 的情况）</p>
 <p>否则会定位到 <code>.L4</code> 的位置，取出这个第 <code>%rdi</code>  个的地址，然后跳转过去。其中 <code>8</code> 是因为在 <code>Jump Table</code> 中 <code>.align 8</code> 指定以 8 字节对齐。</p>
 <p>注意到这里是直接按照 <code>%rdi</code> 定位，所以对于 <code>switch</code> 中缺少的几个 case 就要填为缺省的 <code>.L8</code>。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/a6282b3179584ee2aeed3f9fd145e56134780c7efc0313068a57e6385359f438.webp"><img width="1586" height="926" loading="lazy" decoding="async" src="/images/ics-notes/image-20260330145344837.png" alt="image-20260330145344837" style="zoom:50%;" /></picture></p>
@@ -769,7 +769,7 @@
 <h3 id="Structure"><a href="#Structure" class="headerlink" title="Structure"></a>Structure</h3><p>Tow Examples</p>
 <p><picture><source type="image/webp" srcset="/images/webp/833c4709a4d1e78f17baed89c04adc3687ed6565f21801205a183f12f31e16d3.webp"><img width="1565" height="977" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413145816541.png" alt="image-20260413145816541" style="zoom:45%;" /></picture></p>
 <p><picture><source type="image/webp" srcset="/images/webp/ce2151e00380237839d059fa235bc5bc296584c77c64c2c96c47dca5f8cdcda8.webp"><img width="1683" height="769" loading="lazy" decoding="async" src="/images/ics-notes/image-20260413150217583.png" alt="image-20260413150217583" style="zoom:45%;" /></picture></p>
-<p>这里 element $i$ 产生内存对齐。</p>
+<p>这里 element <mjx-container role="math" aria-label="i" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container> 产生内存对齐。</p>
 <p>内存对齐可以通过实际硬件构造解释。内存分成若干块，假设为八块，那么可以通过八块分别接到总线上，一起并行传输，从而实现一次 8bit 即 1 字节的读取。</p>
 <p>课上讲的对齐规则：</p>
 <ul>
@@ -816,7 +816,7 @@
 <p>注意到这里乘法器的 Latency=3，但是 Issue=1，可以理解为乘法器内部有多个步骤，算完乘法需要走完许多步骤，但是乘法器算完一个步骤后数据已经到内部的另一个子运算单元了，就可以再进行输入。</p>
 <h3 id="Data-Flow-Graphs"><a href="#Data-Flow-Graphs" class="headerlink" title="Data-Flow Graphs"></a>Data-Flow Graphs</h3><p><picture><source type="image/webp" srcset="/images/webp/9130e761ec2896881ddbc762cff1b394fe34fafc2c3bd2cab2966a9af187ca4c.webp"><img width="1549" height="763" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420145544070.png" alt="image-20260420145544070" style="zoom:50%;" /></picture></p>
 <p>含义为：</p>
-<p>取出 $a_i$；累乘；$i\gets i+1$；判断 $i&lt;n$ 是否终止循环。</p>
+<p>取出 <mjx-container role="math" aria-label="a_i" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D44E TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub></mjx-math></mjx-container>；累乘；<mjx-container role="math" aria-label="i\gets i+1" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c2190"></mjx-c></mjx-mo><mjx-mi class="mjx-i" space="4"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2B"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math></mjx-container>；判断 <mjx-container role="math" aria-label="i&lt;n" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3C"></mjx-c></mjx-mo><mjx-mi class="mjx-i" space="4"><mjx-c class="mjx-c1D45B TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container> 是否终止循环。</p>
 <p>形成了如下的依赖关系，红圈画出的指，必须在 load 之后才能 add</p>
 <p><picture><source type="image/webp" srcset="/images/webp/69e7eba6ea0c34d7760bfe425c8b04b0833b3a5bcb2983d1aea99266791db821.webp"><img width="535" height="679" loading="lazy" decoding="async" src="/images/ics-notes/image-20260420145749710.png" alt="image-20260420145749710" style="zoom:50%;" /></picture></p>
 <p>cmp, jne 和乘法运算可以并行掉，我们这里只看乘法运算可以看出相邻两次执行时，<code>%xmm0</code> 和 <code>%rdx</code> 可以进行寄存器重命名。</p>
@@ -1045,7 +1045,7 @@
 <li>Examples of events: Divide by 0, arithmetic overflow, page fault, I/O request completes, typing Ctrl-C</li>
 </ul>
 <p><picture><source type="image/webp" srcset="/images/webp/cbcda04416a34faae66e42f405c6c6c6b27a4e84b1224f795b0ea05a9a5dfee2.webp"><img width="1238" height="505" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518141732812.png" alt="image-20260518141732812" style="zoom:50%;" /></picture></p>
-<p>当前处理到 $I_{current}$ 时，出现了一个 Event，于是发送一个 Exception 交给内核处理，根据 exception-table （异常表）处理异常，之后会有三种返回方式（如图例）。</p>
+<p>当前处理到 <mjx-container role="math" aria-label="I_{current}" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D43C TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.064em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D450 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D462 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45F TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45F TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D452 TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45B TEX-I"></mjx-c></mjx-mi><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D461 TEX-I"></mjx-c></mjx-mi></mjx-TeXAtom></mjx-script></mjx-msub></mjx-math></mjx-container> 时，出现了一个 Event，于是发送一个 Exception 交给内核处理，根据 exception-table （异常表）处理异常，之后会有三种返回方式（如图例）。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/73e70e4710c6668cc1bf31ce487fb6e2c9a85dd898fcf987b25fe54892e05980.webp"><img width="1352" height="742" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518142053368.png" alt="image-20260518142053368" style="zoom:50%;" /></picture></p>
 <h3 id="Asynchronous-Exceptions-Interrupts"><a href="#Asynchronous-Exceptions-Interrupts" class="headerlink" title="Asynchronous Exceptions (Interrupts)"></a>Asynchronous Exceptions (Interrupts)</h3><p>异步发生的。通常由处理器外的设备（例如 I/O 设备接入）发生。外部设备通过给 CPU 的某个<strong>中断引脚</strong>发送信号，告诉 CPU 有中断发生。执行之后到源程序<strong>下一条指令</strong>进行。</p>
 <h3 id="Synchronous-Exceptions"><a href="#Synchronous-Exceptions" class="headerlink" title="Synchronous Exceptions"></a>Synchronous Exceptions</h3><p><picture><source type="image/webp" srcset="/images/webp/a4babdd3104a998ab1c4f01bcc8072c7f6fdc16141998176041d5ad8f647ff4b.webp"><img width="1255" height="812" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518142525109.png" alt="image-20260518142525109"></picture></p>
@@ -1070,7 +1070,7 @@
 </ul>
 <h3 id="Receiving-a-Signal"><a href="#Receiving-a-Signal" class="headerlink" title="Receiving a Signal"></a>Receiving a Signal</h3><p><picture><source type="image/webp" srcset="/images/webp/bd35dd97d89716154cbfff2a62576b83c12df555cac2ab8be8ae80c967c167f2.webp"><img width="1359" height="865" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518145353184.png" alt="image-20260518145353184" style="zoom:50%;" /></picture></p>
 <h3 id="Pending-and-Blocked-Signals"><a href="#Pending-and-Blocked-Signals" class="headerlink" title="Pending and Blocked Signals"></a>Pending and Blocked Signals</h3><p><picture><source type="image/webp" srcset="/images/webp/e943a97513bbe76760feea72f3ba73cd7db54bcc325629582a20df7818da23ad.webp"><img width="1376" height="867" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518145847728.png" alt="image-20260518145847728" style="zoom:50%;" /></picture></p>
-<p>内核默认阻塞所有处理程序正在处理信号类型的待处理信号。例如程序捕获信号 $s$，而此时信号的处理程序 $S$ 正在执行，则 $s$ 会被<strong>隐式阻塞</strong>。<strong>特别注意</strong>，即<strong>信号不排队</strong>。</p>
+<p>内核默认阻塞所有处理程序正在处理信号类型的待处理信号。例如程序捕获信号 <mjx-container role="math" aria-label="s" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container>，而此时信号的处理程序 <mjx-container role="math" aria-label="S" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D446 TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container> 正在执行，则 <mjx-container role="math" aria-label="s" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D460 TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container> 会被<strong>隐式阻塞</strong>。<strong>特别注意</strong>，即<strong>信号不排队</strong>。</p>
 <p>此外，也可以设置一个 block vector，可以<strong>显式阻塞</strong>一些信号。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/3ae93d998929fe04f5535f29e7fc6b7c2df8c12b3d78d18e899d14e219659922.webp"><img width="1344" height="553" loading="lazy" decoding="async" src="/images/ics-notes/image-20260518153115091.png" alt="image-20260518153115091" style="zoom:50%;" /></picture></p>
 <h3 id="Signal-Groups"><a href="#Signal-Groups" class="headerlink" title="Signal Groups"></a>Signal Groups</h3><p>进程可以分成若干进程组，拥有 group id。例如执行 kill 时，也可以直接 kill 一个进程组。</p>
@@ -1137,7 +1137,7 @@
 <p><picture><source type="image/webp" srcset="/images/webp/b40b8634ceb54d565629d2c0c0807291eb1940c56e0e26e2b960678d1c9254e8.webp"><img width="1308" height="1010" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525142129848.png" alt="image-20260525142129848" style="zoom: 50%;" /></picture></p>
 <h3 id="Performance"><a href="#Performance" class="headerlink" title="Performance"></a>Performance</h3><p>评判 allocator 优劣：</p>
 <p><picture><source type="image/webp" srcset="/images/webp/f6f1473e364d46dc0615b668e66dedda3a1c1c507c129a5be54bceabb3cf61b8.webp"><img width="1385" height="860" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525142907660.png" alt="image-20260525142907660" style="zoom:50%;" /></picture></p>
-<p>尽可能最小化 $O_k=(\max_{i\leq k}P_i)/H_k-1$ 浪费率。</p>
+<p>尽可能最小化 <mjx-container role="math" aria-label="O_k&#x3D;(\max_{i\leq k}P_i)&#x2F;H_k-1" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D442 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c28"></mjx-c></mjx-mo><mjx-munder limits="false"><mjx-mo class="mjx-n"><mjx-c class="mjx-c6D"></mjx-c><mjx-c class="mjx-c61"></mjx-c><mjx-c class="mjx-c78"></mjx-c></mjx-mo><mjx-script style="vertical-align: -0.15em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2264"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-TeXAtom></mjx-script></mjx-munder><mjx-msub space="2"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D443 TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.109em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D456 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n"><mjx-c class="mjx-c29"></mjx-c></mjx-mo><mjx-TeXAtom texclass="ORD"><mjx-mo class="mjx-n"><mjx-c class="mjx-c2F"></mjx-c></mjx-mo></mjx-TeXAtom><mjx-msub><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D43B TEX-I"></mjx-c></mjx-mi><mjx-script style="vertical-align: -0.15em; margin-left: -0.057em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msub><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math></mjx-container> 浪费率。</p>
 <h3 id="Fragmentation"><a href="#Fragmentation" class="headerlink" title="Fragmentation"></a>Fragmentation</h3><p>分为 Internal fragmentation 和 External fragmentation。</p>
 <h4 id="Internal-Fragmentation"><a href="#Internal-Fragmentation" class="headerlink" title="Internal Fragmentation"></a>Internal Fragmentation</h4><p><picture><source type="image/webp" srcset="/images/webp/172e2860e50fa91709bf419f6343e5f3ea5b8137714c0c867c7638397b9c4149.webp"><img width="1365" height="1025" loading="lazy" decoding="async" src="/images/ics-notes/image-20260525143330962.png" alt="image-20260525143330962" style="zoom:50%;" /></picture></p>
 <p>已经分配出去的 block 但不属于 payload（存储数据）的部分。</p>
@@ -1159,7 +1159,7 @@
 <li><picture><source type="image/webp" srcset="/images/webp/87e475b8d24decc9528e3ca109b2c34b539e43cc4aa4865406a81a4163d2ecd2.webp"><img width="1312" height="952" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143020763.png" alt="image-20260601143020763"></picture></li>
 </ul>
 <p><picture><source type="image/webp" srcset="/images/webp/b417415316085b95f92b6edc63010bb254d074e673f9e0a61d7fb9f2669d61d1.webp"><img width="1043" height="318" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143047267.png" alt="image-20260601143047267" style="zoom:50%;" /></picture></p>
-<p>disk 里面并不是所有的 page 都加载到 physical memory 中。一个 cache block 叫作一个 <strong>page</strong>，共 $P=2^p$ 字节。所以一共 Virtual Pages 共 $2^{n-p}$ pages，编号为 $0\sim 2^{n-p}-1$。对于实际用到的 Vritual Memory 会加载到 Physical memory 中，它也分为 $2^{m-p}$   pages。</p>
+<p>disk 里面并不是所有的 page 都加载到 physical memory 中。一个 cache block 叫作一个 <strong>page</strong>，共 <mjx-container role="math" aria-label="P&#x3D;2^p" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D443 TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c3D"></mjx-c></mjx-mo><mjx-msup space="4"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-mi class="mjx-i" size="s"><mjx-c class="mjx-c1D45D TEX-I"></mjx-c></mjx-mi></mjx-script></mjx-msup></mjx-math></mjx-container> 字节。所以一共 Virtual Pages 共 <mjx-container role="math" aria-label="2^{n-p}" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45B TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45D TEX-I"></mjx-c></mjx-mi></mjx-TeXAtom></mjx-script></mjx-msup></mjx-math></mjx-container> pages，编号为 <mjx-container role="math" aria-label="0\sim 2^{n-p}-1" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mn class="mjx-n"><mjx-c class="mjx-c30"></mjx-c></mjx-mn><mjx-mo class="mjx-n" space="4"><mjx-c class="mjx-c223C"></mjx-c></mjx-mo><mjx-msup space="4"><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45B TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45D TEX-I"></mjx-c></mjx-mi></mjx-TeXAtom></mjx-script></mjx-msup><mjx-mo class="mjx-n" space="3"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mn class="mjx-n" space="3"><mjx-c class="mjx-c31"></mjx-c></mjx-mn></mjx-math></mjx-container>。对于实际用到的 Vritual Memory 会加载到 Physical memory 中，它也分为 <mjx-container role="math" aria-label="2^{m-p}" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-msup><mjx-mn class="mjx-n"><mjx-c class="mjx-c32"></mjx-c></mjx-mn><mjx-script style="vertical-align: 0.363em;"><mjx-TeXAtom size="s" texclass="ORD"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45A TEX-I"></mjx-c></mjx-mi><mjx-mo class="mjx-n"><mjx-c class="mjx-c2212"></mjx-c></mjx-mo><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45D TEX-I"></mjx-c></mjx-mi></mjx-TeXAtom></mjx-script></mjx-msup></mjx-math></mjx-container>   pages。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/5c8056c95aa686978c52a417c8a085023716874c387c533663e1e82e45c1d13e.webp"><img width="1393" height="896" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601143643367.png" alt="image-20260601143643367" style="zoom: 67%;" /></picture></p>
 <p>速度 Disk &gt;&gt;&gt; DRAM &gt; SRAM。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/8e331862e1e9b4f15ac439ed977e8763d482dbd2e090b984b45efafa88394cb6.webp"><img width="1244" height="1010" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601144229281.png" alt="image-20260601144229281" style="zoom:67%;" /></picture></p>
@@ -1170,7 +1170,7 @@
 <p><picture><source type="image/webp" srcset="/images/webp/b0435d8a2324dd4f03b68cb9f4ec27055224dc5525945338fbb6ffa80c607fa8.webp"><img width="1195" height="672" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601151222426.png" alt="image-20260601151222426" style="zoom:67%;" /></picture></p>
 <h2 id="Translation-1"><a href="#Translation-1" class="headerlink" title="Translation"></a>Translation</h2><p><picture><source type="image/webp" srcset="/images/webp/fd79b96653d8d124600e5d3ba3963dcc73271ff2afbdf4692afdaefbb8e289fc.webp"><img width="1253" height="829" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601152411873.png" alt="image-20260601152411873" style="zoom:67%;" /></picture></p>
 <p><picture><source type="image/webp" srcset="/images/webp/c604b4eea7f40829157de77fc37c2d006a430f288eeebc842f0268a85900901d.webp"><img width="1304" height="927" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601152723813.png" alt="image-20260601152723813" style="zoom: 67%;" /></picture></p>
-<p>$n$ 位的 Virtual address，先根据 Virtual page number 找到 Page table 中的 page 位置，根据 virtual page offset 读表，如果 page hit 那么再根据 table 中记录的 physical page number 到 physica address 对应的 page 中根据 physical page offset (same as virtual page offset)  读取数据。</p>
+<p><mjx-container role="math" aria-label="n" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D45B TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container> 位的 Virtual address，先根据 Virtual page number 找到 Page table 中的 page 位置，根据 virtual page offset 读表，如果 page hit 那么再根据 table 中记录的 physical page number 到 physica address 对应的 page 中根据 physical page offset (same as virtual page offset)  读取数据。</p>
 <p>在硬件层面是这样的流程：</p>
 <p><picture><source type="image/webp" srcset="/images/webp/82065106ddcd890b7e46f12bf7a33d13559172296272777fdd875a2c8a50e67e.webp"><img width="1239" height="891" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601153132194.png" alt="image-20260601153132194" style="zoom:67%;" /></picture></p>
 <p><picture><source type="image/webp" srcset="/images/webp/2ce3e88bbf4b9083d31af6bc0da519b963627d33d78c831d167baf1fe7501dc2.webp"><img width="1351" height="977" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601153151573.png" alt="image-20260601153151573" style="zoom:67%;" /></picture></p>
@@ -1185,7 +1185,7 @@
 <p><picture><source type="image/webp" srcset="/images/webp/1cb108e232e77f6d85ab936d005c2c5a1bf82803a605a4abe271a9600592ebe6.webp"><img width="1366" height="978" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601160917014.png" alt="image-20260601160917014" style="zoom: 50%;" /></picture></p>
 <p>Level 1 中的一个 PTE 存的是下一层 Level 的入口地址。然后 pages number 的相对位移还是存在虚拟地址中。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/a53f970e047addd7745607e4e670a454206d3cfa3d7898a3a9b2acf919c5ae3a.webp"><img width="1199" height="921" loading="lazy" decoding="async" src="/images/ics-notes/image-20260601160933591.png" alt="image-20260601160933591" style="zoom:50%;" /></picture></p>
-<p>这就展示了一个 $k$-level page table，每一次通过 page table 存的 PTE 找到下一个 page table 的入口地址，然后根据 VPN 再定位到对应的 PTE 找下一个 page table ……</p>
+<p>这就展示了一个 <mjx-container role="math" aria-label="k" class="MathJax" jax="CHTML"><mjx-math class=" MJX-TEX"><mjx-mi class="mjx-i"><mjx-c class="mjx-c1D458 TEX-I"></mjx-c></mjx-mi></mjx-math></mjx-container>-level page table，每一次通过 page table 存的 PTE 找到下一个 page table 的入口地址，然后根据 VPN 再定位到对应的 PTE 找下一个 page table ……</p>
 <p>此处查数据方式是一个考点，具体的例题可以见课件。</p>
 <p><picture><source type="image/webp" srcset="/images/webp/5a8f87112d84821a74c0ea146ecd1084dcc0e0bc5085a1595645dd3833d16375.webp"><img width="1360" height="1011" loading="lazy" decoding="async" src="/images/ics-notes/image-20260608142419780.png" alt="image-20260608142419780" style="zoom:50%;" /></picture></p>
 <p>这里有个小 trick，由于 VPO 到 PPO 是不变的，所以在查 L1 Cache 的时候《通过 CI 和 CO 定位 L1 Cache 中的哪一组》，可以和 Address Translation 并行。</p>
@@ -1463,59 +1463,6 @@
 
   
       
-
-<script>
-  if (typeof MathJax === 'undefined') {
-    window.MathJax = {
-      loader: {
-          load: ['[tex]/color', '[tex]/textmacros'],
-        source: {
-          '[tex]/amsCd': '[tex]/amscd',
-          '[tex]/AMScd': '[tex]/amscd'
-        }
-      },
-      tex: {
-        inlineMath: {'[+]': [['$', '$']]},
-        packages: {'[+]': ['ams', 'color', 'textmacros']},
-        tags: 'ams'
-      },
-      options: {
-        renderActions: {
-          findScript: [10, doc => {
-            document.querySelectorAll('script[type^="math/tex"]').forEach(node => {
-              const display = !!node.type.match(/; *mode=display/);
-              const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
-              const text = document.createTextNode('');
-              node.parentNode.replaceChild(text, node);
-              math.start = {node: text, delim: '', n: 0};
-              math.end = {node: text, delim: '', n: 0};
-              doc.math.push(math);
-            });
-          }, '', false],
-          insertedScript: [200, () => {
-            document.querySelectorAll('mjx-container').forEach(node => {
-              let target = node.parentNode;
-              if (target.nodeName.toLowerCase() === 'li') {
-                target.parentNode.classList.add('has-jax');
-              }
-            });
-          }, '', false]
-        }
-      }
-    };
-    (function () {
-      var script = document.createElement('script');
-      script.src = '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-      script.defer = true;
-      document.head.appendChild(script);
-    })();
-  } else {
-    MathJax.startup.document.state(0);
-    MathJax.texReset();
-    MathJax.typeset();
-  }
-</script>
-
     
 
   
