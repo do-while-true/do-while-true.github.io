@@ -232,83 +232,68 @@ NexT.utils = {
   },
 
   registerSidebarTOC: function() {
-    const navItems = document.querySelectorAll('.post-toc li');
-    const sections = [...navItems].map(element => {
-      var link = element.querySelector('a.nav-link');
-      var target = document.getElementById(decodeURI(link.getAttribute('href')).replace('#', ''));
-      // TOC item animation navigate.
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        var offset = target.getBoundingClientRect().top + window.scrollY;
-        window.anime({
-          targets  : document.scrollingElement,
-          duration : 500,
-          easing   : 'linear',
-          scrollTop: offset + 10
-        });
-      });
-      return target;
-    });
-
-    var tocElement = document.querySelector('.post-toc-wrap');
-    function activateNavByIndex(target) {
-      if (target.classList.contains('active-current')) return;
-
-      document.querySelectorAll('.post-toc .active').forEach(element => {
-        element.classList.remove('active', 'active-current');
-      });
-      target.classList.add('active', 'active-current');
-      var parent = target.parentNode;
-      while (!parent.matches('.post-toc')) {
-        if (parent.matches('li')) parent.classList.add('active');
-        parent = parent.parentNode;
-      }
-      // Scrolling to center active TOC element if TOC content is taller then viewport.
-      window.anime({
-        targets  : tocElement,
-        duration : 200,
-        easing   : 'linear',
-        scrollTop: tocElement.scrollTop - (tocElement.offsetHeight / 2) + target.getBoundingClientRect().top - tocElement.getBoundingClientRect().top
-      });
+    const panel = document.querySelector('.post-toc-wrap');
+    if (!panel) return;
+    function fromHash(hash) {
+      const id = hash.slice(1);
+      try { return document.getElementById(decodeURIComponent(id)); }
+      catch { return document.getElementById(id); }
     }
+    const items = [...panel.querySelectorAll('a.nav-link')].map(link => ({
+      link, li: link.closest('li'), heading: fromHash(link.hash)
+    })).filter(item => item.heading);
+    if (!items.length) return;
 
-    function findIndex(entries) {
-      let index = 0;
-      let entry = entries[index];
-      if (entry.boundingClientRect.top > 0) {
-        index = sections.indexOf(entry.target);
-        return index === 0 ? 0 : index - 1;
+    // Native fragment links support history, copy link and opening a new tab.
+    // Use a binary search once per frame instead of animating on every heading.
+    let active, frame;
+    function update() {
+      frame = 0;
+      let low = 0, high = items.length;
+      while (low < high) {
+        const mid = (low + high) >> 1;
+        if (items[mid].heading.getBoundingClientRect().top <= 32) low = mid + 1;
+        else high = mid;
       }
-      for (; index < entries.length; index++) {
-        if (entries[index].boundingClientRect.top <= 0) {
-          entry = entries[index];
-        } else {
-          return sections.indexOf(entry.target);
-        }
+      const item = items[Math.max(0, low - 1)];
+      if (item === active) return;
+      if (active) active.link.removeAttribute('aria-current');
+      panel.querySelectorAll('li.active').forEach(li => li.classList.remove('active','active-current'));
+      active = item;
+      item.link.setAttribute('aria-current', 'location');
+      item.li.classList.add('active-current');
+      for (let li = item.li; li; li = li.parentElement.closest('li')) li.classList.add('active');
+      const row = item.link.getBoundingClientRect();
+      const bounds = panel.getBoundingClientRect();
+      if (panel.clientHeight && (row.top < bounds.top || row.bottom > bounds.bottom)) {
+        panel.scrollTop += row.top - bounds.top - panel.clientHeight / 2;
       }
-      return sections.indexOf(entry.target);
     }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, { passive:true });
+    window.addEventListener('resize', schedule);
+    schedule();
 
-    function createIntersectionObserver(marginTop) {
-      marginTop = Math.floor(marginTop + 10000);
-      let intersectionObserver = new IntersectionObserver((entries, observe) => {
-        let scrollHeight = document.documentElement.scrollHeight + 100;
-        if (scrollHeight > marginTop) {
-          observe.disconnect();
-          createIntersectionObserver(scrollHeight);
-          return;
-        }
-        let index = findIndex(entries);
-        activateNavByIndex(navItems[index]);
-      }, {
-        rootMargin: marginTop + 'px 0px -100% 0px',
-        threshold : 0
-      });
-      sections.forEach(element => {
-        element && intersectionObserver.observe(element);
-      });
+    // Correct a deep link once font metrics and the initial layout settle.
+    // A manual navigation or scroll always wins over a pending correction.
+    let revision = 0;
+    function align() {
+      const target = fromHash(location.hash);
+      const token = ++revision;
+      if (!target || !target.closest('.post-body')) return;
+      const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+      ready.then(() => requestAnimationFrame(() => {
+        if (token !== revision) return;
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        schedule();
+      }));
     }
-    createIntersectionObserver(document.documentElement.scrollHeight);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+      window.addEventListener(type, () => { revision++; }, { passive:true }));
+    window.addEventListener('hashchange', align);
+    align();
   },
 
   hasMobileUA: function() {

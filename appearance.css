@@ -168,3 +168,28 @@
 
 /* Scale intrinsic image dimensions proportionally on narrow screens. */
 .post-body img[width][height] { height: auto; }
+
+/* Do not wait for the logo/menu animation to start reading an article. */
+body[data-reading-page] .use-motion :is(.post-block,.post-header,.post-body) {
+  opacity: 1 !important;
+}
+body[data-reading-page] .post-body :is(h1,h2,h3,h4,h5,h6)[id] { scroll-margin-top: 14px; }
+@media (min-width: 992px) {
+  body[data-reading-page] { padding-left: 320px; }
+  body[data-reading-page] :is(.header-inner,.main-inner,.footer-inner) { max-width: 100%; }
+}
+body[data-reading-page] .post-body mjx-container:not([display]) { max-width: 100%; }
+body[data-reading-page] .post-body mjx-container[display] {
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 767px) {
+  body[data-reading-page] .post-body mjx-container:not([display]) {
+    display: inline-block;
+    vertical-align: middle;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: .15em;
+  }
+}
